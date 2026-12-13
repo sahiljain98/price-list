@@ -1,8 +1,9 @@
 # Price List
 
 A fast, mobile-first price list for personal use, in Nishad red. Search across all brands, browse by brand
-and product line, see customer and partner prices side by side, build and save quotes, send them on WhatsApp,
-see what changed in each new price sheet, and edit prices and discounts from your phone.
+and product line, switch the whole list between **Customer, Retailer, Distributor and Premium Distributor** rates,
+build and save quotes, send them on WhatsApp, see what changed in each new price sheet, and edit prices and
+discounts from your phone.
 
 No build step. Running it yourself needs only Node 18 or later (no `npm install`). On Netlify, the one dependency
 (`@netlify/blobs`) is installed automatically.
@@ -20,10 +21,13 @@ npm test                     # checks the catalog loads and prices resolve
 
 The repo is ready for Netlify: `netlify.toml` serves `public/` and runs the API as a Function
 (`netlify/functions/api.mjs`). Data lives in **Netlify Blobs** (store `price-list`): the first request copies
-`data/catalog.json` in, and from then on Blobs is the single source of truth. Later deploys never overwrite it.
+`data/catalog.json` in, and from then on Blobs is the single source of truth. Later deploys leave it alone, unless
+`dataRevision` in `catalog.json` goes up (see Rates below).
 
 1. **Environment variables** (Project configuration → Environment variables):
-   - `ADMIN_PIN`: your PIN, 4 or more characters. This is the only one you need.
+   - `ADMIN_PIN`: your PIN, 4 or more characters. This is the only one you need, and only for editing in the app.
+     Make it 10+ characters and not a date, and tick only the **Functions** and **Runtime** scopes: Netlify's secret
+     scan fails the build when a short value shows up in library files.
    - `SESSION_SECRET` is optional on Netlify. If you leave it out, the app creates a random one once and keeps it in Blobs.
 2. **Deploy** in one of these ways:
    - **Drag and drop:** drag the whole `price-list` folder (with `package.json` and `netlify.toml` in it) onto the
@@ -42,10 +46,10 @@ you can see prices.
 |---|---|---|
 | Home | `#/` | Search everything; latest price sheet; brand tiles; quick-find shortcuts |
 | Brand | `#/brand/nishad` | Product-line chips, search inside the brand, list grouped by category, "+" adds to the quote |
-| Product | `#/p/<id>` | Customer and partner prices, change since the last sheet, price history, details, share on WhatsApp |
-| Quotes | `#/quotes`, `#/quotes/saved` | Build a quote at customer or partner rates; save it, reopen it later, and see which prices changed since |
+| Product | `#/p/<id>` | The price at the chosen rate, all four rates, change since the last sheet, price history, details, share on WhatsApp |
+| Quotes | `#/quotes`, `#/quotes/saved` | Build a quote at any rate; save it, reopen it later, and see which prices changed since |
 | Updates | `#/updates` | One view per price sheet: what went up, down or is new, with changes of 40%+ flagged to check |
-| Manage | `#/manage`, `#/edit/<id>` | PIN unlock; edit price, MRP, discount, visibility; one discount for a whole line; download/upload the spreadsheet |
+| Manage | `#/manage`, `#/edit/<id>` | PIN unlock; edit price, MRP, visibility; rate discounts (defaults and per product line); download/upload the spreadsheet |
 
 The bottom bar switches between Home, Quotes, Updates and Manage. The last prices are kept on the phone, so the
 list opens instantly and still works offline.
@@ -78,8 +82,8 @@ server/
   auth.js               <- PIN login, signed tokens, rate limit
   lib/                  <- csv parse/write, atomic file writes
   services/
-    catalogService.js   <- current price, partner price from discount %, price history
-    adminService.js     <- edits + line discounts
+    catalogService.js   <- current customer price, the other rates from the line discounts, price history
+    adminService.js     <- edits + rate discounts
     sheetService.js     <- spreadsheet export, and import with preview (merge rules)
     quoteService.js     <- saved quotes (prices snapshotted from the catalog)
   repositories/
@@ -124,15 +128,43 @@ The request flow is **routes → service → repository → data**. Only the rep
 | Halonix | Non-Lighting (exhaust fans, heaters, irons, cords, bells…) | 64 | Nov 2026 |
 | Halonix | Switchgear (Sûre / Sûre Plus MCB, isolator, RCCB, changeover, DB) | 80 | Nov 2026 |
 
-**Halonix:** customer price = RDP (distributor recommended price, tax paid); MRP is filled in.
-Your landing price (DLP tax paid and pre-tax), pack qty and margin over landing are shown on the product view.
-They are never included in shared prices or quotes. They *are* in the API response, though, so don't expose
-the site publicly without a login. To refresh next month, regenerate the Halonix rows from the new RDP/DLP PDFs.
+**Halonix:** customer price = RDP (distributor recommended price, tax paid), as one flat price; MRP and pack qty
+are filled in. Landing prices (DLP) and margins are **not stored** anywhere in the catalog. To refresh next month,
+take the RDP column from the new PDFs. Leave the DLP columns out of the sheet you upload: any extra column is stored
+and shown on the product page.
 
 Products that are missing from a newer sheet are kept, with a note saying so (search for "Not on the 11/06/2026 sheet").
 To hide one, set `active` to `no`. The company's own product codes are in the **Code** column.
 
-The sheet price is the **customer price**. **Partner discount % is blank** for every product: fill it in per product.
+The sheet price is the **customer price**. The other rates are worked out from it (see below).
+
+## Rates: Customer, Retailer, Distributor, Premium Distributor
+
+Every price on screen follows the **Rate** dropdown (on the brand list, search results, product page; quotes have
+their own). The choice is remembered on the phone.
+
+| rate | price |
+|---|---|
+| Customer | the sheet price (flat) |
+| Retailer | customer × (1 − retailer %) |
+| Distributor | customer × (1 − distributor %) |
+| Premium Distributor | customer × (1 − premium %) |
+
+The discounts start at **5% / 10% / 12%** for every product line. Any product line can have its own value for any
+rate; a line without its own value uses the default. Prices are rounded to the paisa.
+
+**Change them in the app** (needs `ADMIN_PIN`): Manage → **Rate discounts**. Change the defaults, or pick a brand and
+product line and set its own values (leave a box empty to use the default, or tap **Use defaults**). From a product's
+Edit page, "Change the rate discounts for …" jumps straight to its line.
+
+**Change them in the file** (no PIN needed): edit `data/catalog.json` on GitHub:
+- defaults: `"tierDiscounts": { "retailer": 5, "distributor": 10, "premium": 12 }` at the top
+- one line: that sub-brand's `"tierDiscounts": { "retailer": 7 }` (only the rates that differ)
+
+then **add 1 to `"dataRevision"`** at the top and commit. On Netlify the live catalog is kept in Blobs, so a file change
+only reaches the site when `dataRevision` goes up. That *replaces* the live catalog with the file, so anything changed
+in the app since (prices, discounts, uploaded sheets) is lost. If you also edit in the app, download a backup first
+(Manage → Download sheet) and pick one place to make changes. Saved quotes are kept either way.
 
 Everything, including price history, lives in `catalog.json`. **Back it up**: it is your data.
 
@@ -143,15 +175,16 @@ repository layer. A spreadsheet is only a way in and out, generated fresh each t
 
 **Bulk edit in Excel**
 1. Manage → **Download sheet** (or `npm run export`). You get every product, hidden ones too, at today's prices.
-2. Edit it in Excel. Change prices and dates, fill partner discounts, add rows for new products.
+2. Edit it in Excel. Change prices and dates, add rows for new products. The `retailer_price`, `distributor_price` and
+   `premium_price` columns are there to read; they're worked out from the discounts, so the upload ignores them.
 3. Save as **CSV UTF-8 (Comma delimited)**.
 4. Manage → **Upload sheet** (or `npm run import -- file.csv`). You see what will change (new, updated, price changes, or
    errors with line numbers) and confirm before anything is saved.
 
 **A new supplier price list**: put just that supplier's rows in a sheet with the same columns and upload it.
 Rows are matched by `sku`. Matching products are updated, new SKUs are added, and products **not** in the sheet are
-left alone. A column you leave out of the sheet is left alone too, so a sheet without `partner_discount_pct` keeps
-your discounts. A column that is there but empty clears the value. To hide a product, set `active` to `no`.
+left alone. A column you leave out of the sheet is left alone too, so a sheet without `note` keeps your notes.
+A column that is there but empty clears the value. To hide a product, set `active` to `no`.
 
 ### Columns
 
@@ -161,8 +194,6 @@ your discounts. A column that is there but empty clears the value. To hide a pro
 | sub_brand | yes | Platinum Modular |
 | name | yes | 10A Flatino Switch |
 | customer_price | yes | the price from the company sheet |
-| partner_discount_pct | | e.g. `50` or `50%`. Partner price = customer_price × (1 − pct/100) |
-| partner_price | | fixed partner price; overrides the discount when filled |
 | sku | | stable code; keep it the same across updates so price history lines up |
 | category | | group inside a sub-brand (shown as a section heading) |
 | spec | | C series 10kA, 2*+2, Polycarbonate… |
@@ -173,6 +204,7 @@ your discounts. A column that is there but empty clears the value. To hide a pro
 | tags | | extra search words, separated by `;` |
 | note | | shown on the product view |
 | active | | `no` hides the product |
+| retailer_price, distributor_price, premium_price | | in the download only; ignored on upload |
 | *any other column* | | shown on the product view under its header, e.g. **Points**, **Pkt per Master Bag**, **Basic Price (ex-GST)** |
 
 **Price history is kept.** A new `customer_price` with its `effective_from` date is added to the history only when
@@ -185,25 +217,28 @@ Each top-level array is one future database table:
 
 ```jsonc
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
+  "dataRevision": 2,              // add 1 to push a file change to the live site (see Rates)
   "currency": "INR",
   "updatedAt": "2026-12-11",
+  "tierDiscounts": { "retailer": 5, "distributor": 10, "premium": 12 },
   "brands":    [{ "id": "nishad", "name": "Nishad", ... }],
-  "subBrands": [{ "id": "nishad--metal-boxes", "brandId": "nishad", "name": "Metal Boxes", ... }],
+  "subBrands": [{ "id": "nishad--metal-boxes", "brandId": "nishad", "name": "Metal Boxes", "tierDiscounts": {}, ... }],
   "products":  [{
     "id": "nsh-mb-fbp", "sku": "NSH-MB-FBP", "subBrandId": "nishad--metal-boxes",
     "category": "Metal Boxes", "name": "Fan Box Premium", "spec": "FB 8\" - 18/40 PC DLX",
     "unit": "1 pc", "mrp": null, "imageUrl": "/images/nishad-fan-box.jpg",
     "note": "Tata Steel, powder coated, 5 years bond. All prices GST paid",
     "tags": [], "attributes": { "Points": "1" },
-    "partnerDiscountPct": null, "active": true,
+    "active": true,
     "prices": [{ "tier": "customer", "amount": 148, "effectiveFrom": "2026-01-25" }]
   }]
 }
 ```
 
-`brands` → `brands`, `subBrands` → `sub_brands`, `products` → `products` (with `attributes` as a JSONB column),
-and each `products[].prices[]` row → `product_prices`. See `data/schema.sql`.
+`brands` → `brands`, `subBrands` → `sub_brands` (with `tierDiscounts` as a JSONB column), `products` → `products`
+(with `attributes` as a JSONB column), each `products[].prices[]` row → `product_prices`, and `tierDiscounts` →
+`tier_discounts`. See `data/schema.sql`.
 
 ## Moving to a database later
 
@@ -233,14 +268,15 @@ With `Authorization: Bearer <token>`:
 | endpoint | does |
 |---|---|
 | `GET /api/admin/products` | all products, hidden ones too |
-| `PATCH /api/admin/products/:id` | any of `customerPrice` (+ `effectiveFrom`), `mrp`, `partnerDiscountPct`, `active` |
-| `POST /api/admin/line-discount` | `{ subBrandId, category?, partnerDiscountPct }` |
+| `PATCH /api/admin/products/:id` | any of `customerPrice` (+ `effectiveFrom`), `mrp`, `active` |
+| `PUT /api/admin/tier-discounts` | `{ discounts: { retailer, distributor, premium } }` sets the defaults; add `subBrandId` to set one line (`null` = use the default) |
 | `GET /api/admin/prices.csv` | every product as a spreadsheet, built from the catalog |
 | `POST /api/admin/import` | `{ csv, dryRun }`: preview (default) or merge a sheet. Problems come back as `{ ok: false, errors }` |
-| `GET/POST /api/quotes`, `PUT/DELETE /api/quotes/:id` | saved quotes: `{ name, tier, items: [{ productId, qty }] }` |
+| `GET/POST /api/quotes`, `PUT/DELETE /api/quotes/:id` | saved quotes: `{ name, tier, items: [{ productId, qty }] }`, tier = `customer` / `retailer` / `distributor` / `premium` |
 
-Each product comes back with `price: { customer, partner }` (partner is `null` until set), `previousPrice`,
-`partnerSource` (`discount` / `fixed` / `null`), `history` (customer prices, newest first) and `priceUpdatedOn`.
+`/api/catalog` also returns `tiers` (the four rates, in order) and `meta.tierDiscounts` (the defaults).
+Each product comes back with `price: { customer, retailer, distributor, premium }`, `previousPrice` (same keys),
+`discounts` (the % used for this product's line), `history` (customer prices, newest first) and `priceUpdatedOn`.
 
 ## Settings (environment variables)
 
@@ -258,8 +294,8 @@ Each product comes back with `price: { customer, partner }` (partner is `null` u
 ## Things to know before you deploy
 
 - **Viewing prices needs no login.** The PIN protects editing and saved quotes only. Anyone with the URL can
-  see every price, including partner prices and Halonix landing prices. If the site is reachable from the
-  internet, put it behind your host's access protection (basic auth, IP allow-list, or a private network).
+  see every price at every rate, and the rate discounts. Keep anything you don't want seen out of the catalog,
+  or put the site behind your host's access protection (basic auth, IP allow-list, or a private network).
 - Serve it over **HTTPS** when it's online, so the PIN and token aren't sent in plain text.
 - The app writes to `data/`, so deploy it somewhere with a persistent disk (not a read-only or
   throw-away filesystem), and back up `data/` now and then.

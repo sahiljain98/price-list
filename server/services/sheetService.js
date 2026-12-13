@@ -10,8 +10,9 @@
  *   Matching products are updated, new ones are added, products NOT in the sheet are left
  *   alone. So a sheet with only one brand's rows is fine. To hide a product, set active = no.
  * - A column that is present sets that field, and an empty cell clears it. A column that is
- *   absent leaves the field as it is. So a supplier sheet without partner_discount_pct keeps
- *   your discounts.
+ *   absent leaves the field as it is. So a supplier sheet without a note column keeps your notes.
+ * - Rate discounts (Retailer / Distributor / Premium) are set per product line in the app, not
+ *   in the sheet. The export adds the resulting prices as read-only columns; import ignores them.
  * - Price history is kept: a new customer price is added with its effective_from date
  *   (blank = today) only when the amount actually changed.
  * - Any problem in any row: nothing is saved, and every problem is listed with its line number.
@@ -19,14 +20,18 @@
  * Columns (header names are case-insensitive):
  *   required  brand, sub_brand, name, customer_price
  *   optional  sku, category, spec, unit, mrp, effective_from (YYYY-MM-DD or DD/MM/YYYY),
- *             partner_discount_pct, partner_price (fixed; overrides the discount),
  *             image_url, tags (separated by ;), note, active (no = hidden)
+ *   ignored   retailer_price, distributor_price, premium_price (worked out from the discounts),
+ *             partner_discount_pct, partner_price (from older versions)
  *   any other column becomes a product detail shown under its header, e.g. "Points".
  */
 import { parseCsv, stringifyCsv } from '../lib/csv.js';
+import { lineDiscounts, round2, DEFAULT_DISCOUNTS } from './catalogService.js';
 
 const RESERVED = ['brand', 'sub_brand', 'category', 'sku', 'name', 'spec', 'unit', 'customer_price', 'effective_from',
-  'partner_discount_pct', 'partner_price', 'mrp', 'image_url', 'tags', 'note', 'active'];
+  'mrp', 'image_url', 'tags', 'note', 'active'];
+const COMPUTED = ['retailer_price', 'distributor_price', 'premium_price']; // export only
+const IGNORED = [...COMPUTED, 'partner_discount_pct', 'partner_price'];
 const REQUIRED = ['brand', 'sub_brand', 'name', 'customer_price'];
 const MAX_ROWS = 20000;
 
@@ -86,17 +91,19 @@ function createSheetService(repo) {
     };
     const products = snap.products.map((p, i) => ({ p, i })).sort((x, y) => order(x.p, y.p) || x.i - y.i).map(x => x.p);
 
-    const header = [...RESERVED, ...attrKeys];
+    const defaults = { ...DEFAULT_DISCOUNTS, ...(snap.tierDiscounts || {}) };
+    const header = [...RESERVED, ...COMPUTED, ...attrKeys];
     const rows = products.map(p => {
       const sub = subById.get(p.subBrandId);
       const brand = sub && brandById.get(sub.brandId);
       const cust = currentRow(p.prices, 'customer');
-      const part = currentRow(p.prices, 'partner');
+      const d = lineDiscounts(sub, defaults);
+      const at = t => (cust ? round2(cust.amount * (1 - d[t] / 100)) : '');
       const val = {
         brand: brand ? brand.name : '', sub_brand: sub ? sub.name : '', category: p.category, sku: p.sku, name: p.name,
         spec: p.spec, unit: p.unit, customer_price: cust ? cust.amount : '', effective_from: cust ? cust.effectiveFrom : '',
-        partner_discount_pct: p.partnerDiscountPct, partner_price: part ? part.amount : '', mrp: p.mrp,
-        image_url: p.imageUrl, tags: (p.tags || []).join(';'), note: p.note, active: p.active === false ? 'no' : '',
+        mrp: p.mrp, image_url: p.imageUrl, tags: (p.tags || []).join(';'), note: p.note, active: p.active === false ? 'no' : '',
+        retailer_price: at('retailer'), distributor_price: at('distributor'), premium_price: at('premium'),
       };
       return header.map(h => (h in val ? val[h] : (p.attributes || {})[h]) ?? '');
     });
@@ -117,7 +124,7 @@ function createSheetService(repo) {
       return { ok: false, errors: [`Missing column${missing.length > 1 ? 's' : ''}: ${missing.join(', ')}. Found: ${rawHeader.join(', ')}`] };
     }
     const has = c => header.includes(c);
-    const attrCols = header.map((h, i) => (h && !RESERVED.includes(h) ? i : -1)).filter(i => i >= 0);
+    const attrCols = header.map((h, i) => (h && !RESERVED.includes(h) && !IGNORED.includes(h) ? i : -1)).filter(i => i >= 0);
 
     const snap = await repo.getSnapshot();
     const brands = new Map(snap.brands.map(b => [b.id, clone(b)]));
@@ -145,17 +152,6 @@ function createSheetService(repo) {
       const effectiveFrom = effRaw ? toIsoDate(effRaw) : today;
       if (!effectiveFrom) return fail('effective_from must be a date like 2026-06-11 or 11/06/2026');
 
-      let discount;
-      if (has('partner_discount_pct')) {
-        const raw = get('partner_discount_pct').replace(/%$/, '');
-        discount = raw === '' ? null : toNumber(raw);
-        if (discount !== null && (Number.isNaN(discount) || discount < 0 || discount > 100)) return fail('partner_discount_pct must be between 0 and 100');
-      }
-      let partnerFixed;
-      if (has('partner_price')) {
-        partnerFixed = get('partner_price') === '' ? null : toNumber(get('partner_price'));
-        if (partnerFixed !== null && (Number.isNaN(partnerFixed) || partnerFixed <= 0)) return fail('partner_price must be a number above 0');
-      }
       let mrp;
       if (has('mrp')) {
         mrp = toNumber(get('mrp'));
@@ -171,7 +167,7 @@ function createSheetService(repo) {
       }
       const subBrandId = `${brandId}--${slug(subName)}`;
       if (!subs.has(subBrandId)) {
-        const s = { id: subBrandId, brandId, name: subName, sortOrder: subs.size, active: true };
+        const s = { id: subBrandId, brandId, name: subName, sortOrder: subs.size, active: true, tierDiscounts: {} };
         subs.set(subBrandId, s); newSubs.push(s);
       }
 
@@ -182,7 +178,7 @@ function createSheetService(repo) {
       const before = existing.get(id);
       const p = before ? clone(before) : {
         id, sku, subBrandId, category: null, name, spec: null, unit: null, mrp: null, imageUrl: null, note: null,
-        tags: [], attributes: {}, partnerDiscountPct: null, active: true, prices: [],
+        tags: [], attributes: {}, active: true, prices: [],
       };
       p.sku = sku;
       p.subBrandId = subBrandId;
@@ -195,7 +191,6 @@ function createSheetService(repo) {
       if (has('tags')) p.tags = get('tags').split(';').map(t => t.trim()).filter(Boolean);
       if (has('active')) p.active = !/^(no|false|0|n|hidden)$/i.test(get('active'));
       if (mrp !== undefined) p.mrp = mrp;
-      if (discount !== undefined) p.partnerDiscountPct = discount;
       p.attributes = { ...(p.attributes || {}) };
       for (const c of attrCols) {
         const v = (r[c] || '').trim();
@@ -204,10 +199,8 @@ function createSheetService(repo) {
 
       const oldCustomer = currentRow(p.prices, 'customer', effectiveFrom);
       mergePrice(p.prices, 'customer', customer, effectiveFrom);
-      if (partnerFixed !== undefined) {
-        if (partnerFixed === null) p.prices = p.prices.filter(x => x.tier !== 'partner');
-        else mergePrice(p.prices, 'partner', partnerFixed, effectiveFrom);
-      }
+      delete p.partnerDiscountPct; // older field
+      p.prices = p.prices.filter(x => x.tier === 'customer'); // fixed partner prices are gone
       if (before && (!oldCustomer || oldCustomer.amount !== customer)) priceChanges++;
 
       touched.set(id, {

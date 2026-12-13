@@ -20,23 +20,30 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
   assert(catalog.brands.length > 0, 'has brands');
   assert(catalog.products.length > 0, 'has products');
 
+  const r2 = n => Math.round(n * 100) / 100;
+  const subById = new Map(catalog.subBrands.map(s => [s.id, s]));
+  const SENSITIVE = /landing|dlp|margin/i;
   for (const p of catalog.products) {
     assert(typeof p.price.customer === 'number', `${p.sku}: customer price`);
-    assert(p.price.partner === null || typeof p.price.partner === 'number', `${p.sku}: partner price`);
-    assert(catalog.subBrands.some(s => s.id === p.subBrandId), `${p.sku}: sub-brand exists`);
-    if (p.partnerSource === 'discount') {
-      const expected = Math.round(p.price.customer * (1 - p.partnerDiscountPct / 100) * 100) / 100;
-      assert.strictEqual(p.price.partner, expected, `${p.sku}: discount maths`);
+    assert(subById.has(p.subBrandId), `${p.sku}: sub-brand exists`);
+    for (const t of ['retailer', 'distributor', 'premium']) {
+      assert.strictEqual(p.price[t], r2(p.price.customer * (1 - p.discounts[t] / 100)), `${p.sku}: ${t} maths`);
     }
+    assert(!('partner' in p.price), `${p.sku}: no partner price any more`);
+    for (const k of Object.keys(p.attributes || {})) assert(!SENSITIVE.test(k), `${p.sku}: "${k}" should not be in the catalog`);
   }
+  assert.deepStrictEqual(catalog.meta.tierDiscounts, { retailer: 5, distributor: 10, premium: 12 }, 'default discounts');
+  assert.deepStrictEqual(catalog.tiers.map(t => t.id), ['customer', 'retailer', 'distributor', 'premium'], 'tiers');
 
-  // Discount maths on a stub repository: 600 at 12.5% off -> 525
+  // Discount maths on a stub repository: a line's own value wins, the default fills the rest.
+  // 600 -> retailer 12.5% off = 525, distributor default 10% = 540, premium default 12% = 528
   const stub = createCatalogService({
-    getMeta: async () => ({}), listBrands: async () => [], listSubBrands: async () => [],
-    listProducts: async () => ({ items: [], total: 0 }),
-    getProductById: async () => ({ id: 'x', partnerDiscountPct: 12.5, prices: [{ tier: 'customer', amount: 600, effectiveFrom: '2026-01-01' }] }),
+    getMeta: async () => ({ tierDiscounts: { retailer: 5, distributor: 10, premium: 12 } }),
+    listAllSubBrands: async () => [{ id: 'line', tierDiscounts: { retailer: 12.5, distributor: null } }],
+    getProductById: async () => ({ id: 'x', subBrandId: 'line', prices: [{ tier: 'customer', amount: 600, effectiveFrom: '2026-01-01' }] }),
   });
-  assert.strictEqual((await stub.getProduct('x')).price.partner, 525, 'discount applied');
+  const x = await stub.getProduct('x');
+  assert.deepStrictEqual(x.price, { customer: 600, retailer: 525, distributor: 540, premium: 528 }, 'line discounts applied');
 
   const first = catalog.products[0];
   const found = await service.listProducts({ q: first.sku });
@@ -51,6 +58,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
   assert(rt.ok, `round trip import failed: ${(rt.errors || []).join('; ')}`);
   assert.strictEqual(rt.summary.added + rt.summary.updated, 0, 'export -> import round trip changed products');
 
-  const priced = catalog.products.filter(p => p.price.partner != null).length;
-  console.log(`OK: ${catalog.brands.length} brands, ${catalog.subBrands.length} sub-brands, ${catalog.products.length} products, ${priced} with partner price`);
+  const own = catalog.subBrands.filter(s => Object.keys(s.tierDiscounts || {}).length).length;
+  const d = catalog.meta.tierDiscounts;
+  console.log(`OK: ${catalog.brands.length} brands, ${catalog.subBrands.length} sub-brands, ${catalog.products.length} products; `
+    + `discounts retailer ${d.retailer}%, distributor ${d.distributor}%, premium ${d.premium}% (${own} line${own === 1 ? '' : 's'} with their own)`);
 })().catch(err => { console.error('FAIL:', err.message); process.exit(1); });

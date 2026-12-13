@@ -4,7 +4,7 @@
 import { state, search } from '../store.js';
 import { esc } from '../format.js';
 import { icon, renderList } from '../ui.js';
-import { showSeg, bindSeg, bindAdd } from './common.js';
+import { tierSelect, bindTier, bindAdd } from './common.js';
 
 export function render(el, params) {
   const all = params.id === 'all';
@@ -29,12 +29,12 @@ export function render(el, params) {
         ${subs.map(s => `<button type="button" class="chip" data-sub="${esc(s.id)}" aria-pressed="${s.id === subId}">${esc(s.name)}</button>`).join('')}
       </div>` : ''}
     </header>
-    <div class="toolbar"><span id="shown"></span>${showSeg()}</div>
+    <div class="toolbar"><span id="shown"></span>${tierSelect()}</div>
     <div class="page"><ul class="list" id="list"></ul></div>`;
 
   const list = el.querySelector('#list');
   bindAdd(list);
-  bindSeg(el.querySelector('.toolbar'), draw);
+  bindTier(el.querySelector('.toolbar'), draw);
 
   el.querySelector('.chips')?.addEventListener('click', e => {
     const chip = e.target.closest('[data-sub]');

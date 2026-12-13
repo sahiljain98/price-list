@@ -7,16 +7,16 @@
  *
  * All methods are async so a DB-backed implementation fits without changes.
  *
- * Shapes (same as data/catalog.json):
+ * Shapes (same as data/catalog.json; its top level also has tierDiscounts, the defaults):
  *   Brand     { id, name, logoUrl, sortOrder, active }
- *   SubBrand  { id, brandId, name, sortOrder, active }
+ *   SubBrand  { id, brandId, name, sortOrder, active, tierDiscounts: { retailer?, distributor?, premium? } }
  *   Product   { id, sku, subBrandId, category, name, spec, unit, mrp, imageUrl, note,
- *               tags, attributes: { [label]: value }, partnerDiscountPct, active,
+ *               tags, attributes: { [label]: value }, active,
  *               prices: [{ tier, amount, effectiveFrom }] }
  */
 class ProductRepository {
   // ---- reads (active items only) ----
-  /** @returns {Promise<{ currency: string, updatedAt: string, version: string }>} */
+  /** @returns {Promise<{ currency, updatedAt, dataRevision, tierDiscounts, version }>} */
   async getMeta() { throw new Error('not implemented'); }
   /** @returns {Promise<Brand[]>} */
   async listBrands() { throw new Error('not implemented'); }
@@ -30,6 +30,15 @@ class ProductRepository {
   // ---- admin (includes hidden products) ----
   /** @returns {Promise<Product[]>} every product, active or not */
   async listAllProducts() { throw new Error('not implemented'); }
+  /** @returns {Promise<SubBrand[]>} every product line, active or not */
+  async listAllSubBrands() { throw new Error('not implemented'); }
+  /**
+   * Rate discounts (% off the customer price). subBrandId null sets the defaults
+   * ({ retailer, distributor, premium }); a sub-brand id sets that line's own values.
+   * A null value removes the line's own value, so the default applies again.
+   * @returns {Promise<object|null>} the stored values, or null if the line doesn't exist
+   */
+  async setTierDiscounts(subBrandId, values) { throw new Error('not implemented'); }
   /**
    * Load one product, let `mutate(product)` change it, save it.
    * @returns {Promise<Product|null>} the saved product, or null if not found

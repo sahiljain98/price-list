@@ -5,6 +5,9 @@
  */
 import crypto from 'node:crypto';
 import { ValidationError } from './adminService.js';
+import { TIERS } from './catalogService.js';
+
+const TIER_IDS = TIERS.map(t => t.id);
 
 const MAX_LINES = 300;
 
@@ -12,18 +15,19 @@ function createQuoteService(quoteRepo, catalogService) {
   async function build(body, existing) {
     if (!body || typeof body !== 'object') throw new ValidationError('Expected a JSON object');
     const name = String(body.name || '').trim().slice(0, 80);
-    const tier = body.tier === 'partner' ? 'partner' : 'customer';
+    const tier = TIER_IDS.includes(body.tier) ? body.tier : 'customer';
     const input = Array.isArray(body.items) ? body.items : [];
     if (!input.length) throw new ValidationError('A quote needs at least one item');
     if (input.length > MAX_LINES) throw new ValidationError(`At most ${MAX_LINES} items`);
 
+    const byId = new Map((await catalogService.listAllProducts()).filter(p => p.active !== false).map(p => [p.id, p]));
     const lines = [];
     for (const it of input) {
       const qty = Math.floor(Number(it && it.qty));
       if (!it || typeof it.productId !== 'string' || !(qty >= 1 && qty <= 100000)) {
         throw new ValidationError('Each item needs a productId and a qty of 1 or more');
       }
-      const p = await catalogService.getProduct(it.productId);
+      const p = byId.get(it.productId);
       if (!p) continue; // product removed since: drop the line
       lines.push({ productId: p.id, sku: p.sku, name: p.name, spec: p.spec, unit: p.unit, qty, unitPrice: p.price[tier] });
     }

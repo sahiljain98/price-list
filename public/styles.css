@@ -92,7 +92,7 @@ a { color: var(--red); }
 .row-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 .row-price { text-align: right; flex: none; }
 .row-price .c { font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.row-price .pt { font-size: 12px; color: var(--partner); margin-top: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.row-price .pt { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .row-price .pt.none { color: var(--faint); }
 .chg { font-size: 11px; font-weight: 700; margin-left: 3px; }
 .chg.up { color: var(--up); } .chg.down { color: var(--down); }
@@ -115,6 +115,30 @@ a { color: var(--red); }
 .pcard.partner { background: var(--partner-bg); border-color: #BFDBFE; }
 .pcard.partner .lbl, .pcard.partner .note { color: var(--partner-ink); }
 .pcard.partner .val { color: var(--partner); }
+/* rate dropdown + rates */
+.tier-pick { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.tier-pick select { height: 36px; border: 1px solid var(--line-strong); border-radius: 10px; padding: 0 30px 0 10px; font-size: 14px; font-weight: 700; color: var(--ink); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2352525B' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center / 16px; -webkit-appearance: none; appearance: none; max-width: 210px; }
+.card .tier-pick, .rate-head .tier-pick { display: flex; }
+.card .tier-pick select, .rate-head .tier-pick select { flex: 1; max-width: none; height: 44px; font-size: 15px; }
+.pcard.main { background: var(--partner-bg); border-color: #BFDBFE; }
+.pcard.main .lbl, .pcard.main .note { color: var(--partner-ink); }
+.pcard.main .val { color: var(--partner); font-size: 28px; }
+.rates { display: flex; flex-direction: column; padding: 4px; gap: 2px; }
+.rate-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 0; background: transparent; border-radius: 10px; padding: 10px; font-size: 14px; text-align: left; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rate-row.on { background: var(--partner-bg); color: var(--partner-ink); }
+.rate-row.on strong { color: var(--partner); }
+.rates-preview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rates-preview .preview { height: auto; min-height: 46px; padding: 6px 10px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end; }
+.grid3 .field input { padding: 0 8px; }
+.sep { border: 0; border-top: 1px solid var(--line); margin: 2px 0; width: 100%; }
+.table-wrap { overflow-x: auto; }
+.dtable { border-collapse: collapse; width: 100%; font-size: 13px; }
+.dtable th, .dtable td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.dtable th { font-size: 11px; color: var(--muted); font-weight: 600; }
+.dtable td:not(:first-child), .dtable th:not(:first-child) { text-align: right; }
+.dtable td:first-child { white-space: normal; padding-left: 0; }
+.dtable td.own { font-weight: 700; }
 .history { display: flex; flex-direction: column; gap: 8px; }
 .history .h-row { display: flex; justify-content: space-between; font-size: 14px; }
 .history .h-row.old { color: var(--muted); }

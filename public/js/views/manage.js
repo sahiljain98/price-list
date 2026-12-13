@@ -1,10 +1,10 @@
 // Manage: unlock with PIN, find any product (hidden ones too) to edit,
-// set a discount for a whole product line, download the master sheet.
+// rate discounts (defaults and per product line), download / upload the master sheet.
 
-import { state, logout, loadCatalog } from '../store.js';
+import { state, logout, loadCatalog, tiers } from '../store.js';
 import { api } from '../api.js';
 import { esc, norm, money, shortDate, todayIso } from '../format.js';
-import { icon, toast, requirePin, productRow } from '../ui.js';
+import { icon, toast, requirePin, productRow, pctOff } from '../ui.js';
 
 export const keepOnData = true; // keep the import result on screen when the catalog refreshes
 
@@ -15,7 +15,26 @@ export async function adminProducts({ fresh = false } = {}) {
 }
 export const forgetAdminCache = () => { adminCache = null; };
 
-export function render(el) {
+const RATE_TIERS = () => tiers().filter(t => t.id !== 'customer');
+
+/** Read-only table of the discounts in effect, for when editing is off. */
+function discountsTable() {
+  const { subBrands, brands, meta } = state.catalog;
+  const d = meta.tierDiscounts || {};
+  const SHORT = { retailer: 'Retail', distributor: 'Dist.', premium: 'Prem.' };
+  const head = RATE_TIERS().map(t => `<th title="${esc(t.name)}">${esc(SHORT[t.id] || t.name)}</th>`).join('');
+  const rows = brands.flatMap(b => subBrands.filter(s => s.brandId === b.id).map(s => {
+    const own = s.tierDiscounts || {};
+    return `<tr><td>${esc(b.name)} · ${esc(s.name)}</td>${RATE_TIERS().map(t => `<td${own[t.id] != null ? ' class="own"' : ''}>${esc(pctOff(own[t.id] ?? d[t.id]))}</td>`).join('')}</tr>`;
+  }));
+  return `<section class="card" style="display:flex;flex-direction:column;gap:10px">
+    <h2 class="h2" style="font-size:18px">Rate discounts</h2>
+    <p class="muted">% off the customer price. Defaults: ${RATE_TIERS().map(t => `${esc(t.name)} ${esc(pctOff(d[t.id]))}`).join(' · ')}. <b>Bold</b> = the line's own value.</p>
+    <div class="table-wrap"><table class="dtable"><thead><tr><th>Product line</th>${head}</tr></thead><tbody>${rows.join('')}</tbody></table></div>
+  </section>`;
+}
+
+export function render(el, params = {}) {
   el.innerHTML = `<header class="hdr"><div class="hdr-row"><h1>Manage</h1>
     ${state.session.authenticated ? `<span class="sub" style="display:flex;gap:4px;align-items:center">${icon.lock} Unlocked</span>` : ''}</div></header>
     <div class="page" id="body"></div>`;
@@ -25,14 +44,17 @@ export function render(el) {
     body.innerHTML = `<div class="card" style="display:flex;flex-direction:column;gap:8px">
       <strong>Editing is turned off</strong>
       <p class="muted">${esc(state.session.editingNote || 'Set ADMIN_PIN on the server to edit prices and save quotes from here.')}</p>
-      <p class="muted">On Netlify: Project configuration → Environment variables, then redeploy. Running it yourself: <code>ADMIN_PIN=482913 npm start</code>.</p></div>`;
+      <p class="muted">On Netlify: Project configuration → Environment variables, then redeploy. Running it yourself: <code>ADMIN_PIN=482913 npm start</code>.</p>
+      <p class="muted">Without a PIN you can still change the discounts in <code>data/catalog.json</code> (see the README).</p></div>
+      ${discountsTable()}`;
     return;
   }
   if (!state.session.authenticated) {
     body.innerHTML = `<div class="card" style="display:flex;flex-direction:column;gap:10px">
       <strong>Locked</strong><p class="muted">Unlock with your PIN to edit prices, discounts and saved quotes.</p>
       <button type="button" class="btn primary" id="unlock">Unlock</button></div>`;
-    body.querySelector('#unlock').addEventListener('click', async () => { if (await requirePin()) render(el); });
+    body.insertAdjacentHTML('beforeend', discountsTable());
+    body.querySelector('#unlock').addEventListener('click', async () => { if (await requirePin()) render(el, params); });
     return;
   }
 
@@ -47,17 +69,22 @@ export function render(el) {
       <ul class="list" id="found"><li class="muted">Type to search.</li></ul>
     </section>
 
-    <section class="card" style="display:flex;flex-direction:column;gap:12px">
-      <h2 class="h2" style="font-size:18px">Discount for a product line</h2>
-      <p class="muted">Sets the partner discount % on every product in the line. Products can still be changed one by one afterwards.</p>
+    <section class="card" style="display:flex;flex-direction:column;gap:12px" id="rates">
+      <h2 class="h2" style="font-size:18px">Rate discounts</h2>
+      <p class="muted">% off the customer price. Retailer, Distributor and Premium Distributor prices everywhere follow these.</p>
+      <strong style="font-size:14px">Defaults (every product line)</strong>
+      <div class="grid3" id="defInputs"></div>
+      <button type="button" class="btn blue" id="defSave">Save defaults</button>
+      <hr class="sep">
+      <strong style="font-size:14px">One product line</strong>
       <label class="field">Brand<select id="dBrand">${brands.map(b => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('')}</select></label>
       <label class="field">Product line<select id="dSub"></select></label>
-      <label class="field">Category<select id="dCat"></select></label>
-      <div class="grid2">
-        <label class="field">Partner discount (%)<input id="dPct" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="e.g. 10"></label>
-        <button type="button" class="btn blue" id="dApply">Apply</button>
-      </div>
+      <div class="grid3" id="lineInputs"></div>
       <p class="muted" id="dHint"></p>
+      <div class="btn-row">
+        <button type="button" class="btn" id="lineReset">Use defaults</button>
+        <button type="button" class="btn blue" id="lineSave">Save for this line</button>
+      </div>
     </section>
 
     <section class="card" style="display:flex;flex-direction:column;gap:10px">
@@ -95,38 +122,73 @@ export function render(el) {
   find.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(runFind, 120); });
   onlyHidden.addEventListener('change', runFind);
 
-  // ---- line discount ----
-  const dBrand = body.querySelector('#dBrand'), dSub = body.querySelector('#dSub'), dCat = body.querySelector('#dCat');
-  const dPct = body.querySelector('#dPct'), dHint = body.querySelector('#dHint');
-  const fillSubs = () => {
-    dSub.innerHTML = state.catalog.subBrands.filter(s => s.brandId === dBrand.value)
-      .map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
-    fillCats();
+  // ---- rate discounts ----
+  const defaults = () => state.catalog.meta.tierDiscounts || {};
+  const inputs = (prefix, values, placeholders) => RATE_TIERS().map(t => `<label class="field">${esc(t.name)} (%)
+      <input id="${prefix}-${esc(t.id)}" type="number" inputmode="decimal" min="0" max="100" step="0.5"
+        value="${values[t.id] ?? ''}" placeholder="${placeholders ? esc(pctOff(placeholders[t.id])) : ''}"></label>`).join('');
+  const read = (prefix, allowEmpty) => {
+    const out = {};
+    for (const t of RATE_TIERS()) {
+      const v = body.querySelector(`#${prefix}-${t.id}`).value.trim();
+      if (v === '') { if (!allowEmpty) throw new Error(`Enter a ${t.name} discount`); out[t.id] = null; continue; }
+      const n = Number(v);
+      if (!(n >= 0 && n <= 100)) throw new Error(`${t.name} discount must be between 0 and 100`);
+      out[t.id] = n;
+    }
+    return out;
   };
-  const fillCats = () => {
-    const cats = [...new Set(state.catalog.products.filter(p => p.subBrandId === dSub.value).map(p => p.category).filter(Boolean))];
-    dCat.innerHTML = `<option value="">All categories</option>${cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}`;
-    hint();
-  };
-  const hint = () => {
-    const n = state.catalog.products.filter(p => p.subBrandId === dSub.value && (!dCat.value || p.category === dCat.value)).length;
-    dHint.textContent = `${n} product${n === 1 ? '' : 's'} will get this discount.`;
-  };
-  dBrand.addEventListener('change', fillSubs);
-  dSub.addEventListener('change', fillCats);
-  dCat.addEventListener('change', hint);
-  fillSubs();
-  body.querySelector('#dApply').addEventListener('click', async e => {
-    const v = dPct.value.trim();
-    if (v === '' || Number(v) < 0 || Number(v) > 100) { toast('Enter a discount between 0 and 100'); dPct.focus(); return; }
-    e.target.disabled = true;
+  const save = async (btn, payload, msg) => {
+    btn.disabled = true;
     try {
-      const r = await api.lineDiscount({ subBrandId: dSub.value, category: dCat.value || undefined, partnerDiscountPct: Number(v) });
-      toast(`${r.updated} products now ${Number(v)}% off for partners`);
+      await api.tierDiscounts(payload);
       forgetAdminCache();
       await loadCatalog({ force: true });
+      toast(msg);
+      drawRates();
     } catch (err) { toast(err.message); }
-    e.target.disabled = false;
+    btn.disabled = false;
+  };
+
+  const dBrand = body.querySelector('#dBrand'), dSub = body.querySelector('#dSub'), dHint = body.querySelector('#dHint');
+  const startLine = params.line && state.subById.get(params.line);
+  if (startLine) dBrand.value = startLine.brandId;
+  const fillSubs = keep => {
+    dSub.innerHTML = state.catalog.subBrands.filter(s => s.brandId === dBrand.value)
+      .map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+    if (keep && state.subById.has(keep) && state.subById.get(keep).brandId === dBrand.value) dSub.value = keep;
+    drawLine();
+  };
+  const drawLine = () => {
+    const sub = state.subById.get(dSub.value);
+    body.querySelector('#lineInputs').innerHTML = inputs('ln', (sub && sub.tierDiscounts) || {}, defaults());
+    const items = state.catalog.products.filter(p => p.subBrandId === dSub.value);
+    const ex = items[0];
+    dHint.textContent = `${items.length} product${items.length === 1 ? '' : 's'}. Leave a box empty to use the default.`
+      + (ex ? ` Example: ${ex.name}, customer ${money(ex.price.customer)} → ${RATE_TIERS().map(t => `${t.name} ${money(ex.price[t.id])}`).join(', ')}.` : '');
+  };
+  const drawRates = () => {
+    body.querySelector('#defInputs').innerHTML = inputs('df', defaults());
+    fillSubs(dSub.value);
+  };
+  dBrand.addEventListener('change', () => fillSubs());
+  dSub.addEventListener('change', drawLine);
+  drawRates();
+  if (startLine) { dSub.value = startLine.id; drawLine(); setTimeout(() => body.querySelector('#rates').scrollIntoView({ block: 'start' }), 50); }
+
+  body.querySelector('#defSave').addEventListener('click', e => {
+    let discounts;
+    try { discounts = read('df', false); } catch (err) { toast(err.message); return; }
+    save(e.target, { discounts }, 'Default discounts saved');
+  });
+  body.querySelector('#lineSave').addEventListener('click', e => {
+    let discounts;
+    try { discounts = read('ln', true); } catch (err) { toast(err.message); return; }
+    save(e.target, { subBrandId: dSub.value, discounts }, `Saved for ${state.subById.get(dSub.value).name}`);
+  });
+  body.querySelector('#lineReset').addEventListener('click', e => {
+    const discounts = Object.fromEntries(RATE_TIERS().map(t => [t.id, null]));
+    save(e.target, { subBrandId: dSub.value, discounts }, `${state.subById.get(dSub.value).name} now uses the defaults`);
   });
 
   // ---- spreadsheet download / upload ----
@@ -192,5 +254,5 @@ export function render(el) {
     });
   }
 
-  body.querySelector('#lock').addEventListener('click', () => { logout(); forgetAdminCache(); render(el); toast('Locked'); });
+  body.querySelector('#lock').addEventListener('click', () => { logout(); forgetAdminCache(); render(el, params); toast('Locked'); });
 }

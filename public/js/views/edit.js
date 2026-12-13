@@ -1,10 +1,10 @@
-// Edit one product: customer price (+ date), MRP, partner discount %, visibility,
-// and a shortcut to set the same discount for the whole product line.
+// Edit one product: customer price (+ date), MRP, visibility. The other rates follow
+// from the product line's discounts, which are set on the Manage screen.
 
-import { state, loadCatalog } from '../store.js';
+import { state, loadCatalog, tiers } from '../store.js';
 import { api } from '../api.js';
 import { esc, money, todayIso } from '../format.js';
-import { icon, toast, requirePin } from '../ui.js';
+import { icon, toast, requirePin, pctOff } from '../ui.js';
 import { adminProducts, forgetAdminCache } from './manage.js';
 
 export const hideNav = true;
@@ -22,7 +22,6 @@ export async function render(el, params) {
 
   const sub = state.subById.get(p.subBrandId);
   const brand = sub && state.brandById.get(sub.brandId);
-  const lineCount = state.catalog.products.filter(x => x.subBrandId === p.subBrandId).length;
   const backHref = p.active === false ? '#/manage' : `#/p/${encodeURIComponent(p.id)}`;
 
   el.innerHTML = `
@@ -40,23 +39,12 @@ export async function render(el, params) {
           <label class="field">Customer price (₹)<input class="strong" id="price" type="number" inputmode="decimal" min="0.01" step="0.01" value="${p.price.customer ?? ''}" required></label>
           <label class="field">MRP (₹)<input id="mrp" type="number" inputmode="decimal" min="0" step="0.01" value="${p.mrp ?? ''}" placeholder="Optional"></label>
         </div>
-        <div class="grid2">
-          <label class="field">Partner discount (%)<input class="strong blue" id="pct" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="${p.partnerDiscountPct ?? ''}" placeholder="Not set"></label>
-          <div class="preview"><span>Partner price</span><strong id="partnerPreview"></strong></div>
-        </div>
+        <div class="rates-preview" id="ratesPreview"></div>
+        <a class="muted" style="font-size:13px" href="#/manage?line=${encodeURIComponent(p.subBrandId)}">Change the rate discounts for ${esc(sub ? sub.name : 'this line')} →</a>
         <label class="field">New price effective from<input id="from" type="date" value="${todayIso()}"></label>
         <label class="check">Show in price list<input id="active" type="checkbox" ${p.active === false ? '' : 'checked'}></label>
         <p class="muted" id="histNote">Changing the price keeps ${money(p.price.customer)} in the history, so it still shows as “was”.</p>
         <p class="error" id="err" hidden></p>
-      </section>
-
-      <section class="card" style="display:flex;flex-direction:column;gap:10px">
-        <strong style="font-size:14px">Set discount for the whole line</strong>
-        <div class="muted" style="font-size:12px">${esc(sub ? sub.name : '')} · ${lineCount} products</div>
-        <div class="grid2">
-          <label class="field">Discount (%)<input id="linePct" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="${p.partnerDiscountPct ?? ''}"></label>
-          <button type="button" class="btn blue" id="applyLine">Apply to ${lineCount}</button>
-        </div>
       </section>
 
       <div class="footer-bar" style="flex-direction:row">
@@ -67,22 +55,23 @@ export async function render(el, params) {
 
   const $ = id => el.querySelector(`#${id}`);
   const preview = () => {
-    const price = Number($('price').value), d = $('pct').value.trim();
-    $('partnerPreview').textContent = d === '' || !(price > 0) ? 'Not set' : money(Math.round(price * (1 - Number(d) / 100) * 100) / 100);
+    const price = Number($('price').value);
+    $('ratesPreview').innerHTML = tiers().filter(t => t.id !== 'customer').map(t => {
+      const d = (p.discounts && p.discounts[t.id]) || 0;
+      return `<div class="preview"><span>${esc(t.name)} · ${esc(pctOff(d))} off</span><strong>${price > 0 ? money(Math.round(price * (1 - d / 100) * 100) / 100) : '—'}</strong></div>`;
+    }).join('');
   };
-  ['price', 'pct'].forEach(id => $(id).addEventListener('input', preview));
+  $('price').addEventListener('input', preview);
   preview();
 
   $('form').addEventListener('submit', async e => {
     e.preventDefault();
     const err = $('err'); err.hidden = true;
     const patch = {};
-    const price = $('price').value.trim(), mrp = $('mrp').value.trim(), pct = $('pct').value.trim();
+    const price = $('price').value.trim(), mrp = $('mrp').value.trim();
     if (!(Number(price) > 0)) { err.textContent = 'Customer price must be more than 0.'; err.hidden = false; return; }
-    if (pct !== '' && !(Number(pct) >= 0 && Number(pct) <= 100)) { err.textContent = 'Discount must be between 0 and 100.'; err.hidden = false; return; }
     if (Number(price) !== p.price.customer) { patch.customerPrice = Number(price); patch.effectiveFrom = $('from').value || todayIso(); }
     if ((mrp === '' ? null : Number(mrp)) !== (p.mrp ?? null)) patch.mrp = mrp === '' ? null : Number(mrp);
-    if ((pct === '' ? null : Number(pct)) !== (p.partnerDiscountPct ?? null)) patch.partnerDiscountPct = pct === '' ? null : Number(pct);
     if ($('active').checked !== (p.active !== false)) patch.active = $('active').checked;
     if (!Object.keys(patch).length) { toast('Nothing changed'); return; }
 
@@ -96,19 +85,5 @@ export async function render(el, params) {
     } catch (ex) {
       err.textContent = ex.message; err.hidden = false; $('saveBtn').disabled = false;
     }
-  });
-
-  $('applyLine').addEventListener('click', async e => {
-    const v = $('linePct').value.trim();
-    if (v === '' || !(Number(v) >= 0 && Number(v) <= 100)) { toast('Enter a discount between 0 and 100'); return; }
-    e.target.disabled = true;
-    try {
-      const r = await api.lineDiscount({ subBrandId: p.subBrandId, partnerDiscountPct: Number(v) });
-      forgetAdminCache();
-      await loadCatalog({ force: true });
-      $('pct').value = v; p.partnerDiscountPct = Number(v); preview();
-      toast(`${r.updated} products now ${Number(v)}% off for partners`);
-    } catch (ex) { toast(ex.message); }
-    e.target.disabled = false;
   });
 }

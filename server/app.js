@@ -12,13 +12,14 @@
  *
  * Needs "Authorization: Bearer <token>" from /api/login:
  *   GET    /api/admin/products        all products, hidden ones too
- *   PATCH  /api/admin/products/:id    { customerPrice, effectiveFrom, mrp, partnerDiscountPct, active }
- *   POST   /api/admin/line-discount   { subBrandId, category?, partnerDiscountPct }
+ *   PATCH  /api/admin/products/:id    { customerPrice, effectiveFrom, mrp, active }
+ *   PUT    /api/admin/tier-discounts  { subBrandId?, discounts: { retailer, distributor, premium } }
+ *                                     no subBrandId: the defaults; with it: that line (null = default)
  *   GET    /api/admin/prices.csv      every product as a spreadsheet (built from the catalog)
  *   POST   /api/admin/import          { csv, dryRun } merge an edited sheet into the catalog
  *   GET    /api/admin/backup.json     the whole catalog + saved quotes, for safe keeping
  *   GET    /api/quotes                saved quotes
- *   POST   /api/quotes                { name, tier, items: [{ productId, qty }] }
+ *   POST   /api/quotes                { name, tier (customer|retailer|distributor|premium), items: [{ productId, qty }] }
  *   PUT    /api/quotes/:id
  *   DELETE /api/quotes/:id
  *
@@ -44,7 +45,7 @@ class HttpError extends Error {
 
 function createApp({ repos, config }) {
   const catalog = createCatalogService(repos.products);
-  const admin = createAdminService(repos.products);
+  const admin = createAdminService(repos.products, catalog);
   const sheets = createSheetService(repos.products);
   const quotes = createQuoteService(repos.quotes, catalog);
   const auth = createAuth({ pin: config.adminPin, secret: config.sessionSecret, ttlDays: config.sessionDays, requireSecret: !!config.requireSessionSecret });
@@ -121,8 +122,8 @@ function createApp({ repos, config }) {
       return saved ? json(200, saved) : json(404, { error: 'Not found' });
     }
 
-    if (m === 'POST' && p === '/api/admin/line-discount') {
-      return json(200, await admin.applyLineDiscount(readJson(req)));
+    if (m === 'PUT' && p === '/api/admin/tier-discounts') {
+      return json(200, await admin.setTierDiscounts(readJson(req)));
     }
 
     if (m === 'GET' && p === '/api/admin/prices.csv') {

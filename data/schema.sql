@@ -16,7 +16,9 @@ CREATE TABLE sub_brands (
   brand_id    TEXT NOT NULL REFERENCES brands(id) ON DELETE CASCADE,
   name        TEXT NOT NULL,
   sort_order  INTEGER NOT NULL DEFAULT 0,
-  active      BOOLEAN NOT NULL DEFAULT TRUE
+  active      BOOLEAN NOT NULL DEFAULT TRUE,
+  -- this line's own rate discounts (% off customer), e.g. {"retailer": 7}; missing = default
+  tier_discounts JSONB NOT NULL DEFAULT '{}'
 );
 CREATE INDEX idx_sub_brands_brand ON sub_brands(brand_id);
 
@@ -33,18 +35,23 @@ CREATE TABLE products (
   note                  TEXT,
   tags                  TEXT[] NOT NULL DEFAULT '{}',
   attributes            JSONB NOT NULL DEFAULT '{}',  -- extra sheet columns: {"Points": "2", ...}
-  partner_discount_pct  NUMERIC(5,2) CHECK (partner_discount_pct BETWEEN 0 AND 100),
   active                BOOLEAN NOT NULL DEFAULT TRUE
 );
 CREATE INDEX idx_products_sub_brand ON products(sub_brand_id);
 
--- One row per product, per tier, per effective date.
+-- Default rate discounts (catalog.json "tierDiscounts"): one row per rate.
+-- Retailer / Distributor / Premium Distributor price = customer x (1 - pct/100).
+CREATE TABLE tier_discounts (
+  tier   TEXT PRIMARY KEY CHECK (tier IN ('retailer', 'distributor', 'premium')),
+  pct    NUMERIC(5,2) NOT NULL CHECK (pct BETWEEN 0 AND 100)
+);
+INSERT INTO tier_discounts VALUES ('retailer', 5), ('distributor', 10), ('premium', 12);
+
+-- One row per product, per effective date: the flat customer price (the sheet price).
 -- Keeps price history: the current price is the latest row with effective_from <= today.
--- 'customer' rows hold the sheet price. 'partner' rows are only needed for a fixed
--- partner price; otherwise partner = customer x (1 - products.partner_discount_pct/100).
 CREATE TABLE product_prices (
   product_id      TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
-  tier            TEXT NOT NULL CHECK (tier IN ('customer', 'partner')),
+  tier            TEXT NOT NULL DEFAULT 'customer' CHECK (tier = 'customer'),
   amount          NUMERIC(12,2) NOT NULL CHECK (amount >= 0),
   effective_from  DATE NOT NULL,
   PRIMARY KEY (product_id, tier, effective_from)
@@ -62,7 +69,7 @@ ORDER  BY product_id, tier, effective_from DESC;
 CREATE TABLE quotes (
   id          TEXT PRIMARY KEY,               -- 16 hex chars
   name        TEXT NOT NULL DEFAULT '',
-  tier        TEXT NOT NULL CHECK (tier IN ('customer', 'partner')),
+  tier        TEXT NOT NULL CHECK (tier IN ('customer', 'retailer', 'distributor', 'premium')),
   total       NUMERIC(14,2) NOT NULL,
   created_at  TIMESTAMPTZ NOT NULL,
   updated_at  TIMESTAMPTZ NOT NULL

@@ -1,7 +1,13 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
+  "dataRevision": 2,
   "currency": "INR",
   "updatedAt": "2026-12-11",
+  "tierDiscounts": {
+    "retailer": 5,
+    "distributor": 10,
+    "premium": 12
+  },
   "brands": [
     {
       "id": "nishad",
@@ -45,140 +51,160 @@
       "brandId": "nishad",
       "name": "Distribution Boards",
       "sortOrder": 0,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     },
     {
       "id": "nishad--mcb-isolators",
       "brandId": "nishad",
       "name": "MCB & Isolators",
       "sortOrder": 1,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     },
     {
       "id": "nishad--metal-boxes",
       "brandId": "nishad",
       "name": "Metal Boxes",
       "sortOrder": 2,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     },
     {
       "id": "nishad--platinum-modular",
       "brandId": "nishad",
       "name": "Platinum Modular",
       "sortOrder": 3,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     },
     {
       "id": "nishad--surface-boxes",
       "brandId": "nishad",
       "name": "Surface Boxes",
       "sortOrder": 4,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     },
     {
       "id": "nishad--insulation-tape",
       "brandId": "nishad",
       "name": "Insulation Tape",
       "sortOrder": 5,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     },
     {
       "id": "hi-tech--cable-nail-clips",
       "brandId": "hi-tech",
       "name": "Cable Nail Clips",
       "sortOrder": 6,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     },
     {
       "id": "nishad--aluminium-2-core-cable",
       "brandId": "nishad",
       "name": "Aluminium 2 Core Cable",
       "sortOrder": 7,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     },
     {
       "id": "indrason--aluminium-2-core-cable",
       "brandId": "indrason",
       "name": "Aluminium 2 Core Cable",
       "sortOrder": 8,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     },
     {
       "id": "indrason--frlsh-wire",
       "brandId": "indrason",
       "name": "FRLSH Wire",
       "sortOrder": 9,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     },
     {
       "id": "indrason--fr-pvc-multistand-wire",
       "brandId": "indrason",
       "name": "FR PVC Multistand Wire",
       "sortOrder": 10,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     },
     {
       "id": "miraaz--mira-fr-pvc-multistand-wire",
       "brandId": "miraaz",
       "name": "MIRA FR PVC Multistand Wire",
       "sortOrder": 11,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     },
     {
       "id": "nishad--heat-shield-wire",
       "brandId": "nishad",
       "name": "Heat Shield Wire",
       "sortOrder": 12,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     },
     {
       "id": "nishad--ultraguard-wire",
       "brandId": "nishad",
       "name": "UltraGuard Wire",
       "sortOrder": 13,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     },
     {
       "id": "nishad--busbar",
       "brandId": "nishad",
       "name": "Busbar",
       "sortOrder": 14,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     },
     {
       "id": "nishad--changeover-switches",
       "brandId": "nishad",
       "name": "Changeover Switches",
       "sortOrder": 15,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     },
     {
       "id": "nishad--main-reversible-switches",
       "brandId": "nishad",
       "name": "Main & Reversible Switches",
       "sortOrder": 16,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     },
     {
       "id": "halonix--lighting",
       "brandId": "halonix",
       "name": "Lighting",
       "sortOrder": 17,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     },
     {
       "id": "halonix--non-lighting",
       "brandId": "halonix",
       "name": "Non-Lighting",
       "sortOrder": 18,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     },
     {
       "id": "halonix--switchgear",
       "brandId": "halonix",
       "name": "Switchgear",
       "sortOrder": 19,
-      "active": true
+      "active": true,
+      "tierDiscounts": {}
     }
   ],
   "products": [
@@ -199,7 +225,6 @@
         "dist box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -226,7 +251,6 @@
         "dist box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -253,7 +277,6 @@
         "dist box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -280,7 +303,6 @@
         "dist box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -307,7 +329,6 @@
         "dist box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -334,7 +355,6 @@
         "dist box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -361,7 +381,6 @@
         "dist box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -388,7 +407,6 @@
         "dist box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -413,7 +431,6 @@
         "sp"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -438,7 +455,6 @@
         "sp"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -463,7 +479,6 @@
         "sp"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -488,7 +503,6 @@
         "sp"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -513,7 +527,6 @@
         "sp"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -538,7 +551,6 @@
         "sp"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -563,7 +575,6 @@
         "dp"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -588,7 +599,6 @@
         "dp"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -613,7 +623,6 @@
         "dp"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -638,7 +647,6 @@
         "dp"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -663,7 +671,6 @@
         "fp"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -688,7 +695,6 @@
         "fp"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -714,7 +720,6 @@
         "change over"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -740,7 +745,6 @@
         "change over"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -766,7 +770,6 @@
         "metal box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -797,7 +800,6 @@
         "metal box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -823,7 +825,6 @@
         "metal box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -849,7 +850,6 @@
         "metal box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -875,7 +875,6 @@
         "metal box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -901,7 +900,6 @@
         "metal box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -927,7 +925,6 @@
         "metal box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -953,7 +950,6 @@
         "metal box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -979,7 +975,6 @@
         "metal box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1002,7 +997,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1030,7 +1024,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1058,7 +1051,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1086,7 +1078,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1114,7 +1105,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1142,7 +1132,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1170,7 +1159,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1198,7 +1186,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1226,7 +1213,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1254,7 +1240,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1282,7 +1267,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1310,7 +1294,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1338,7 +1321,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1366,7 +1348,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1394,7 +1375,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1422,7 +1402,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1450,7 +1429,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1478,7 +1456,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1506,7 +1483,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1534,7 +1510,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1562,7 +1537,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1590,7 +1564,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1618,7 +1591,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1646,7 +1618,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1674,7 +1645,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1702,7 +1672,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1730,7 +1699,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1758,7 +1726,6 @@
       "note": "Distributor price list. Not on the 11/06/2026 sheet; price is from the earlier sheet",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1781,7 +1748,6 @@
       "note": "Distributor price list. Not on the 11/06/2026 sheet; price is from the earlier sheet",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1804,7 +1770,6 @@
       "note": "Distributor price list. Not on the 11/06/2026 sheet; price is from the earlier sheet",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1827,7 +1792,6 @@
       "note": "Distributor price list. Not on the 11/06/2026 sheet; price is from the earlier sheet",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1850,7 +1814,6 @@
       "note": "Distributor price list. Not on the 11/06/2026 sheet; price is from the earlier sheet",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1877,7 +1840,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1909,7 +1871,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1941,7 +1902,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -1973,7 +1933,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2005,7 +1964,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2037,7 +1995,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2069,7 +2026,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2101,7 +2057,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2133,7 +2088,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2165,7 +2119,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2197,7 +2150,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2229,7 +2181,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2261,7 +2212,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2293,7 +2243,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2325,7 +2274,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2357,7 +2305,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2389,7 +2336,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2421,7 +2367,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2453,7 +2398,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2485,7 +2429,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2517,7 +2460,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2549,7 +2491,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2581,7 +2522,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2613,7 +2553,6 @@
         "sheet"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2643,7 +2582,6 @@
         "surface box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2673,7 +2611,6 @@
         "surface box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2703,7 +2640,6 @@
         "surface box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2733,7 +2669,6 @@
         "surface box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2763,7 +2698,6 @@
         "surface box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2793,7 +2727,6 @@
         "surface box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2823,7 +2756,6 @@
         "surface box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2848,7 +2780,6 @@
         "surface box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2878,7 +2809,6 @@
         "surface box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2909,7 +2839,6 @@
         "insulation"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2938,7 +2867,6 @@
         "Basic Price (ex-GST)": "6.41",
         "Pkt per Master Bag": "750"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2967,7 +2895,6 @@
         "Basic Price (ex-GST)": "7.15",
         "Pkt per Master Bag": "550"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -2996,7 +2923,6 @@
         "Basic Price (ex-GST)": "8.56",
         "Pkt per Master Bag": "450"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3025,7 +2951,6 @@
         "Basic Price (ex-GST)": "10.31",
         "Pkt per Master Bag": "400"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3054,7 +2979,6 @@
         "Basic Price (ex-GST)": "12.97",
         "Pkt per Master Bag": "300"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3083,7 +3007,6 @@
         "Basic Price (ex-GST)": "17.27",
         "Pkt per Master Bag": "220"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3112,7 +3035,6 @@
         "Basic Price (ex-GST)": "18.28",
         "Pkt per Master Bag": "200"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3141,7 +3063,6 @@
         "Basic Price (ex-GST)": "28.69",
         "Pkt per Master Bag": "140"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3170,7 +3091,6 @@
         "Basic Price (ex-GST)": "33.72",
         "Pkt per Master Bag": "100"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3199,7 +3119,6 @@
         "Basic Price (ex-GST)": "35.81",
         "Pkt per Master Bag": "80"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3228,7 +3147,6 @@
         "Basic Price (ex-GST)": "43.00",
         "Pkt per Master Bag": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3257,7 +3175,6 @@
         "Basic Price (ex-GST)": "48.62",
         "Pkt per Master Bag": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3286,7 +3203,6 @@
         "Basic Price (ex-GST)": "69.61",
         "Pkt per Master Bag": "35"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3315,7 +3231,6 @@
         "Basic Price (ex-GST)": "111.92",
         "Pkt per Master Bag": "32"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3344,7 +3259,6 @@
         "Basic Price (ex-GST)": "154.78",
         "Pkt per Master Bag": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3375,7 +3289,6 @@
       "attributes": {
         "Code": "NI06042L"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3411,7 +3324,6 @@
       "attributes": {
         "Code": "NI08065L"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3447,7 +3359,6 @@
       "attributes": {
         "Code": "NI010095L"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3483,7 +3394,6 @@
       "attributes": {
         "Code": "NI0130135L"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3519,7 +3429,6 @@
       "attributes": {
         "Code": "NI0160200L"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3553,7 +3462,6 @@
         "cable"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3582,7 +3490,6 @@
         "cable"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3611,7 +3518,6 @@
         "cable"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3640,7 +3546,6 @@
         "cable"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3669,7 +3574,6 @@
         "cable"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3698,7 +3602,6 @@
         "cable"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3727,7 +3630,6 @@
         "cable"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3757,7 +3659,6 @@
       "attributes": {
         "Code": "NI-10211"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3797,7 +3698,6 @@
       "attributes": {
         "Code": "NI-10214"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3837,7 +3737,6 @@
       "attributes": {
         "Code": "NI-10222"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3877,7 +3776,6 @@
       "attributes": {
         "Code": "NI-10236"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3917,7 +3815,6 @@
       "attributes": {
         "Code": "NI-10256"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3957,7 +3854,6 @@
       "attributes": {
         "Code": "NI-10284"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -3997,7 +3893,6 @@
       "attributes": {
         "Code": "NI-102110"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4036,7 +3931,6 @@
         "multi stand"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4065,7 +3959,6 @@
         "multi stand"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4094,7 +3987,6 @@
         "multi stand"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4123,7 +4015,6 @@
         "multi stand"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4152,7 +4043,6 @@
         "multi stand"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4181,7 +4071,6 @@
         "multi stand"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4210,7 +4099,6 @@
         "multi stand"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4240,7 +4128,6 @@
         "multi stand"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4270,7 +4157,6 @@
         "multi stand"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4300,7 +4186,6 @@
         "multi stand"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4330,7 +4215,6 @@
         "multi stand"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4360,7 +4244,6 @@
         "multi stand"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4390,7 +4273,6 @@
         "multi stand"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4420,7 +4302,6 @@
         "multi stand"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4453,7 +4334,6 @@
         "Code": "N-01111",
         "Coupon (₹)": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4491,7 +4371,6 @@
         "Code": "N-01114",
         "Coupon (₹)": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4529,7 +4408,6 @@
         "Code": "N-01122",
         "Coupon (₹)": "55"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4567,7 +4445,6 @@
         "Code": "N-01136",
         "Coupon (₹)": "70"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4605,7 +4482,6 @@
         "Code": "N-01156",
         "Coupon (₹)": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4643,7 +4519,6 @@
         "Code": "N-01184",
         "Coupon (₹)": "100"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4681,7 +4556,6 @@
         "Code": "N-011110",
         "Coupon (₹)": "100"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4722,7 +4596,6 @@
         "Code": "NI-01211",
         "Coupon (₹)": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4763,7 +4636,6 @@
         "Code": "NI-01214",
         "Coupon (₹)": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4804,7 +4676,6 @@
         "Code": "NI-01222",
         "Coupon (₹)": "65"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4845,7 +4716,6 @@
         "Code": "NI-01236",
         "Coupon (₹)": "70"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4886,7 +4756,6 @@
         "Code": "NI-01256",
         "Coupon (₹)": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4927,7 +4796,6 @@
         "Code": "NI-01284",
         "Coupon (₹)": "100"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4968,7 +4836,6 @@
         "Code": "NI-02110",
         "Coupon (₹)": "100"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -4999,7 +4866,6 @@
         "metal box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5025,7 +4891,6 @@
         "metal box"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5048,7 +4913,6 @@
       "note": "Distributor price list",
       "tags": [],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5074,7 +4938,6 @@
         "pcpm"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5100,7 +4963,6 @@
         "pcpm"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5126,7 +4988,6 @@
         "pcpm"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5152,7 +5013,6 @@
         "pcpm"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5178,7 +5038,6 @@
         "pcpm"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5204,7 +5063,6 @@
         "pcpm"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5230,7 +5088,6 @@
         "pcpm"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5256,7 +5113,6 @@
         "pcpm"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5282,7 +5138,6 @@
         "pcpm"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5307,7 +5162,6 @@
         "fan regulator"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5333,7 +5187,6 @@
         "charger"
       ],
       "attributes": {},
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5362,7 +5215,6 @@
       "attributes": {
         "Code": "NI-BB-295"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5391,7 +5243,6 @@
       "attributes": {
         "Code": "NI-BB-296"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5420,7 +5271,6 @@
       "attributes": {
         "Code": "NI-BB-297"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5449,7 +5299,6 @@
       "attributes": {
         "Code": "NI-BB-298"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5478,7 +5327,6 @@
       "attributes": {
         "Code": "NI-BB-299"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5507,7 +5355,6 @@
       "attributes": {
         "Code": "NI-BB-300"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5537,7 +5384,6 @@
       "attributes": {
         "Code": "NI-C0280"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5567,7 +5413,6 @@
       "attributes": {
         "Code": "NI-C0281"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5597,7 +5442,6 @@
       "attributes": {
         "Code": "NI-C0284"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5627,7 +5471,6 @@
       "attributes": {
         "Code": "NI-C0285"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5657,7 +5500,6 @@
       "attributes": {
         "Code": "NI-C0286"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5688,7 +5530,6 @@
       "attributes": {
         "Code": "NI-C0293"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5719,7 +5560,6 @@
       "attributes": {
         "Code": "NI-C0294"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5747,7 +5587,6 @@
       "attributes": {
         "Code": "NI-MS-272"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5775,7 +5614,6 @@
       "attributes": {
         "Code": "NI-MS-273"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5803,7 +5641,6 @@
       "attributes": {
         "Code": "NI-MS-274"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5831,7 +5668,6 @@
       "attributes": {
         "Code": "NI-MS-275"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5859,7 +5695,6 @@
       "attributes": {
         "Code": "NI-MS-276"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5888,7 +5723,6 @@
       "attributes": {
         "Code": "NI-RS-251"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5917,7 +5751,6 @@
       "attributes": {
         "Code": "NI-RS-252"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5942,12 +5775,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "48",
-        "Landing Price (DLP, tax paid)": "22.14",
-        "DLP Pre-Tax": "18.76",
-        "Margin over Landing": "₹1.77 (8.0%)"
+        "Pack Qty": "48"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -5972,12 +5801,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "41.30",
-        "DLP Pre-Tax": "35.00",
-        "Margin over Landing": "₹3.30 (8.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6002,12 +5827,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "36.23",
-        "DLP Pre-Tax": "30.70",
-        "Margin over Landing": "₹2.89 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6032,12 +5853,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "36.23",
-        "DLP Pre-Tax": "30.70",
-        "Margin over Landing": "₹2.89 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6062,12 +5879,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "91.06",
-        "DLP Pre-Tax": "77.17",
-        "Margin over Landing": "₹7.28 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6092,12 +5905,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "108.69",
-        "DLP Pre-Tax": "92.11",
-        "Margin over Landing": "₹8.70 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6122,12 +5931,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "33.63",
-        "DLP Pre-Tax": "28.50",
-        "Margin over Landing": "₹2.69 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6152,12 +5957,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "100",
-        "Landing Price (DLP, tax paid)": "34.98",
-        "DLP Pre-Tax": "29.64",
-        "Margin over Landing": "₹2.79 (8.0%)"
+        "Pack Qty": "100"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6182,12 +5983,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "47.67",
-        "DLP Pre-Tax": "40.40",
-        "Margin over Landing": "₹3.81 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6212,12 +6009,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "51.92",
-        "DLP Pre-Tax": "44.00",
-        "Margin over Landing": "₹4.15 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6242,12 +6035,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "100",
-        "Landing Price (DLP, tax paid)": "57.82",
-        "DLP Pre-Tax": "49.00",
-        "Margin over Landing": "₹4.63 (8.0%)"
+        "Pack Qty": "100"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6272,12 +6061,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "62.54",
-        "DLP Pre-Tax": "53.00",
-        "Margin over Landing": "₹5.00 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6302,12 +6087,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "88.50",
-        "DLP Pre-Tax": "75.00",
-        "Margin over Landing": "₹7.08 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6332,12 +6113,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "101.31",
-        "DLP Pre-Tax": "85.86",
-        "Margin over Landing": "₹8.11 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6362,12 +6139,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "140.42",
-        "DLP Pre-Tax": "119.00",
-        "Margin over Landing": "₹11.23 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6392,12 +6165,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "155.10",
-        "DLP Pre-Tax": "131.44",
-        "Margin over Landing": "₹12.41 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6422,12 +6191,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "12",
-        "Landing Price (DLP, tax paid)": "193.87",
-        "DLP Pre-Tax": "164.30",
-        "Margin over Landing": "₹15.51 (8.0%)"
+        "Pack Qty": "12"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6452,12 +6217,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "9",
-        "Landing Price (DLP, tax paid)": "190.69",
-        "DLP Pre-Tax": "161.60",
-        "Margin over Landing": "₹15.25 (8.0%)"
+        "Pack Qty": "9"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6482,12 +6243,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "6",
-        "Landing Price (DLP, tax paid)": "290.75",
-        "DLP Pre-Tax": "246.40",
-        "Margin over Landing": "₹23.26 (8.0%)"
+        "Pack Qty": "6"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6512,12 +6269,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "6",
-        "Landing Price (DLP, tax paid)": "398.32",
-        "DLP Pre-Tax": "337.56",
-        "Margin over Landing": "₹31.87 (8.0%)"
+        "Pack Qty": "6"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6542,12 +6295,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "6",
-        "Landing Price (DLP, tax paid)": "622.21",
-        "DLP Pre-Tax": "527.30",
-        "Margin over Landing": "₹49.78 (8.0%)"
+        "Pack Qty": "6"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6572,12 +6321,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "697.26",
-        "DLP Pre-Tax": "590.90",
-        "Margin over Landing": "₹55.78 (8.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6602,12 +6347,8 @@
         "led lamps"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "791.07",
-        "DLP Pre-Tax": "670.40",
-        "Margin over Landing": "₹63.29 (8.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6633,12 +6374,8 @@
         "led mini tube light b22"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "99.19",
-        "DLP Pre-Tax": "84.06",
-        "Margin over Landing": "₹7.93 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6664,12 +6401,8 @@
         "led mini tube light b22"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "145.34",
-        "DLP Pre-Tax": "123.17",
-        "Margin over Landing": "₹11.63 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6695,12 +6428,8 @@
         "led mini tube light b22"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "126.33",
-        "DLP Pre-Tax": "107.06",
-        "Margin over Landing": "₹10.11 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6726,12 +6455,8 @@
         "led mini tube light b22"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "176.86",
-        "DLP Pre-Tax": "149.88",
-        "Margin over Landing": "₹14.15 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6757,12 +6482,8 @@
         "led mini tube light b22"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "303.19",
-        "DLP Pre-Tax": "256.94",
-        "Margin over Landing": "₹24.26 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6788,12 +6509,8 @@
         "led batten streak square"
       ],
       "attributes": {
-        "Pack Qty": "40",
-        "Landing Price (DLP, tax paid)": "97.19",
-        "DLP Pre-Tax": "82.36",
-        "Margin over Landing": "₹7.77 (8.0%)"
+        "Pack Qty": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6819,12 +6536,8 @@
         "led batten streak square"
       ],
       "attributes": {
-        "Pack Qty": "40",
-        "Landing Price (DLP, tax paid)": "103.59",
-        "DLP Pre-Tax": "87.79",
-        "Margin over Landing": "₹8.29 (8.0%)"
+        "Pack Qty": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6850,12 +6563,8 @@
         "led batten streak square"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "99.12",
-        "DLP Pre-Tax": "84.00",
-        "Margin over Landing": "₹7.93 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6881,12 +6590,8 @@
         "led batten streak square"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "102.84",
-        "DLP Pre-Tax": "87.15",
-        "Margin over Landing": "₹8.22 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6912,12 +6617,8 @@
         "led batten streak square"
       ],
       "attributes": {
-        "Pack Qty": "40",
-        "Landing Price (DLP, tax paid)": "102.84",
-        "DLP Pre-Tax": "87.15",
-        "Margin over Landing": "₹8.22 (8.0%)"
+        "Pack Qty": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6943,12 +6644,8 @@
         "led batten streak square"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "110.27",
-        "DLP Pre-Tax": "93.45",
-        "Margin over Landing": "₹8.82 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -6974,12 +6671,8 @@
         "led batten streak square"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "117.71",
-        "DLP Pre-Tax": "99.75",
-        "Margin over Landing": "₹9.41 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7005,12 +6698,8 @@
         "led batten streak square"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "131.33",
-        "DLP Pre-Tax": "111.30",
-        "Margin over Landing": "₹10.51 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7036,12 +6725,8 @@
         "led batten streak square"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "121.42",
-        "DLP Pre-Tax": "102.90",
-        "Margin over Landing": "₹9.72 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7067,12 +6752,8 @@
         "led batten streak square"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "185.85",
-        "DLP Pre-Tax": "157.50",
-        "Margin over Landing": "₹14.87 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7098,12 +6779,8 @@
         "led batten streak square"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "256.45",
-        "DLP Pre-Tax": "217.33",
-        "Margin over Landing": "₹20.52 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7129,12 +6806,8 @@
         "led batten glory pro"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "208.15",
-        "DLP Pre-Tax": "176.40",
-        "Margin over Landing": "₹16.65 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7160,12 +6833,8 @@
         "led batten lotus"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "270.99",
-        "DLP Pre-Tax": "229.65",
-        "Margin over Landing": "₹21.68 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7191,12 +6860,8 @@
         "led batten lotus"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "322.08",
-        "DLP Pre-Tax": "272.95",
-        "Margin over Landing": "₹25.77 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7222,12 +6887,8 @@
         "led batten lotus"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "328.25",
-        "DLP Pre-Tax": "278.18",
-        "Margin over Landing": "₹26.26 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7253,12 +6914,8 @@
         "led batten lotus"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "430.70",
-        "DLP Pre-Tax": "365.00",
-        "Margin over Landing": "₹34.46 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7284,12 +6941,8 @@
         "led batten lotus"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "547.52",
-        "DLP Pre-Tax": "464.00",
-        "Margin over Landing": "₹43.80 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7315,12 +6968,8 @@
         "led batten flatron"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "802.40",
-        "DLP Pre-Tax": "680.00",
-        "Margin over Landing": "₹64.19 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7346,12 +6995,8 @@
         "led batten flatron"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "1056.10",
-        "DLP Pre-Tax": "895.00",
-        "Margin over Landing": "₹84.49 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7377,12 +7022,8 @@
         "led batten flatron"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "863.05",
-        "DLP Pre-Tax": "731.40",
-        "Margin over Landing": "₹69.05 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7408,12 +7049,8 @@
         "led batten flatron"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "1150.74",
-        "DLP Pre-Tax": "975.20",
-        "Margin over Landing": "₹92.05 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7439,12 +7076,8 @@
         "mini spot & halo spot (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "80",
-        "Landing Price (DLP, tax paid)": "56.91",
-        "DLP Pre-Tax": "48.23",
-        "Margin over Landing": "₹4.55 (8.0%)"
+        "Pack Qty": "80"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7470,12 +7103,8 @@
         "mini spot & halo spot (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "113.28",
-        "DLP Pre-Tax": "96.00",
-        "Margin over Landing": "₹9.06 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7501,12 +7130,8 @@
         "mini spot & halo spot (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "147.85",
-        "DLP Pre-Tax": "125.30",
-        "Margin over Landing": "₹11.83 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7532,12 +7157,8 @@
         "mini spot & halo spot (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "197.89",
-        "DLP Pre-Tax": "167.70",
-        "Margin over Landing": "₹15.83 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7563,12 +7184,8 @@
         "mini spot & halo spot (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "252.64",
-        "DLP Pre-Tax": "214.10",
-        "Margin over Landing": "₹20.21 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7594,12 +7211,8 @@
         "ace pro led panel (edge-lit) (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "132.06",
-        "DLP Pre-Tax": "111.91",
-        "Margin over Landing": "₹10.56 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7625,12 +7238,8 @@
         "ace pro led panel (edge-lit) (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "187.82",
-        "DLP Pre-Tax": "159.17",
-        "Margin over Landing": "₹15.03 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7656,12 +7265,8 @@
         "ace pro led panel (edge-lit) (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "269.36",
-        "DLP Pre-Tax": "228.27",
-        "Margin over Landing": "₹21.55 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7687,12 +7292,8 @@
         "ace pro led panel (edge-lit) (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "304.37",
-        "DLP Pre-Tax": "257.94",
-        "Margin over Landing": "₹24.35 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7718,12 +7319,8 @@
         "ace pro led panel (edge-lit) (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "453.21",
-        "DLP Pre-Tax": "384.08",
-        "Margin over Landing": "₹36.26 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7749,12 +7346,8 @@
         "aura downlighters (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "187.82",
-        "DLP Pre-Tax": "159.17",
-        "Margin over Landing": "₹15.03 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7780,12 +7373,8 @@
         "aura downlighters (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "233.09",
-        "DLP Pre-Tax": "197.53",
-        "Margin over Landing": "₹18.64 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7811,12 +7400,8 @@
         "aura downlighters (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "31.65",
-        "DLP Pre-Tax": "26.82",
-        "Margin over Landing": "₹2.53 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7842,12 +7427,8 @@
         "deco spot (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "156.73",
-        "DLP Pre-Tax": "132.82",
-        "Margin over Landing": "₹12.53 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7873,12 +7454,8 @@
         "deco spot (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "156.73",
-        "DLP Pre-Tax": "132.82",
-        "Margin over Landing": "₹12.53 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7904,12 +7481,8 @@
         "cosma neo led panel (back-lit) (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "183.24",
-        "DLP Pre-Tax": "155.29",
-        "Margin over Landing": "₹14.66 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7935,12 +7508,8 @@
         "cosma neo led panel (back-lit) (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "284.31",
-        "DLP Pre-Tax": "240.94",
-        "Margin over Landing": "₹22.74 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7966,12 +7535,8 @@
         "cosma neo led panel (back-lit) (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "296.94",
-        "DLP Pre-Tax": "251.64",
-        "Margin over Landing": "₹23.76 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -7997,12 +7562,8 @@
         "cosma neo led panel (back-lit) (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "442.16",
-        "DLP Pre-Tax": "374.71",
-        "Margin over Landing": "₹35.37 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8027,12 +7588,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "295.00",
-        "DLP Pre-Tax": "250.00",
-        "Margin over Landing": "₹23.60 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8057,12 +7614,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "460.20",
-        "DLP Pre-Tax": "390.00",
-        "Margin over Landing": "₹36.82 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8087,12 +7640,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "206.38",
-        "DLP Pre-Tax": "174.90",
-        "Margin over Landing": "₹16.51 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8117,12 +7666,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "194.70",
-        "DLP Pre-Tax": "165.00",
-        "Margin over Landing": "₹15.58 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8147,12 +7692,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "236.00",
-        "DLP Pre-Tax": "200.00",
-        "Margin over Landing": "₹18.88 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8177,12 +7718,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "381.49",
-        "DLP Pre-Tax": "323.30",
-        "Margin over Landing": "₹30.52 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8207,12 +7744,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "12",
-        "Landing Price (DLP, tax paid)": "477.81",
-        "DLP Pre-Tax": "404.92",
-        "Margin over Landing": "₹38.22 (8.0%)"
+        "Pack Qty": "12"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8237,12 +7770,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "6",
-        "Landing Price (DLP, tax paid)": "650.42",
-        "DLP Pre-Tax": "551.20",
-        "Margin over Landing": "₹52.03 (8.0%)"
+        "Pack Qty": "6"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8267,12 +7796,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "293.44",
-        "DLP Pre-Tax": "248.68",
-        "Margin over Landing": "₹23.47 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8297,12 +7822,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "375.65",
-        "DLP Pre-Tax": "318.35",
-        "Margin over Landing": "₹30.06 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8327,12 +7848,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "12",
-        "Landing Price (DLP, tax paid)": "538.08",
-        "DLP Pre-Tax": "456.00",
-        "Margin over Landing": "₹43.05 (8.0%)"
+        "Pack Qty": "12"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8357,12 +7874,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "12",
-        "Landing Price (DLP, tax paid)": "405.51",
-        "DLP Pre-Tax": "343.65",
-        "Margin over Landing": "₹32.44 (8.0%)"
+        "Pack Qty": "12"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8387,12 +7900,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "12",
-        "Landing Price (DLP, tax paid)": "614.90",
-        "DLP Pre-Tax": "521.10",
-        "Margin over Landing": "₹49.19 (8.0%)"
+        "Pack Qty": "12"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8417,12 +7926,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "155.10",
-        "DLP Pre-Tax": "131.44",
-        "Margin over Landing": "₹12.41 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8447,12 +7952,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "198.38",
-        "DLP Pre-Tax": "168.12",
-        "Margin over Landing": "₹15.87 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8477,12 +7978,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "12",
-        "Landing Price (DLP, tax paid)": "555.86",
-        "DLP Pre-Tax": "471.06",
-        "Margin over Landing": "₹44.46 (8.0%)"
+        "Pack Qty": "12"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8507,12 +8004,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "751.60",
-        "DLP Pre-Tax": "636.95",
-        "Margin over Landing": "₹60.13 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8537,12 +8030,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "845.92",
-        "DLP Pre-Tax": "716.88",
-        "Margin over Landing": "₹67.67 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8567,12 +8056,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "155.47",
-        "DLP Pre-Tax": "131.76",
-        "Margin over Landing": "₹12.44 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8597,12 +8082,8 @@
         "prime series"
       ],
       "attributes": {
-        "Pack Qty": "12",
-        "Landing Price (DLP, tax paid)": "685.44",
-        "DLP Pre-Tax": "580.88",
-        "Margin over Landing": "₹54.83 (8.0%)"
+        "Pack Qty": "12"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8628,12 +8109,8 @@
         "led jazz recessed multi-wattage"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "207.18",
-        "DLP Pre-Tax": "175.58",
-        "Margin over Landing": "₹16.58 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8659,12 +8136,8 @@
         "led jazz recessed multi-wattage"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "233.09",
-        "DLP Pre-Tax": "197.53",
-        "Margin over Landing": "₹18.64 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8690,12 +8163,8 @@
         "orion surface panel (rimless)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "310.77",
-        "DLP Pre-Tax": "263.37",
-        "Margin over Landing": "₹24.87 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8721,12 +8190,8 @@
         "orion surface panel (rimless)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "233.09",
-        "DLP Pre-Tax": "197.53",
-        "Margin over Landing": "₹18.64 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8752,12 +8217,8 @@
         "orion surface panel (rimless)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "258.98",
-        "DLP Pre-Tax": "219.47",
-        "Margin over Landing": "₹20.72 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8783,12 +8244,8 @@
         "unifit series - wall de light"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "193.25",
-        "DLP Pre-Tax": "163.77",
-        "Margin over Landing": "₹15.46 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8814,12 +8271,8 @@
         "unifit series - wall de light"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "193.25",
-        "DLP Pre-Tax": "163.77",
-        "Margin over Landing": "₹15.46 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8845,12 +8298,8 @@
         "unifit series - wall de light"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "183.11",
-        "DLP Pre-Tax": "155.18",
-        "Margin over Landing": "₹14.65 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8875,12 +8324,8 @@
         "flood lights & led street light"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "404.26",
-        "DLP Pre-Tax": "342.59",
-        "Margin over Landing": "₹32.34 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8905,12 +8350,8 @@
         "flood lights & led street light"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "530.59",
-        "DLP Pre-Tax": "449.65",
-        "Margin over Landing": "₹42.45 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8935,12 +8376,8 @@
         "flood lights & led street light"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "694.69",
-        "DLP Pre-Tax": "588.72",
-        "Margin over Landing": "₹55.58 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8965,12 +8402,8 @@
         "flood lights & led street light"
       ],
       "attributes": {
-        "Pack Qty": "6",
-        "Landing Price (DLP, tax paid)": "750.48",
-        "DLP Pre-Tax": "636.00",
-        "Margin over Landing": "₹60.04 (8.0%)"
+        "Pack Qty": "6"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -8995,12 +8428,8 @@
         "flood lights & led street light"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "1563.50",
-        "DLP Pre-Tax": "1325.00",
-        "Margin over Landing": "₹125.08 (8.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9025,12 +8454,8 @@
         "flood lights & led street light"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "447.79",
-        "DLP Pre-Tax": "379.48",
-        "Margin over Landing": "₹35.82 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9055,12 +8480,8 @@
         "flood lights & led street light"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "595.51",
-        "DLP Pre-Tax": "504.67",
-        "Margin over Landing": "₹47.64 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9085,12 +8506,8 @@
         "flood lights & led street light"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "911.21",
-        "DLP Pre-Tax": "772.21",
-        "Margin over Landing": "₹72.89 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9115,12 +8532,8 @@
         "flood lights & led street light"
       ],
       "attributes": {
-        "Pack Qty": "6",
-        "Landing Price (DLP, tax paid)": "1038.66",
-        "DLP Pre-Tax": "880.22",
-        "Margin over Landing": "₹83.10 (8.0%)"
+        "Pack Qty": "6"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9145,12 +8558,8 @@
         "flood lights & led street light"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "2055.94",
-        "DLP Pre-Tax": "1742.32",
-        "Margin over Landing": "₹164.48 (8.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9175,12 +8584,8 @@
         "flood lights & led street light"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "1000.64",
-        "DLP Pre-Tax": "848.00",
-        "Margin over Landing": "₹80.05 (8.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9205,12 +8610,8 @@
         "flood lights & led street light"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "1000.64",
-        "DLP Pre-Tax": "848.00",
-        "Margin over Landing": "₹80.05 (8.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9235,12 +8636,8 @@
         "j - halogen lamp"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "89.68",
-        "DLP Pre-Tax": "76.00",
-        "Margin over Landing": "₹7.17 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9265,12 +8662,8 @@
         "j - halogen lamp"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "147.50",
-        "DLP Pre-Tax": "125.00",
-        "Margin over Landing": "₹11.80 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9295,12 +8688,8 @@
         "j - halogen lamp"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "153.40",
-        "DLP Pre-Tax": "130.00",
-        "Margin over Landing": "₹12.27 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9325,12 +8714,8 @@
         "portable lights & desk lamps"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "313.88",
-        "DLP Pre-Tax": "266.00",
-        "Margin over Landing": "₹25.11 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9355,12 +8740,8 @@
         "portable lights & desk lamps"
       ],
       "attributes": {
-        "Pack Qty": "9",
-        "Landing Price (DLP, tax paid)": "362.26",
-        "DLP Pre-Tax": "307.00",
-        "Margin over Landing": "₹28.98 (8.0%)"
+        "Pack Qty": "9"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9385,12 +8766,8 @@
         "portable lights & desk lamps"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "505.04",
-        "DLP Pre-Tax": "428.00",
-        "Margin over Landing": "₹40.40 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9415,12 +8792,8 @@
         "portable lights & desk lamps"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "632.48",
-        "DLP Pre-Tax": "536.00",
-        "Margin over Landing": "₹50.60 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9445,12 +8818,8 @@
         "portable lights & desk lamps"
       ],
       "attributes": {
-        "Pack Qty": "6",
-        "Landing Price (DLP, tax paid)": "715.08",
-        "DLP Pre-Tax": "606.00",
-        "Margin over Landing": "₹57.21 (8.0%)"
+        "Pack Qty": "6"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9475,12 +8844,8 @@
         "portable lights & desk lamps"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "758.74",
-        "DLP Pre-Tax": "643.00",
-        "Margin over Landing": "₹60.70 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9505,12 +8870,8 @@
         "portable lights & desk lamps"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "797.68",
-        "DLP Pre-Tax": "676.00",
-        "Margin over Landing": "₹63.81 (8.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9535,12 +8896,8 @@
         "torches & flash lights"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "93.22",
-        "DLP Pre-Tax": "79.00",
-        "Margin over Landing": "₹7.46 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9565,12 +8922,8 @@
         "torches & flash lights"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "96.76",
-        "DLP Pre-Tax": "82.00",
-        "Margin over Landing": "₹7.74 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9595,12 +8948,8 @@
         "torches & flash lights"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "106.20",
-        "DLP Pre-Tax": "90.00",
-        "Margin over Landing": "₹8.50 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9625,12 +8974,8 @@
         "torches & flash lights"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "114.46",
-        "DLP Pre-Tax": "97.00",
-        "Margin over Landing": "₹9.16 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9655,12 +9000,8 @@
         "torches & flash lights"
       ],
       "attributes": {
-        "Pack Qty": "80",
-        "Landing Price (DLP, tax paid)": "100.30",
-        "DLP Pre-Tax": "85.00",
-        "Margin over Landing": "₹8.02 (8.0%)"
+        "Pack Qty": "80"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9685,12 +9026,8 @@
         "torches & flash lights"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "208.86",
-        "DLP Pre-Tax": "177.00",
-        "Margin over Landing": "₹16.71 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9715,12 +9052,8 @@
         "torches & flash lights"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "211.22",
-        "DLP Pre-Tax": "179.00",
-        "Margin over Landing": "₹16.90 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9745,12 +9078,8 @@
         "torches & flash lights"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "269.04",
-        "DLP Pre-Tax": "228.00",
-        "Margin over Landing": "₹21.52 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9775,12 +9104,8 @@
         "torches & flash lights"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "518.02",
-        "DLP Pre-Tax": "439.00",
-        "Margin over Landing": "₹41.44 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9805,12 +9130,8 @@
         "torches & flash lights"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "420.08",
-        "DLP Pre-Tax": "356.00",
-        "Margin over Landing": "₹33.61 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9835,12 +9156,8 @@
         "torches & flash lights"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "472.00",
-        "DLP Pre-Tax": "400.00",
-        "Margin over Landing": "₹37.76 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9865,12 +9182,8 @@
         "décorer wall art pc series"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "287.68",
-        "DLP Pre-Tax": "243.80",
-        "Margin over Landing": "₹23.01 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9895,12 +9208,8 @@
         "décorer wall art pc series"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "375.24",
-        "DLP Pre-Tax": "318.00",
-        "Margin over Landing": "₹30.02 (8.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9925,12 +9234,8 @@
         "décorer wall art pc series"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "450.29",
-        "DLP Pre-Tax": "381.60",
-        "Margin over Landing": "₹36.02 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9955,12 +9260,8 @@
         "décorer wall art pc series"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "483.80",
-        "DLP Pre-Tax": "410.00",
-        "Margin over Landing": "₹38.70 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -9985,12 +9286,8 @@
         "décorer wall art pc series"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "387.75",
-        "DLP Pre-Tax": "328.60",
-        "Margin over Landing": "₹31.02 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10015,12 +9312,8 @@
         "décorer wall art pc series"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "295.00",
-        "DLP Pre-Tax": "250.00",
-        "Margin over Landing": "₹23.60 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10045,12 +9338,8 @@
         "décorer wall art pc series"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "324.50",
-        "DLP Pre-Tax": "275.00",
-        "Margin over Landing": "₹25.96 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10075,12 +9364,8 @@
         "décorer wall art pc series"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "413.00",
-        "DLP Pre-Tax": "350.00",
-        "Margin over Landing": "₹33.04 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10105,12 +9390,8 @@
         "ignus - led lamp"
       ],
       "attributes": {
-        "Pack Qty": "100",
-        "Landing Price (DLP, tax paid)": "111.19",
-        "DLP Pre-Tax": "94.23",
-        "Margin over Landing": "₹8.90 (8.0%)"
+        "Pack Qty": "100"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10135,12 +9416,8 @@
         "ignus - led lamp"
       ],
       "attributes": {
-        "Pack Qty": "100",
-        "Landing Price (DLP, tax paid)": "157.98",
-        "DLP Pre-Tax": "133.88",
-        "Margin over Landing": "₹12.64 (8.0%)"
+        "Pack Qty": "100"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10165,12 +9442,8 @@
         "ignus - led lamp"
       ],
       "attributes": {
-        "Pack Qty": "100",
-        "Landing Price (DLP, tax paid)": "195.88",
-        "DLP Pre-Tax": "166.00",
-        "Margin over Landing": "₹15.67 (8.0%)"
+        "Pack Qty": "100"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10196,12 +9469,8 @@
         "led kornet series (concealed)"
       ],
       "attributes": {
-        "Pack Qty": "40",
-        "Landing Price (DLP, tax paid)": "64.10",
-        "DLP Pre-Tax": "54.33",
-        "Margin over Landing": "₹5.13 (8.0%)"
+        "Pack Qty": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10227,12 +9496,8 @@
         "led kornet series (concealed)"
       ],
       "attributes": {
-        "Pack Qty": "40",
-        "Landing Price (DLP, tax paid)": "66.67",
-        "DLP Pre-Tax": "56.50",
-        "Margin over Landing": "₹5.33 (8.0%)"
+        "Pack Qty": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10258,12 +9523,8 @@
         "led kornet series (concealed)"
       ],
       "attributes": {
-        "Pack Qty": "40",
-        "Landing Price (DLP, tax paid)": "76.70",
-        "DLP Pre-Tax": "65.00",
-        "Margin over Landing": "₹6.14 (8.0%)"
+        "Pack Qty": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10289,12 +9550,8 @@
         "led kornet series (concealed)"
       ],
       "attributes": {
-        "Pack Qty": "40",
-        "Landing Price (DLP, tax paid)": "71.18",
-        "DLP Pre-Tax": "60.32",
-        "Margin over Landing": "₹5.69 (8.0%)"
+        "Pack Qty": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10320,12 +9577,8 @@
         "led kornet series (concealed)"
       ],
       "attributes": {
-        "Pack Qty": "40",
-        "Landing Price (DLP, tax paid)": "73.63",
-        "DLP Pre-Tax": "62.40",
-        "Margin over Landing": "₹5.89 (8.0%)"
+        "Pack Qty": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10351,12 +9604,8 @@
         "led kornet series (concealed)"
       ],
       "attributes": {
-        "Pack Qty": "40",
-        "Landing Price (DLP, tax paid)": "116.58",
-        "DLP Pre-Tax": "98.80",
-        "Margin over Landing": "₹9.33 (8.0%)"
+        "Pack Qty": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10382,12 +9631,8 @@
         "led kornet series (concealed)"
       ],
       "attributes": {
-        "Pack Qty": "40",
-        "Landing Price (DLP, tax paid)": "89.36",
-        "DLP Pre-Tax": "75.73",
-        "Margin over Landing": "₹7.15 (8.0%)"
+        "Pack Qty": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10413,12 +9658,8 @@
         "led kornet series (concealed)"
       ],
       "attributes": {
-        "Pack Qty": "40",
-        "Landing Price (DLP, tax paid)": "110.13",
-        "DLP Pre-Tax": "93.33",
-        "Margin over Landing": "₹8.81 (8.0%)"
+        "Pack Qty": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10444,12 +9685,8 @@
         "led kornet series (concealed)"
       ],
       "attributes": {
-        "Pack Qty": "40",
-        "Landing Price (DLP, tax paid)": "147.44",
-        "DLP Pre-Tax": "124.95",
-        "Margin over Landing": "₹11.80 (8.0%)"
+        "Pack Qty": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10475,12 +9712,8 @@
         "led kornet i-glow downlighter"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "179.36",
-        "DLP Pre-Tax": "152.00",
-        "Margin over Landing": "₹14.35 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10506,12 +9739,8 @@
         "led jazz recessed panel (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "116.54",
-        "DLP Pre-Tax": "98.76",
-        "Margin over Landing": "₹9.32 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10537,12 +9766,8 @@
         "led jazz recessed panel (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "168.33",
-        "DLP Pre-Tax": "142.65",
-        "Margin over Landing": "₹13.47 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10568,12 +9793,8 @@
         "led jazz recessed panel (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "194.24",
-        "DLP Pre-Tax": "164.61",
-        "Margin over Landing": "₹15.54 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10599,12 +9820,8 @@
         "led jazz recessed panel (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "246.03",
-        "DLP Pre-Tax": "208.50",
-        "Margin over Landing": "₹19.68 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10630,12 +9847,8 @@
         "led jazz recessed panel (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "258.98",
-        "DLP Pre-Tax": "219.47",
-        "Margin over Landing": "₹20.72 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10661,12 +9874,8 @@
         "led jazz recessed panel (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "310.77",
-        "DLP Pre-Tax": "263.37",
-        "Margin over Landing": "₹24.87 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10692,12 +9901,8 @@
         "led jazz recessed panel (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "155.39",
-        "DLP Pre-Tax": "131.68",
-        "Margin over Landing": "₹12.43 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10723,12 +9928,8 @@
         "led jazz recessed panel (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "233.09",
-        "DLP Pre-Tax": "197.53",
-        "Margin over Landing": "₹18.64 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10754,12 +9955,8 @@
         "led jazz recessed panel (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "317.31",
-        "DLP Pre-Tax": "268.91",
-        "Margin over Landing": "₹25.39 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10785,12 +9982,8 @@
         "led jazz recessed panel 12w-5\"& 15w-6\""
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "207.18",
-        "DLP Pre-Tax": "175.58",
-        "Margin over Landing": "₹16.58 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10816,12 +10009,8 @@
         "led jazz recessed panel 12w-5\"& 15w-6\""
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "233.09",
-        "DLP Pre-Tax": "197.53",
-        "Margin over Landing": "₹18.64 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10847,12 +10036,8 @@
         "led rigel cob downlighter (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "343.97",
-        "DLP Pre-Tax": "291.50",
-        "Margin over Landing": "₹27.52 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10878,12 +10063,8 @@
         "led rigel cob downlighter (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "437.78",
-        "DLP Pre-Tax": "371.00",
-        "Margin over Landing": "₹35.02 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10909,12 +10090,8 @@
         "led rigel cob downlighter (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "587.88",
-        "DLP Pre-Tax": "498.20",
-        "Margin over Landing": "₹47.03 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10940,12 +10117,8 @@
         "led rigel pro cob downlighter (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "430.78",
-        "DLP Pre-Tax": "365.06",
-        "Margin over Landing": "₹34.46 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -10971,12 +10144,8 @@
         "led rigel pro cob downlighter (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "430.78",
-        "DLP Pre-Tax": "365.06",
-        "Margin over Landing": "₹34.46 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11002,12 +10171,8 @@
         "led rigel pro cob downlighter (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "530.59",
-        "DLP Pre-Tax": "449.65",
-        "Margin over Landing": "₹42.45 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11033,12 +10198,8 @@
         "led rigel pro cob downlighter (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "530.59",
-        "DLP Pre-Tax": "449.65",
-        "Margin over Landing": "₹42.45 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11064,12 +10225,8 @@
         "led rigel pro cob downlighter (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "629.03",
-        "DLP Pre-Tax": "533.07",
-        "Margin over Landing": "₹50.32 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11095,12 +10252,8 @@
         "led rigel pro cob downlighter (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "629.03",
-        "DLP Pre-Tax": "533.07",
-        "Margin over Landing": "₹50.32 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11126,12 +10279,8 @@
         "led rigel pro cob downlighter (surface)"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "530.59",
-        "DLP Pre-Tax": "449.65",
-        "Margin over Landing": "₹42.45 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11157,12 +10306,8 @@
         "led rigel pro cob downlighter (surface)"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "718.71",
-        "DLP Pre-Tax": "609.08",
-        "Margin over Landing": "₹57.50 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11188,12 +10333,8 @@
         "galaxy cylindrical cob downlighter"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "387.75",
-        "DLP Pre-Tax": "328.60",
-        "Margin over Landing": "₹31.02 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11219,12 +10360,8 @@
         "galaxy cylindrical cob downlighter"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "569.11",
-        "DLP Pre-Tax": "482.30",
-        "Margin over Landing": "₹45.53 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11250,12 +10387,8 @@
         "galaxy cylindrical cob downlighter"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "737.97",
-        "DLP Pre-Tax": "625.40",
-        "Margin over Landing": "₹59.04 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11281,12 +10414,8 @@
         "orion surface panel (rimless)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "181.29",
-        "DLP Pre-Tax": "153.64",
-        "Margin over Landing": "₹14.50 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11312,12 +10441,8 @@
         "orion surface panel (rimless)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "281.03",
-        "DLP Pre-Tax": "238.16",
-        "Margin over Landing": "₹22.48 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11343,12 +10468,8 @@
         "orion surface panel (rimless)"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "427.31",
-        "DLP Pre-Tax": "362.13",
-        "Margin over Landing": "₹34.19 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11374,12 +10495,8 @@
         "orion surface panel (rimless)"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "448.40",
-        "DLP Pre-Tax": "380.00",
-        "Margin over Landing": "₹35.87 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11405,12 +10522,8 @@
         "orion surface panel (rimless)"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "507.40",
-        "DLP Pre-Tax": "430.00",
-        "Margin over Landing": "₹40.59 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11436,12 +10549,8 @@
         "orion surface panel (rimless)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "284.88",
-        "DLP Pre-Tax": "241.43",
-        "Margin over Landing": "₹22.79 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11467,12 +10576,8 @@
         "surface panels - spiker"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "78.30",
-        "DLP Pre-Tax": "66.36",
-        "Margin over Landing": "₹6.26 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11498,12 +10603,8 @@
         "stella cob downlighter (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "208.51",
-        "DLP Pre-Tax": "176.70",
-        "Margin over Landing": "₹16.68 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11529,12 +10630,8 @@
         "lazer spot downlighters (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "106.20",
-        "DLP Pre-Tax": "90.00",
-        "Margin over Landing": "₹8.50 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11560,12 +10657,8 @@
         "lazer spot downlighters (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "165.20",
-        "DLP Pre-Tax": "140.00",
-        "Margin over Landing": "₹13.22 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11591,12 +10684,8 @@
         "mun pro deep junction (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "128.21",
-        "DLP Pre-Tax": "108.65",
-        "Margin over Landing": "₹10.25 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11622,12 +10711,8 @@
         "mun pro deep junction (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "275.65",
-        "DLP Pre-Tax": "233.60",
-        "Margin over Landing": "₹22.05 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11653,12 +10738,8 @@
         "led downlighter edge-o-glow (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "40",
-        "Landing Price (DLP, tax paid)": "213.72",
-        "DLP Pre-Tax": "181.12",
-        "Margin over Landing": "₹17.10 (8.0%)"
+        "Pack Qty": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11684,12 +10765,8 @@
         "led downlighter edge-o-glow (recessed)"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "336.68",
-        "DLP Pre-Tax": "285.32",
-        "Margin over Landing": "₹26.93 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11714,12 +10791,8 @@
         "strip & rope light"
       ],
       "attributes": {
-        "Pack Qty": "5",
-        "Landing Price (DLP, tax paid)": "577.87",
-        "DLP Pre-Tax": "489.72",
-        "Margin over Landing": "₹46.23 (8.0%)"
+        "Pack Qty": "5"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11744,12 +10817,8 @@
         "strip & rope light"
       ],
       "attributes": {
-        "Pack Qty": "5",
-        "Landing Price (DLP, tax paid)": "801.76",
-        "DLP Pre-Tax": "679.46",
-        "Margin over Landing": "₹64.14 (8.0%)"
+        "Pack Qty": "5"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11774,12 +10843,8 @@
         "strip & rope light"
       ],
       "attributes": {
-        "Pack Qty": "1",
-        "Landing Price (DLP, tax paid)": "3009.00",
-        "DLP Pre-Tax": "2550.00",
-        "Margin over Landing": "₹240.72 (8.0%)"
+        "Pack Qty": "1"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11804,12 +10869,8 @@
         "strip & rope light"
       ],
       "attributes": {
-        "Pack Qty": "1",
-        "Landing Price (DLP, tax paid)": "1517.22",
-        "DLP Pre-Tax": "1285.78",
-        "Margin over Landing": "₹121.38 (8.0%)"
+        "Pack Qty": "1"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11834,12 +10895,8 @@
         "strip & rope light"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "195.12",
-        "DLP Pre-Tax": "165.36",
-        "Margin over Landing": "₹15.61 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11864,12 +10921,8 @@
         "strip & rope light"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "402.76",
-        "DLP Pre-Tax": "341.32",
-        "Margin over Landing": "₹32.22 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11894,12 +10947,8 @@
         "strip & rope light"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "575.37",
-        "DLP Pre-Tax": "487.60",
-        "Margin over Landing": "₹46.03 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11924,12 +10973,8 @@
         "strip & rope light"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "252.66",
-        "DLP Pre-Tax": "214.12",
-        "Margin over Landing": "₹20.21 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11954,12 +10999,8 @@
         "strip & rope light"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "103.82",
-        "DLP Pre-Tax": "87.98",
-        "Margin over Landing": "₹8.30 (8.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -11984,12 +11025,8 @@
         "twinkle decorative light"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "444.66",
-        "DLP Pre-Tax": "376.83",
-        "Margin over Landing": "₹35.57 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12014,12 +11051,8 @@
         "twinkle decorative light"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "425.77",
-        "DLP Pre-Tax": "360.82",
-        "Margin over Landing": "₹34.06 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12044,12 +11077,8 @@
         "twinkle decorative light"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "197.13",
-        "DLP Pre-Tax": "167.06",
-        "Margin over Landing": "₹15.77 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12074,12 +11103,8 @@
         "twinkle decorative light"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "197.13",
-        "DLP Pre-Tax": "167.06",
-        "Margin over Landing": "₹15.77 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12104,12 +11129,8 @@
         "twinkle decorative light"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "133.97",
-        "DLP Pre-Tax": "113.53",
-        "Margin over Landing": "₹10.71 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12134,12 +11155,8 @@
         "twinkle decorative light"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "123.83",
-        "DLP Pre-Tax": "104.94",
-        "Margin over Landing": "₹9.91 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12164,12 +11181,8 @@
         "twinkle decorative light"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "203.38",
-        "DLP Pre-Tax": "172.36",
-        "Margin over Landing": "₹16.28 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12194,12 +11207,8 @@
         "twinkle decorative light"
       ],
       "attributes": {
-        "Pack Qty": "12",
-        "Landing Price (DLP, tax paid)": "419.40",
-        "DLP Pre-Tax": "355.42",
-        "Margin over Landing": "₹33.55 (8.0%)"
+        "Pack Qty": "12"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12224,12 +11233,8 @@
         "twinkle decorative light"
       ],
       "attributes": {
-        "Pack Qty": "12",
-        "Landing Price (DLP, tax paid)": "406.76",
-        "DLP Pre-Tax": "344.71",
-        "Margin over Landing": "₹32.54 (8.0%)"
+        "Pack Qty": "12"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12254,12 +11259,8 @@
         "twinkle decorative light"
       ],
       "attributes": {
-        "Pack Qty": "6",
-        "Landing Price (DLP, tax paid)": "669.43",
-        "DLP Pre-Tax": "567.31",
-        "Margin over Landing": "₹53.55 (8.0%)"
+        "Pack Qty": "6"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12284,12 +11285,8 @@
         "twinkle decorative light"
       ],
       "attributes": {
-        "Pack Qty": "6",
-        "Landing Price (DLP, tax paid)": "656.80",
-        "DLP Pre-Tax": "556.61",
-        "Margin over Landing": "₹52.54 (8.0%)"
+        "Pack Qty": "6"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12314,12 +11311,8 @@
         "twinkle decorative light"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "286.81",
-        "DLP Pre-Tax": "243.06",
-        "Margin over Landing": "₹22.95 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12344,12 +11337,8 @@
         "twinkle decorative light"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "113.69",
-        "DLP Pre-Tax": "96.35",
-        "Margin over Landing": "₹9.10 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12374,12 +11363,8 @@
         "twinkle decorative light"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "118.83",
-        "DLP Pre-Tax": "100.70",
-        "Margin over Landing": "₹9.50 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12404,12 +11389,8 @@
         "twinkle decorative light"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "101.07",
-        "DLP Pre-Tax": "85.65",
-        "Margin over Landing": "₹8.08 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12434,12 +11415,8 @@
         "lumino-track light"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "587.88",
-        "DLP Pre-Tax": "498.20",
-        "Margin over Landing": "₹47.03 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12464,12 +11441,8 @@
         "lumino-track light"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "750.48",
-        "DLP Pre-Tax": "636.00",
-        "Margin over Landing": "₹60.04 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12494,12 +11467,8 @@
         "lumino-track light"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "875.56",
-        "DLP Pre-Tax": "742.00",
-        "Margin over Landing": "₹70.04 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12524,12 +11493,8 @@
         "senso pro motion sensor cabinet lights"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "373.99",
-        "DLP Pre-Tax": "316.94",
-        "Margin over Landing": "₹29.92 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12554,12 +11519,8 @@
         "senso pro motion sensor cabinet lights"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "461.55",
-        "DLP Pre-Tax": "391.14",
-        "Margin over Landing": "₹36.92 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12584,12 +11545,8 @@
         "mr16 / gu10 lamp"
       ],
       "attributes": {
-        "Pack Qty": "100",
-        "Landing Price (DLP, tax paid)": "136.88",
-        "DLP Pre-Tax": "116.00",
-        "Margin over Landing": "₹10.95 (8.0%)"
+        "Pack Qty": "100"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12614,12 +11571,8 @@
         "mr16 / gu10 lamp"
       ],
       "attributes": {
-        "Pack Qty": "100",
-        "Landing Price (DLP, tax paid)": "166.38",
-        "DLP Pre-Tax": "141.00",
-        "Margin over Landing": "₹13.31 (8.0%)"
+        "Pack Qty": "100"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12644,12 +11597,8 @@
         "hll & plc - led lamp"
       ],
       "attributes": {
-        "Pack Qty": "100",
-        "Landing Price (DLP, tax paid)": "349.28",
-        "DLP Pre-Tax": "296.00",
-        "Margin over Landing": "₹27.94 (8.0%)"
+        "Pack Qty": "100"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12674,12 +11623,8 @@
         "hll & plc - led lamp"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "414.18",
-        "DLP Pre-Tax": "351.00",
-        "Margin over Landing": "₹33.13 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12704,12 +11649,8 @@
         "hll & plc - led lamp"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "78.42",
-        "DLP Pre-Tax": "66.46",
-        "Margin over Landing": "₹6.28 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12734,12 +11675,8 @@
         "hll & plc - led lamp"
       ],
       "attributes": {
-        "Pack Qty": "50",
-        "Landing Price (DLP, tax paid)": "78.42",
-        "DLP Pre-Tax": "66.46",
-        "Margin over Landing": "₹6.28 (8.0%)"
+        "Pack Qty": "50"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12764,12 +11701,8 @@
         "bulk head"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "157.98",
-        "DLP Pre-Tax": "133.88",
-        "Margin over Landing": "₹12.64 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12794,12 +11727,8 @@
         "bulk head"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "227.40",
-        "DLP Pre-Tax": "192.71",
-        "Margin over Landing": "₹18.19 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12824,12 +11753,8 @@
         "bulk head"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "240.02",
-        "DLP Pre-Tax": "203.41",
-        "Margin over Landing": "₹19.21 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12854,12 +11779,8 @@
         "mh -single ended tubular"
       ],
       "attributes": {
-        "Pack Qty": "25",
-        "Landing Price (DLP, tax paid)": "560.00",
-        "DLP Pre-Tax": "474.58",
-        "Margin over Landing": "₹44.80 (8.0%)"
+        "Pack Qty": "25"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12884,12 +11805,8 @@
         "mh -single ended tubular"
       ],
       "attributes": {
-        "Pack Qty": "25",
-        "Landing Price (DLP, tax paid)": "632.01",
-        "DLP Pre-Tax": "535.60",
-        "Margin over Landing": "₹50.56 (8.0%)"
+        "Pack Qty": "25"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12914,12 +11831,8 @@
         "led lumin street light"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "631.65",
-        "DLP Pre-Tax": "535.30",
-        "Margin over Landing": "₹50.54 (8.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12944,12 +11857,8 @@
         "led lumin street light"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "631.65",
-        "DLP Pre-Tax": "535.30",
-        "Margin over Landing": "₹50.54 (8.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -12974,12 +11883,8 @@
         "led recess/surface 2x2 panel"
       ],
       "attributes": {
-        "Pack Qty": "6",
-        "Landing Price (DLP, tax paid)": "1182.01",
-        "DLP Pre-Tax": "1001.70",
-        "Margin over Landing": "₹94.56 (8.0%)"
+        "Pack Qty": "6"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13004,12 +11909,8 @@
         "led recess/surface 2x2 panel"
       ],
       "attributes": {
-        "Pack Qty": "2",
-        "Landing Price (DLP, tax paid)": "1733.61",
-        "DLP Pre-Tax": "1469.16",
-        "Margin over Landing": "₹138.69 (8.0%)"
+        "Pack Qty": "2"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13034,12 +11935,8 @@
         "led recess/surface 2x2 panel"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "1724.16",
-        "DLP Pre-Tax": "1461.15",
-        "Margin over Landing": "₹137.93 (8.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13065,12 +11962,8 @@
         "vent-o-air neo hs"
       ],
       "attributes": {
-        "Pack Qty": "6",
-        "Landing Price (DLP, tax paid)": "1058.18",
-        "DLP Pre-Tax": "896.76",
-        "Margin over Landing": "₹52.91 (5.0%)"
+        "Pack Qty": "6"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13096,12 +11989,8 @@
         "vent-o-air neo hs"
       ],
       "attributes": {
-        "Pack Qty": "6",
-        "Landing Price (DLP, tax paid)": "1146.98",
-        "DLP Pre-Tax": "972.02",
-        "Margin over Landing": "₹57.35 (5.0%)"
+        "Pack Qty": "6"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13127,12 +12016,8 @@
         "vent-o-air neo hs"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "991.20",
-        "DLP Pre-Tax": "840.00",
-        "Margin over Landing": "₹49.56 (5.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13158,12 +12043,8 @@
         "vent-o-air neo hs"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "1073.80",
-        "DLP Pre-Tax": "910.00",
-        "Margin over Landing": "₹53.69 (5.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13189,12 +12070,8 @@
         "vent-o-air neo"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "915.59",
-        "DLP Pre-Tax": "775.92",
-        "Margin over Landing": "₹45.77 (5.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13220,12 +12097,8 @@
         "vent-o-air neo"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "983.13",
-        "DLP Pre-Tax": "833.16",
-        "Margin over Landing": "₹49.16 (5.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13251,12 +12124,8 @@
         "vent-o-air neo"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "1091.95",
-        "DLP Pre-Tax": "925.38",
-        "Margin over Landing": "₹54.60 (5.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13282,12 +12151,8 @@
         "vent-o-air dx"
       ],
       "attributes": {
-        "Pack Qty": "6",
-        "Landing Price (DLP, tax paid)": "915.59",
-        "DLP Pre-Tax": "775.92",
-        "Margin over Landing": "₹45.77 (5.0%)"
+        "Pack Qty": "6"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13313,12 +12178,8 @@
         "vent-o-air dx"
       ],
       "attributes": {
-        "Pack Qty": "6",
-        "Landing Price (DLP, tax paid)": "983.13",
-        "DLP Pre-Tax": "833.16",
-        "Margin over Landing": "₹49.16 (5.0%)"
+        "Pack Qty": "6"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13344,12 +12205,8 @@
         "vent-o-air dx"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "1091.95",
-        "DLP Pre-Tax": "925.38",
-        "Margin over Landing": "₹54.60 (5.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13375,12 +12232,8 @@
         "vent-o-air plus"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "942.82",
-        "DLP Pre-Tax": "799.00",
-        "Margin over Landing": "₹47.14 (5.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13406,12 +12259,8 @@
         "vent-o-air plus"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "1043.12",
-        "DLP Pre-Tax": "884.00",
-        "Margin over Landing": "₹52.16 (5.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13437,12 +12286,8 @@
         "axo-air rg"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "673.78",
-        "DLP Pre-Tax": "571.00",
-        "Margin over Landing": "₹33.69 (5.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13468,12 +12313,8 @@
         "axo-air rg"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "759.92",
-        "DLP Pre-Tax": "644.00",
-        "Margin over Landing": "₹38.00 (5.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13499,12 +12340,8 @@
         "axo-air rg"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "696.20",
-        "DLP Pre-Tax": "590.00",
-        "Margin over Landing": "₹34.81 (5.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13530,12 +12367,8 @@
         "axo-air rg"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "781.16",
-        "DLP Pre-Tax": "662.00",
-        "Margin over Landing": "₹39.06 (5.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13561,12 +12394,8 @@
         "axo-air rg deco pro"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "1103.30",
-        "DLP Pre-Tax": "935.00",
-        "Margin over Landing": "₹55.17 (5.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13592,12 +12421,8 @@
         "axo-air rg deco pro"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "1103.30",
-        "DLP Pre-Tax": "935.00",
-        "Margin over Landing": "₹55.17 (5.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13623,12 +12448,8 @@
         "axo-air rg deco pro"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "1103.30",
-        "DLP Pre-Tax": "935.00",
-        "Margin over Landing": "₹55.17 (5.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13654,12 +12475,8 @@
         "axo-air rg deco pro"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "1103.30",
-        "DLP Pre-Tax": "935.00",
-        "Margin over Landing": "₹55.17 (5.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13685,12 +12502,8 @@
         "fresh-o-air metal exhaust fans"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "1116.28",
-        "DLP Pre-Tax": "946.00",
-        "Margin over Landing": "₹55.81 (5.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13716,12 +12529,8 @@
         "fresh-o-air metal exhaust fans"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "1326.32",
-        "DLP Pre-Tax": "1124.00",
-        "Margin over Landing": "₹66.32 (5.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13747,12 +12556,8 @@
         "fresh-o-air metal exhaust fans"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "1287.38",
-        "DLP Pre-Tax": "1091.00",
-        "Margin over Landing": "₹64.37 (5.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13777,12 +12582,8 @@
         "versatil inv table fan"
       ],
       "attributes": {
-        "Pack Qty": "2",
-        "Landing Price (DLP, tax paid)": "2891.00",
-        "DLP Pre-Tax": "2450.00",
-        "Margin over Landing": "₹144.55 (5.0%)"
+        "Pack Qty": "2"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13807,12 +12608,8 @@
         "decorative/portable fan with light"
       ],
       "attributes": {
-        "Pack Qty": "15",
-        "Landing Price (DLP, tax paid)": "850.54",
-        "DLP Pre-Tax": "720.80",
-        "Margin over Landing": "₹42.53 (5.0%)"
+        "Pack Qty": "15"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13837,12 +12634,8 @@
         "decorative/portable fan with light"
       ],
       "attributes": {
-        "Pack Qty": "6",
-        "Landing Price (DLP, tax paid)": "896.80",
-        "DLP Pre-Tax": "760.00",
-        "Margin over Landing": "₹44.84 (5.0%)"
+        "Pack Qty": "6"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13867,12 +12660,8 @@
         "pvc insulation tape"
       ],
       "attributes": {
-        "Pack Qty": "480",
-        "Landing Price (DLP, tax paid)": "8.26",
-        "DLP Pre-Tax": "7.00",
-        "Margin over Landing": "₹0.41 (5.0%)"
+        "Pack Qty": "480"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13897,12 +12686,8 @@
         "pvc insulation tape"
       ],
       "attributes": {
-        "Pack Qty": "400",
-        "Landing Price (DLP, tax paid)": "17.70",
-        "DLP Pre-Tax": "15.00",
-        "Margin over Landing": "₹0.89 (5.0%)"
+        "Pack Qty": "400"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13927,12 +12712,8 @@
         "intelion ups inverter"
       ],
       "attributes": {
-        "Pack Qty": "1",
-        "Landing Price (DLP, tax paid)": "27258.00",
-        "DLP Pre-Tax": "23100.00",
-        "Margin over Landing": "₹1362.90 (5.0%)"
+        "Pack Qty": "1"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13957,12 +12738,8 @@
         "door bells"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "125.08",
-        "DLP Pre-Tax": "106.00",
-        "Margin over Landing": "₹10.01 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -13987,12 +12764,8 @@
         "door bells"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "140.72",
-        "DLP Pre-Tax": "119.25",
-        "Margin over Landing": "₹11.25 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14017,12 +12790,8 @@
         "door bells"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "202.63",
-        "DLP Pre-Tax": "171.72",
-        "Margin over Landing": "₹16.21 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14047,12 +12816,8 @@
         "multi-plugs & extn. cords"
       ],
       "attributes": {
-        "Pack Qty": "80",
-        "Landing Price (DLP, tax paid)": "68.44",
-        "DLP Pre-Tax": "58.00",
-        "Margin over Landing": "₹5.48 (8.0%)"
+        "Pack Qty": "80"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14077,12 +12842,8 @@
         "multi-plugs & extn. cords"
       ],
       "attributes": {
-        "Pack Qty": "40",
-        "Landing Price (DLP, tax paid)": "160.06",
-        "DLP Pre-Tax": "135.65",
-        "Margin over Landing": "₹12.81 (8.0%)"
+        "Pack Qty": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14107,12 +12868,8 @@
         "multi-plugs & extn. cords"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "306.80",
-        "DLP Pre-Tax": "260.00",
-        "Margin over Landing": "₹24.54 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14137,12 +12894,8 @@
         "multi-plugs & extn. cords"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "274.94",
-        "DLP Pre-Tax": "233.00",
-        "Margin over Landing": "₹22.00 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14167,12 +12920,8 @@
         "multi-plugs & extn. cords"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "362.26",
-        "DLP Pre-Tax": "307.00",
-        "Margin over Landing": "₹28.98 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14197,12 +12946,8 @@
         "multi-plugs & extn. cords"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "369.34",
-        "DLP Pre-Tax": "313.00",
-        "Margin over Landing": "₹29.55 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14227,12 +12972,8 @@
         "multi-plugs & extn. cords"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "405.92",
-        "DLP Pre-Tax": "344.00",
-        "Margin over Landing": "₹32.47 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14257,12 +12998,8 @@
         "multi-plugs & extn. cords"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "449.58",
-        "DLP Pre-Tax": "381.00",
-        "Margin over Landing": "₹35.97 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14287,12 +13024,8 @@
         "plug tops"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "43.66",
-        "DLP Pre-Tax": "37.00",
-        "Margin over Landing": "₹3.49 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14317,12 +13050,8 @@
         "plug tops"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "67.26",
-        "DLP Pre-Tax": "57.00",
-        "Margin over Landing": "₹5.38 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14347,12 +13076,8 @@
         "plug tops"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "49.56",
-        "DLP Pre-Tax": "42.00",
-        "Margin over Landing": "₹3.96 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14377,12 +13102,8 @@
         "plug tops"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "77.88",
-        "DLP Pre-Tax": "66.00",
-        "Margin over Landing": "₹6.23 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14407,12 +13128,8 @@
         "combine box"
       ],
       "attributes": {
-        "Pack Qty": "40",
-        "Landing Price (DLP, tax paid)": "143.96",
-        "DLP Pre-Tax": "122.00",
-        "Margin over Landing": "₹11.52 (8.0%)"
+        "Pack Qty": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14437,12 +13154,8 @@
         "combine box"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "274.94",
-        "DLP Pre-Tax": "233.00",
-        "Margin over Landing": "₹22.00 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14467,12 +13180,8 @@
         "bug zappers"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "241.90",
-        "DLP Pre-Tax": "205.00",
-        "Margin over Landing": "₹19.35 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14497,12 +13206,8 @@
         "bug zappers"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "253.70",
-        "DLP Pre-Tax": "215.00",
-        "Margin over Landing": "₹20.30 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14527,12 +13232,8 @@
         "bug zappers"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "394.12",
-        "DLP Pre-Tax": "334.00",
-        "Margin over Landing": "₹31.53 (8.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14557,12 +13258,8 @@
         "electric room heaters"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "837.80",
-        "DLP Pre-Tax": "710.00",
-        "Margin over Landing": "₹67.02 (8.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14587,12 +13284,8 @@
         "electric room heaters"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "863.05",
-        "DLP Pre-Tax": "731.40",
-        "Margin over Landing": "₹69.05 (8.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14617,12 +13310,8 @@
         "electric room heaters"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "3894.00",
-        "DLP Pre-Tax": "3300.00",
-        "Margin over Landing": "₹311.52 (8.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14647,12 +13336,8 @@
         "electric room heaters"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "1675.60",
-        "DLP Pre-Tax": "1420.00",
-        "Margin over Landing": "₹134.05 (8.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14677,12 +13362,8 @@
         "electric room heaters"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "1203.60",
-        "DLP Pre-Tax": "1020.00",
-        "Margin over Landing": "₹96.29 (8.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14707,12 +13388,8 @@
         "electric room heaters"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "1239.00",
-        "DLP Pre-Tax": "1050.00",
-        "Margin over Landing": "₹99.12 (8.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14737,12 +13414,8 @@
         "electric room heaters"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "1788.64",
-        "DLP Pre-Tax": "1515.80",
-        "Margin over Landing": "₹143.10 (8.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14767,12 +13440,8 @@
         "electric iron (dry & steam)"
       ],
       "attributes": {
-        "Pack Qty": "12",
-        "Landing Price (DLP, tax paid)": "460.20",
-        "DLP Pre-Tax": "390.00",
-        "Margin over Landing": "₹36.82 (8.0%)"
+        "Pack Qty": "12"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14797,12 +13466,8 @@
         "electric iron (dry & steam)"
       ],
       "attributes": {
-        "Pack Qty": "12",
-        "Landing Price (DLP, tax paid)": "554.60",
-        "DLP Pre-Tax": "470.00",
-        "Margin over Landing": "₹44.37 (8.0%)"
+        "Pack Qty": "12"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14827,12 +13492,8 @@
         "electric iron (dry & steam)"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "885.00",
-        "DLP Pre-Tax": "750.00",
-        "Margin over Landing": "₹70.80 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14857,12 +13518,8 @@
         "electric iron (dry & steam)"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "914.50",
-        "DLP Pre-Tax": "775.00",
-        "Margin over Landing": "₹73.16 (8.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14887,12 +13544,8 @@
         "immersion water heater"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "460.20",
-        "DLP Pre-Tax": "390.00",
-        "Margin over Landing": "₹36.82 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14917,12 +13570,8 @@
         "immersion water heater"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "483.80",
-        "DLP Pre-Tax": "410.00",
-        "Margin over Landing": "₹38.70 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14947,12 +13596,8 @@
         "immersion water heater"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "424.80",
-        "DLP Pre-Tax": "360.00",
-        "Margin over Landing": "₹33.98 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -14977,12 +13622,8 @@
         "immersion water heater"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "448.40",
-        "DLP Pre-Tax": "380.00",
-        "Margin over Landing": "₹35.87 (8.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15007,12 +13648,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "240",
-        "Landing Price (DLP, tax paid)": "107.32",
-        "DLP Pre-Tax": "90.95",
-        "Margin over Landing": "₹5.37 (5.0%)"
+        "Pack Qty": "240"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15037,12 +13674,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "240",
-        "Landing Price (DLP, tax paid)": "107.32",
-        "DLP Pre-Tax": "90.95",
-        "Margin over Landing": "₹5.37 (5.0%)"
+        "Pack Qty": "240"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15067,12 +13700,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "240",
-        "Landing Price (DLP, tax paid)": "107.32",
-        "DLP Pre-Tax": "90.95",
-        "Margin over Landing": "₹5.37 (5.0%)"
+        "Pack Qty": "240"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15097,12 +13726,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "240",
-        "Landing Price (DLP, tax paid)": "107.32",
-        "DLP Pre-Tax": "90.95",
-        "Margin over Landing": "₹5.37 (5.0%)"
+        "Pack Qty": "240"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15127,12 +13752,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "240",
-        "Landing Price (DLP, tax paid)": "107.32",
-        "DLP Pre-Tax": "90.95",
-        "Margin over Landing": "₹5.37 (5.0%)"
+        "Pack Qty": "240"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15157,12 +13778,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "240",
-        "Landing Price (DLP, tax paid)": "107.32",
-        "DLP Pre-Tax": "90.95",
-        "Margin over Landing": "₹5.37 (5.0%)"
+        "Pack Qty": "240"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15187,12 +13804,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "240",
-        "Landing Price (DLP, tax paid)": "123.73",
-        "DLP Pre-Tax": "104.86",
-        "Margin over Landing": "₹6.19 (5.0%)"
+        "Pack Qty": "240"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15217,12 +13830,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "240",
-        "Landing Price (DLP, tax paid)": "146.46",
-        "DLP Pre-Tax": "124.12",
-        "Margin over Landing": "₹7.32 (5.0%)"
+        "Pack Qty": "240"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15247,12 +13856,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "318.18",
-        "DLP Pre-Tax": "269.64",
-        "Margin over Landing": "₹15.90 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15277,12 +13882,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "318.18",
-        "DLP Pre-Tax": "269.64",
-        "Margin over Landing": "₹15.90 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15307,12 +13908,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "318.18",
-        "DLP Pre-Tax": "269.64",
-        "Margin over Landing": "₹15.90 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15337,12 +13934,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "318.18",
-        "DLP Pre-Tax": "269.64",
-        "Margin over Landing": "₹15.90 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15367,12 +13960,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "351.00",
-        "DLP Pre-Tax": "297.46",
-        "Margin over Landing": "₹17.55 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15397,12 +13986,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "414.13",
-        "DLP Pre-Tax": "350.96",
-        "Margin over Landing": "₹20.71 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15427,12 +14012,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "80",
-        "Landing Price (DLP, tax paid)": "525.24",
-        "DLP Pre-Tax": "445.12",
-        "Margin over Landing": "₹26.26 (5.0%)"
+        "Pack Qty": "80"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15457,12 +14038,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "80",
-        "Landing Price (DLP, tax paid)": "573.22",
-        "DLP Pre-Tax": "485.78",
-        "Margin over Landing": "₹28.66 (5.0%)"
+        "Pack Qty": "80"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15487,12 +14064,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "80",
-        "Landing Price (DLP, tax paid)": "621.20",
-        "DLP Pre-Tax": "526.44",
-        "Margin over Landing": "₹31.06 (5.0%)"
+        "Pack Qty": "80"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15517,12 +14090,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "715.89",
-        "DLP Pre-Tax": "606.69",
-        "Margin over Landing": "₹35.80 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15547,12 +14116,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "763.87",
-        "DLP Pre-Tax": "647.35",
-        "Margin over Landing": "₹38.20 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15577,12 +14142,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "843.42",
-        "DLP Pre-Tax": "714.76",
-        "Margin over Landing": "₹42.17 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15607,12 +14168,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "286.61",
-        "DLP Pre-Tax": "242.89",
-        "Margin over Landing": "₹14.33 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15637,12 +14194,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "318.18",
-        "DLP Pre-Tax": "269.64",
-        "Margin over Landing": "₹15.90 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15667,12 +14220,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "366.15",
-        "DLP Pre-Tax": "310.30",
-        "Margin over Landing": "₹18.31 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15697,12 +14246,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "636.35",
-        "DLP Pre-Tax": "539.28",
-        "Margin over Landing": "₹31.82 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15727,12 +14272,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "684.33",
-        "DLP Pre-Tax": "579.94",
-        "Margin over Landing": "₹34.22 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15757,12 +14298,8 @@
         "halonix mcb sûre"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "796.70",
-        "DLP Pre-Tax": "675.17",
-        "Margin over Landing": "₹39.84 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15787,12 +14324,8 @@
         "halonix sûre isolator"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "238.63",
-        "DLP Pre-Tax": "202.23",
-        "Margin over Landing": "₹11.93 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15817,12 +14350,8 @@
         "halonix sûre isolator"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "255.05",
-        "DLP Pre-Tax": "216.14",
-        "Margin over Landing": "₹12.75 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15847,12 +14376,8 @@
         "halonix sûre isolator"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "510.09",
-        "DLP Pre-Tax": "432.28",
-        "Margin over Landing": "₹25.50 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15877,12 +14402,8 @@
         "halonix sûre isolator"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "541.66",
-        "DLP Pre-Tax": "459.03",
-        "Margin over Landing": "₹27.08 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15907,12 +14428,8 @@
         "changeover"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "477.26",
-        "DLP Pre-Tax": "404.46",
-        "Margin over Landing": "₹23.87 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15937,12 +14454,8 @@
         "changeover"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "525.24",
-        "DLP Pre-Tax": "445.12",
-        "Margin over Landing": "₹26.26 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15967,12 +14480,8 @@
         "changeover"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "955.79",
-        "DLP Pre-Tax": "809.99",
-        "Margin over Landing": "₹47.79 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -15997,12 +14506,8 @@
         "changeover"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "1066.90",
-        "DLP Pre-Tax": "904.15",
-        "Margin over Landing": "₹53.34 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16027,12 +14532,8 @@
         "rccb"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "1027.76",
-        "DLP Pre-Tax": "870.98",
-        "Margin over Landing": "₹51.38 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16057,12 +14558,8 @@
         "rccb"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "1027.76",
-        "DLP Pre-Tax": "870.98",
-        "Margin over Landing": "₹51.38 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16087,12 +14584,8 @@
         "rccb"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "1157.80",
-        "DLP Pre-Tax": "981.19",
-        "Margin over Landing": "₹57.89 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16117,12 +14610,8 @@
         "rccb"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "1157.80",
-        "DLP Pre-Tax": "981.19",
-        "Margin over Landing": "₹57.89 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16147,12 +14636,8 @@
         "rccb"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "1433.05",
-        "DLP Pre-Tax": "1214.45",
-        "Margin over Landing": "₹71.65 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16177,12 +14662,8 @@
         "rccb"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "1433.05",
-        "DLP Pre-Tax": "1214.45",
-        "Margin over Landing": "₹71.65 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16207,12 +14688,8 @@
         "rccb"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "1592.14",
-        "DLP Pre-Tax": "1349.27",
-        "Margin over Landing": "₹79.61 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16237,12 +14714,8 @@
         "rccb"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "1592.14",
-        "DLP Pre-Tax": "1349.27",
-        "Margin over Landing": "₹79.61 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16267,12 +14740,8 @@
         "distribution board spn"
       ],
       "attributes": {
-        "Pack Qty": "24",
-        "Landing Price (DLP, tax paid)": "588.37",
-        "DLP Pre-Tax": "498.62",
-        "Margin over Landing": "₹29.42 (5.0%)"
+        "Pack Qty": "24"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16297,12 +14766,8 @@
         "distribution board spn"
       ],
       "attributes": {
-        "Pack Qty": "20",
-        "Landing Price (DLP, tax paid)": "662.87",
-        "DLP Pre-Tax": "561.75",
-        "Margin over Landing": "₹33.14 (5.0%)"
+        "Pack Qty": "20"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16327,12 +14792,8 @@
         "distribution board spn"
       ],
       "attributes": {
-        "Pack Qty": "16",
-        "Landing Price (DLP, tax paid)": "736.10",
-        "DLP Pre-Tax": "623.81",
-        "Margin over Landing": "₹36.80 (5.0%)"
+        "Pack Qty": "16"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16357,12 +14818,8 @@
         "distribution board spn"
       ],
       "attributes": {
-        "Pack Qty": "16",
-        "Landing Price (DLP, tax paid)": "809.33",
-        "DLP Pre-Tax": "685.87",
-        "Margin over Landing": "₹40.46 (5.0%)"
+        "Pack Qty": "16"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16387,12 +14844,8 @@
         "distribution board spn"
       ],
       "attributes": {
-        "Pack Qty": "12",
-        "Landing Price (DLP, tax paid)": "883.82",
-        "DLP Pre-Tax": "749.00",
-        "Margin over Landing": "₹44.19 (5.0%)"
+        "Pack Qty": "12"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16417,12 +14870,8 @@
         "distribution board spn"
       ],
       "attributes": {
-        "Pack Qty": "10",
-        "Landing Price (DLP, tax paid)": "1030.28",
-        "DLP Pre-Tax": "873.12",
-        "Margin over Landing": "₹51.52 (5.0%)"
+        "Pack Qty": "10"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16447,12 +14896,8 @@
         "distribution board tpn"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "1693.15",
-        "DLP Pre-Tax": "1434.87",
-        "Margin over Landing": "₹84.65 (5.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16477,12 +14922,8 @@
         "distribution board tpn"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "1987.33",
-        "DLP Pre-Tax": "1684.18",
-        "Margin over Landing": "₹99.37 (5.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16507,12 +14948,8 @@
         "distribution board tpn"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "2281.52",
-        "DLP Pre-Tax": "1933.49",
-        "Margin over Landing": "₹114.07 (5.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16537,12 +14974,8 @@
         "distribution board tpn"
       ],
       "attributes": {
-        "Pack Qty": "4",
-        "Landing Price (DLP, tax paid)": "2723.43",
-        "DLP Pre-Tax": "2307.99",
-        "Margin over Landing": "₹136.17 (5.0%)"
+        "Pack Qty": "4"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16567,12 +15000,8 @@
         "mini mcb surface"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "221.84",
-        "DLP Pre-Tax": "188.00",
-        "Margin over Landing": "₹11.09 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16597,12 +15026,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "107.32",
-        "DLP Pre-Tax": "90.95",
-        "Margin over Landing": "₹5.37 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16627,12 +15052,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "107.32",
-        "DLP Pre-Tax": "90.95",
-        "Margin over Landing": "₹5.37 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16657,12 +15078,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "107.32",
-        "DLP Pre-Tax": "90.95",
-        "Margin over Landing": "₹5.37 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16687,12 +15104,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "107.32",
-        "DLP Pre-Tax": "90.95",
-        "Margin over Landing": "₹5.37 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16717,12 +15130,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "107.32",
-        "DLP Pre-Tax": "90.95",
-        "Margin over Landing": "₹5.37 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16747,12 +15156,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "107.32",
-        "DLP Pre-Tax": "90.95",
-        "Margin over Landing": "₹5.37 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16777,12 +15182,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "139.24",
-        "DLP Pre-Tax": "118.00",
-        "Margin over Landing": "₹6.96 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16807,12 +15208,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "239.89",
-        "DLP Pre-Tax": "203.30",
-        "Margin over Landing": "₹12.00 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16837,12 +15234,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "318.18",
-        "DLP Pre-Tax": "269.64",
-        "Margin over Landing": "₹15.90 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16867,12 +15260,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "318.18",
-        "DLP Pre-Tax": "269.64",
-        "Margin over Landing": "₹15.90 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16897,12 +15286,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "318.18",
-        "DLP Pre-Tax": "269.64",
-        "Margin over Landing": "₹15.90 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16927,12 +15312,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "318.18",
-        "DLP Pre-Tax": "269.64",
-        "Margin over Landing": "₹15.90 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16957,12 +15338,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "529.82",
-        "DLP Pre-Tax": "449.00",
-        "Margin over Landing": "₹26.49 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -16987,12 +15364,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "555.54",
-        "DLP Pre-Tax": "470.80",
-        "Margin over Landing": "₹27.78 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -17017,12 +15390,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "40",
-        "Landing Price (DLP, tax paid)": "496.20",
-        "DLP Pre-Tax": "420.51",
-        "Margin over Landing": "₹24.81 (5.0%)"
+        "Pack Qty": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -17047,12 +15416,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "40",
-        "Landing Price (DLP, tax paid)": "858.57",
-        "DLP Pre-Tax": "727.60",
-        "Margin over Landing": "₹42.93 (5.0%)"
+        "Pack Qty": "40"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -17077,12 +15442,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "715.89",
-        "DLP Pre-Tax": "606.69",
-        "Margin over Landing": "₹35.80 (5.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -17107,12 +15468,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "1085.84",
-        "DLP Pre-Tax": "920.20",
-        "Margin over Landing": "₹54.29 (5.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -17137,12 +15494,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "1123.71",
-        "DLP Pre-Tax": "952.30",
-        "Margin over Landing": "₹56.19 (5.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -17167,12 +15520,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "286.61",
-        "DLP Pre-Tax": "242.89",
-        "Margin over Landing": "₹14.33 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -17197,12 +15546,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "397.72",
-        "DLP Pre-Tax": "337.05",
-        "Margin over Landing": "₹19.88 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -17227,12 +15572,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "636.35",
-        "DLP Pre-Tax": "539.28",
-        "Margin over Landing": "₹31.82 (5.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -17257,12 +15598,8 @@
         "halonix mcb sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "30",
-        "Landing Price (DLP, tax paid)": "1010.08",
-        "DLP Pre-Tax": "856.00",
-        "Margin over Landing": "₹50.50 (5.0%)"
+        "Pack Qty": "30"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -17287,12 +15624,8 @@
         "halonix isolator sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "354.00",
-        "DLP Pre-Tax": "300.00",
-        "Margin over Landing": "₹17.70 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -17317,12 +15650,8 @@
         "halonix isolator sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "708.00",
-        "DLP Pre-Tax": "600.00",
-        "Margin over Landing": "₹35.40 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -17347,12 +15676,8 @@
         "halonix isolator sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "120",
-        "Landing Price (DLP, tax paid)": "371.70",
-        "DLP Pre-Tax": "315.00",
-        "Margin over Landing": "₹18.59 (5.0%)"
+        "Pack Qty": "120"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {
@@ -17377,12 +15702,8 @@
         "halonix isolator sûre plus"
       ],
       "attributes": {
-        "Pack Qty": "60",
-        "Landing Price (DLP, tax paid)": "749.30",
-        "DLP Pre-Tax": "635.00",
-        "Margin over Landing": "₹37.47 (5.0%)"
+        "Pack Qty": "60"
       },
-      "partnerDiscountPct": null,
       "active": true,
       "prices": [
         {

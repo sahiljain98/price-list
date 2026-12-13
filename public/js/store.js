@@ -4,9 +4,19 @@
 import { api, token, request } from './api.js';
 import { setCurrency, norm } from './format.js';
 
-const CACHE_KEY = 'pl.catalog.v2';
+const CACHE_KEY = 'pl.catalog.v3';
 const QUOTE_KEY = 'pl.quote.v2';
-const PREF_KEY = 'pl.prefs.v1';
+const PREF_KEY = 'pl.prefs.v2';
+
+// The rates, in order. The server sends the same list with the catalog.
+export const DEFAULT_TIERS = [
+  { id: 'customer', name: 'Customer' },
+  { id: 'retailer', name: 'Retailer' },
+  { id: 'distributor', name: 'Distributor' },
+  { id: 'premium', name: 'Premium Distributor' },
+];
+const TIER_IDS = DEFAULT_TIERS.map(t => t.id);
+const validTier = t => (TIER_IDS.includes(t) ? t : 'customer');
 
 const listeners = new Set();
 export const onChange = fn => { listeners.add(fn); return () => listeners.delete(fn); };
@@ -25,9 +35,14 @@ export const state = {
   index: [],
   offline: false,
   session: { editingEnabled: false, authenticated: false },
-  prefs: { show: 'both', ...(storage.get(PREF_KEY) || {}) },
+  prefs: { tier: 'customer', ...(storage.get(PREF_KEY) || {}) },
   quote: { name: '', tier: 'customer', items: {}, savedId: null, ...(storage.get(QUOTE_KEY) || {}) },
 };
+state.prefs.tier = validTier(state.prefs.tier);
+state.quote.tier = validTier(state.quote.tier); // older quotes may say "partner"
+
+export const tiers = () => (state.catalog && state.catalog.tiers) || DEFAULT_TIERS;
+export const tierName = id => (tiers().find(t => t.id === id) || { name: id }).name;
 
 // ---------- catalog ----------
 
@@ -95,8 +110,9 @@ export function search(q, { brandId, subBrandId } = {}) {
 
 // ---------- prefs ----------
 
-export function setShow(show) {
-  state.prefs.show = show;
+/** The rate the price list shows (Customer, Retailer, Distributor, Premium Distributor). */
+export function setTier(tier) {
+  state.prefs.tier = validTier(tier);
   storage.set(PREF_KEY, state.prefs);
   emit('prefs');
 }
@@ -106,6 +122,8 @@ export function setShow(show) {
 function saveQuote() { storage.set(QUOTE_KEY, state.quote); emit('quote'); }
 
 export function setQty(id, qty) {
+  // A new quote starts at the rate the price list is showing.
+  if (qty > 0 && !Object.keys(state.quote.items).length && !state.quote.savedId) state.quote.tier = state.prefs.tier;
   if (qty > 0) state.quote.items[id] = Math.min(100000, Math.floor(qty)); else delete state.quote.items[id];
   saveQuote();
 }
@@ -113,7 +131,7 @@ export const addQty = (id, n = 1) => setQty(id, (state.quote.items[id] || 0) + n
 export function setQuoteField(k, v) { state.quote[k] = v; saveQuote(); }
 export function clearQuote() { state.quote = { name: '', tier: state.quote.tier, items: {}, savedId: null }; saveQuote(); }
 export function loadQuote(q) {
-  state.quote = { name: q.name || '', tier: q.tier, items: {}, savedId: q.id };
+  state.quote = { name: q.name || '', tier: validTier(q.tier), items: {}, savedId: q.id };
   for (const l of q.lines) if (state.productById.has(l.productId)) state.quote.items[l.productId] = l.qty;
   saveQuote();
 }

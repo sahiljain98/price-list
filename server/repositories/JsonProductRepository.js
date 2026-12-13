@@ -39,10 +39,11 @@ class JsonProductRepository extends ProductRepository {
     const products = raw.products.filter(p => p.active !== false && subBrandById.has(p.subBrandId));
 
     this.cache = {
-      meta: { currency: raw.currency, updatedAt: raw.updatedAt, version },
+      meta: { currency: raw.currency, updatedAt: raw.updatedAt, dataRevision: raw.dataRevision || 1, tierDiscounts: raw.tierDiscounts || {}, version },
       brands, subBrands, subBrandById, products,
       productById: new Map(products.map(p => [p.id, p])),
       allProducts: raw.products,
+      allSubBrands: raw.subBrands,
     };
     this.cacheVersion = version;
     return this.cache;
@@ -78,6 +79,31 @@ class JsonProductRepository extends ProductRepository {
   async getProductById(id) { return (await this.load()).productById.get(id) || null; }
 
   async listAllProducts() { return (await this.load()).allProducts; }
+  async listAllSubBrands() { return (await this.load()).allSubBrands; }
+
+  /**
+   * Set rate discounts. subBrandId null = the defaults; otherwise that product line's
+   * own values (a null value removes the line's own value, so the default applies).
+   */
+  setTierDiscounts(subBrandId, values) {
+    return this.queue(async () => {
+      const raw = await this.readRaw();
+      let target;
+      if (subBrandId) {
+        const sb = raw.subBrands.find(s => s.id === subBrandId);
+        if (!sb) return null;
+        target = sb.tierDiscounts = { ...(sb.tierDiscounts || {}) };
+      } else {
+        target = raw.tierDiscounts = { ...(raw.tierDiscounts || {}) };
+      }
+      for (const [k, v] of Object.entries(values)) { if (v == null) delete target[k]; else target[k] = v; }
+      raw.updatedAt = new Date().toISOString().slice(0, 10);
+      validateCatalog(raw);
+      await this.writeRaw(raw);
+      this.cache = null;
+      return { ...target };
+    });
+  }
 
   async updateProduct(id, mutate) {
     const changed = await this.updateProducts(p => p.id === id, mutate);
@@ -86,7 +112,7 @@ class JsonProductRepository extends ProductRepository {
 
   async getSnapshot() {
     const raw = await this.readRaw();
-    return { currency: raw.currency, brands: raw.brands, subBrands: raw.subBrands, products: raw.products };
+    return { currency: raw.currency, dataRevision: raw.dataRevision, tierDiscounts: raw.tierDiscounts, brands: raw.brands, subBrands: raw.subBrands, products: raw.products };
   }
 
   upsert({ brands = [], subBrands = [], products = [] }) {

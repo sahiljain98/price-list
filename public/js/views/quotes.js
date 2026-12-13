@@ -1,6 +1,7 @@
 // Quotes: the quote being built (#/quotes) and saved quotes (#/quotes/saved).
 
-import { state, setQty, setQuoteField, clearQuote, loadQuote, quoteLines, quoteTotal } from '../store.js';
+import { state, setQty, setQuoteField, clearQuote, loadQuote, quoteLines, quoteTotal, tierName } from '../store.js';
+import { tierSelect } from './common.js';
 import { api, ApiError } from '../api.js';
 import { esc, money, date, shortDate } from '../format.js';
 import { toast, requirePin, shareWhatsApp, copyText, subLine } from '../ui.js';
@@ -54,10 +55,7 @@ function renderCurrent(body) {
       <label class="field">Quote for
         <input id="qName" placeholder="Customer or shop name" maxlength="80" value="${esc(q.name)}">
       </label>
-      <div class="seg wide" role="group" aria-label="Price tier">
-        <button type="button" data-tier="customer" aria-pressed="${q.tier === 'customer'}">Customer rates</button>
-        <button type="button" data-tier="partner" aria-pressed="${q.tier === 'partner'}">Partner rates</button>
-      </div>
+      ${tierSelect({ id: 'qTier', value: q.tier, label: 'Quote at', attr: 'data-quote-tier' })}
       <div>${lines.map(l => `<div class="q-line" data-id="${esc(l.p.id)}">
           <div style="flex:1;min-width:0">
             <div class="nm">${esc(l.p.name)}</div>
@@ -66,7 +64,7 @@ function renderCurrent(body) {
           <div class="stepper sm"><button type="button" data-d="-1" aria-label="Decrease">−</button><input type="number" inputmode="numeric" min="0" value="${l.qty}" aria-label="Quantity"><button type="button" data-d="1" aria-label="Increase">+</button></div>
           <div class="amt">${l.amount == null ? '—' : money(l.amount)}</div>
         </div>`).join('')}</div>
-      ${missing ? `<p class="warn">${missing} item${missing === 1 ? ' has' : 's have'} no ${q.tier} price and ${missing === 1 ? 'is' : 'are'} left out of the total.</p>` : ''}
+      ${missing ? `<p class="warn">${missing} item${missing === 1 ? ' has' : 's have'} no ${esc(tierName(q.tier).toLowerCase())} price and ${missing === 1 ? 'is' : 'are'} left out of the total.</p>` : ''}
       <div class="q-total"><span style="font-weight:600">Total · ${pcs} pcs</span><b>${money(quoteTotal(lines))}</b></div>
       <div class="btn-row">
         <button type="button" class="btn" id="save">${q.savedId ? 'Save changes' : 'Save quote'}</button>
@@ -83,13 +81,13 @@ function renderCurrent(body) {
 
   body.addEventListener('input', e => { if (e.target.id === 'qName') setQuoteField('name', e.target.value); });
   body.addEventListener('change', e => {
+    if (e.target.matches('[data-quote-tier]')) { setQuoteField('tier', e.target.value); draw(); return; }
     const line = e.target.closest('.q-line');
     if (line && e.target.matches('input')) { setQty(line.dataset.id, Math.max(0, parseInt(e.target.value, 10) || 0)); draw(); }
   });
   body.addEventListener('click', async e => {
     const t = e.target;
     const line = t.closest('.q-line');
-    if (t.closest('[data-tier]')) { setQuoteField('tier', t.closest('[data-tier]').dataset.tier); draw(); return; }
     if (line && t.closest('[data-remove]')) { setQty(line.dataset.id, 0); draw(); return; }
     if (line && t.closest('[data-d]')) { setQty(line.dataset.id, (state.quote.items[line.dataset.id] || 0) + Number(t.closest('[data-d]').dataset.d)); draw(); return; }
     if (t.id === 'wa') return shareWhatsApp(quoteText(quoteLines()));
@@ -147,7 +145,7 @@ async function renderSaved(body) {
     return `<li class="card saved-row" data-id="${esc(q.id)}">
       <div style="flex:1;min-width:0">
         <div style="font-weight:600;font-size:14px">${esc(q.name || 'Untitled quote')}</div>
-        <div class="muted" style="font-size:12px">${esc(shortDate(q.updatedAt.slice(0, 10)))} · ${q.lines.length} item${q.lines.length === 1 ? '' : 's'} · ${q.tier === 'partner' ? 'Partner' : 'Customer'} rates · ${money(q.total)}</div>
+        <div class="muted" style="font-size:12px">${esc(shortDate(q.updatedAt.slice(0, 10)))} · ${q.lines.length} item${q.lines.length === 1 ? '' : 's'} · ${esc(tierName(q.tier))} rates · ${money(q.total)}</div>
         ${changed ? `<div class="warn" style="margin-top:2px">${changed} price${changed === 1 ? '' : 's'} changed since</div>` : ''}
         ${gone ? `<div class="warn" style="margin-top:2px">${gone} product${gone === 1 ? '' : 's'} no longer listed</div>` : ''}
       </div>

@@ -1,20 +1,22 @@
-// Bits several screens share: the customer/partner toggle and "+" buttons.
+// Bits several screens share: the rate dropdown and "+" buttons.
 
-import { state, setShow, addQty } from '../store.js';
+import { state, setTier, tiers, addQty } from '../store.js';
+import { esc } from '../format.js';
 import { toast } from '../ui.js';
 
-export function showSeg() {
-  const b = v => `<button type="button" data-show="${v}" aria-pressed="${state.prefs.show === v}">${v[0].toUpperCase() + v.slice(1)}</button>`;
-  return `<div class="seg" role="group" aria-label="Prices shown">${b('both')}${b('customer')}${b('partner')}</div>`;
+/** The rate dropdown. Every price on the screen follows it; the choice is remembered. */
+export function tierSelect({ id = 'tierPick', value = state.prefs.tier, label = 'Rate', attr = 'data-tier-select' } = {}) {
+  return `<label class="tier-pick" for="${esc(id)}"><span>${esc(label)}</span>
+    <select id="${esc(id)}" ${attr}>${tiers().map(t => `<option value="${esc(t.id)}" ${t.id === value ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select>
+  </label>`;
 }
 
-/** Wire the toggle; `redraw` re-renders the list after a change. */
-export function bindSeg(root, redraw) {
-  root.addEventListener('click', e => {
-    const btn = e.target.closest('[data-show]');
-    if (!btn) return;
-    setShow(btn.dataset.show);
-    root.querySelectorAll('[data-show]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.show === state.prefs.show)));
+/** Wire the dropdown; `redraw` re-renders the prices after a change. */
+export function bindTier(root, redraw) {
+  root.addEventListener('change', e => {
+    const sel = e.target.closest('[data-tier-select]');
+    if (!sel) return;
+    setTier(sel.value);
     redraw();
   });
 }

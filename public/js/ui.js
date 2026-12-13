@@ -28,11 +28,13 @@ export function thumb(p) {
   return `<div class="thumb" style="--tile:${color}">${img}</div>`;
 }
 
-export function changeBadge(p) {
-  const c = pct(p.previousPrice.customer, p.price.customer);
+export function changeBadge(p, tier = 'customer') {
+  const c = pct(p.previousPrice[tier], p.price[tier]);
   if (c == null || Math.abs(c) < 0.05) return '';
   return `<span class="chg ${c > 0 ? 'up' : 'down'}">${c > 0 ? '▲' : '▼'}${esc(pctLabel(c).replace(/^[+−]/, ''))}</span>`;
 }
+
+export const pctOff = d => `${Number(d || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}%`;
 
 export function subLine(p) {
   return [p.spec, p.unit && p.unit !== '1 pc' ? p.unit : ''].filter(Boolean).join(' · ');
@@ -40,13 +42,10 @@ export function subLine(p) {
 
 /** One product row. `context` adds brand/line names when the list mixes them. */
 export function productRow(p, { context = false, href = `#/p/${encodeURIComponent(p.id)}`, showAdd = true } = {}) {
-  const show = state.prefs.show;
+  const tier = state.prefs.tier;
   const qty = state.quote.items[p.id];
   const { sub, brand } = brandOf(p);
   const isNew = newProductIds().has(p.id);
-  const partner = p.price.partner != null
-    ? `<div class="pt">Partner ${money(p.price.partner)}</div>`
-    : '<div class="pt none">Partner not set</div>';
   const subText = [subLine(p), context ? [brand && brand.name, sub && sub.name].filter(Boolean).join(' · ') : '']
     .filter(Boolean).join(' · ');
   return `<li class="row">
@@ -56,8 +55,8 @@ export function productRow(p, { context = false, href = `#/p/${encodeURIComponen
         <div class="row-sub">${esc(subText)}${isNew ? ' · <span class="tag-new">New</span>' : ''}${p.active === false ? ' · <span class="tag-hidden">Hidden</span>' : ''}</div>
       </div>
       <div class="row-price">
-        ${show !== 'partner' ? `<div class="c">${money(p.price.customer)}${changeBadge(p)}</div>` : ''}
-        ${show !== 'customer' ? (show === 'partner' ? partner.replace('class="pt', 'class="c pt') : partner) : ''}
+        <div class="c">${money(p.price[tier])}${changeBadge(p, tier)}</div>
+        ${tier !== 'customer' ? `<div class="pt">${esc(pctOff(p.discounts && p.discounts[tier]))} off ${money(p.price.customer)}</div>` : ''}
       </div>
     </a>
     ${showAdd ? `<button class="add${qty ? ' in' : ''}" data-add="${esc(p.id)}" aria-label="Add ${esc(p.name)} to quote">${qty ? `×${qty}` : '+'}</button>` : ''}

@@ -14,7 +14,7 @@ import { ProductRepository } from './ProductRepository.js';
 const PRODUCT_SELECT = `
   SELECT p.id, p.sku, p.sub_brand_id AS "subBrandId", p.category, p.name, p.spec, p.unit,
          p.mrp::float AS mrp, p.image_url AS "imageUrl", p.note, p.tags, p.attributes,
-         p.partner_discount_pct::float AS "partnerDiscountPct", p.active,
+         p.active,
          COALESCE(json_agg(json_build_object(
            'tier', pp.tier, 'amount', pp.amount::float,
            'effectiveFrom', to_char(pp.effective_from, 'YYYY-MM-DD')
@@ -34,7 +34,33 @@ class SqlProductRepository extends ProductRepository {
   async getMeta() {
     const { rows } = await this.pool.query(
       `SELECT to_char(MAX(effective_from), 'YYYY-MM-DD') AS "updatedAt" FROM product_prices`);
-    return { currency: process.env.CURRENCY || 'INR', updatedAt: rows[0].updatedAt, version: rows[0].updatedAt };
+    const td = await this.pool.query('SELECT tier, pct::float AS pct FROM tier_discounts');
+    const tierDiscounts = Object.fromEntries(td.rows.map(r => [r.tier, r.pct]));
+    return { currency: process.env.CURRENCY || 'INR', updatedAt: rows[0].updatedAt, tierDiscounts, version: rows[0].updatedAt };
+  }
+
+  async listAllSubBrands() {
+    const { rows } = await this.pool.query(
+      `SELECT id, brand_id AS "brandId", name, sort_order AS "sortOrder", active, tier_discounts AS "tierDiscounts"
+       FROM sub_brands ORDER BY sort_order, name`);
+    return rows;
+  }
+
+  async setTierDiscounts(subBrandId, values) {
+    if (!subBrandId) {
+      for (const [tier, pct] of Object.entries(values)) {
+        if (pct == null) continue; // defaults can't be removed, only changed
+        await this.pool.query(`INSERT INTO tier_discounts (tier, pct) VALUES ($1, $2)
+          ON CONFLICT (tier) DO UPDATE SET pct = EXCLUDED.pct`, [tier, pct]);
+      }
+      return (await this.getMeta()).tierDiscounts;
+    }
+    const { rows } = await this.pool.query('SELECT tier_discounts FROM sub_brands WHERE id = $1', [subBrandId]);
+    if (!rows.length) return null;
+    const next = { ...rows[0].tier_discounts };
+    for (const [k, v] of Object.entries(values)) { if (v == null) delete next[k]; else next[k] = v; }
+    await this.pool.query('UPDATE sub_brands SET tier_discounts = $2 WHERE id = $1', [subBrandId, next]);
+    return next;
   }
 
   async listBrands() {
@@ -46,7 +72,7 @@ class SqlProductRepository extends ProductRepository {
 
   async listSubBrands(brandId) {
     const { rows } = await this.pool.query(
-      `SELECT id, brand_id AS "brandId", name, sort_order AS "sortOrder", active
+      `SELECT id, brand_id AS "brandId", name, sort_order AS "sortOrder", active, tier_discounts AS "tierDiscounts"
        FROM sub_brands WHERE active AND ($1::text IS NULL OR brand_id = $1)
        ORDER BY sort_order, name`, [brandId || null]);
     return rows;
@@ -89,8 +115,8 @@ class SqlProductRepository extends ProductRepository {
       const changed = all.filter(predicate);
       for (const p of changed) {
         mutate(p);
-        await client.query('UPDATE products SET mrp = $2, partner_discount_pct = $3, active = $4 WHERE id = $1',
-          [p.id, p.mrp, p.partnerDiscountPct, p.active !== false]);
+        await client.query('UPDATE products SET mrp = $2, active = $3 WHERE id = $1',
+          [p.id, p.mrp, p.active !== false]);
         for (const pr of p.prices) {
           await client.query(`INSERT INTO product_prices (product_id, tier, amount, effective_from) VALUES ($1,$2,$3,$4)
             ON CONFLICT (product_id, tier, effective_from) DO UPDATE SET amount = EXCLUDED.amount`,
@@ -111,9 +137,10 @@ class SqlProductRepository extends ProductRepository {
     const q = sql => this.pool.query(sql).then(r => r.rows);
     const [brands, subBrands] = await Promise.all([
       q('SELECT id, name, logo_url AS "logoUrl", sort_order AS "sortOrder", active FROM brands ORDER BY sort_order'),
-      q('SELECT id, brand_id AS "brandId", name, sort_order AS "sortOrder", active FROM sub_brands ORDER BY sort_order'),
+      q('SELECT id, brand_id AS "brandId", name, sort_order AS "sortOrder", active, tier_discounts AS "tierDiscounts" FROM sub_brands ORDER BY sort_order'),
     ]);
-    return { currency: process.env.CURRENCY || 'INR', brands, subBrands, products: await this.listAllProducts() };
+    const { tierDiscounts } = await this.getMeta();
+    return { currency: process.env.CURRENCY || 'INR', tierDiscounts, brands, subBrands, products: await this.listAllProducts() };
   }
 
   async upsert({ brands = [], subBrands = [], products = [] }) {

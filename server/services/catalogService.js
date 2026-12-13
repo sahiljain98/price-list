@@ -1,33 +1,51 @@
 /**
- * Business logic on top of the repository: works out the *current* price for
- * each tier from the price history, and the partner price from the discount %.
+ * Business logic on top of the repository: works out the *current* customer price
+ * from the price history, and the price for each rate (Retailer, Distributor,
+ * Premium Distributor) from the discount set for the product line.
  * Routes call this; this calls the repository. Never the other way round.
+ *
+ * Discounts: catalog.tierDiscounts holds the defaults ({ retailer: 5, distributor: 10,
+ * premium: 12 }). A product line (sub-brand) can override any of them in its own
+ * tierDiscounts; a missing or null value there means "use the default".
  */
-const TIERS = ['customer', 'partner'];
+const TIERS = [
+  { id: 'customer', name: 'Customer' },
+  { id: 'retailer', name: 'Retailer' },
+  { id: 'distributor', name: 'Distributor' },
+  { id: 'premium', name: 'Premium Distributor' },
+];
+const DISCOUNT_TIERS = TIERS.slice(1).map(t => t.id);
+const DEFAULT_DISCOUNTS = { retailer: 5, distributor: 10, premium: 12 };
 const today = () => new Date().toISOString().slice(0, 10);
 
 function round2(n) {
   return Math.round((n + Number.EPSILON) * 100) / 100;
 }
 
-function resolvePrices(product, asOf = today()) {
-  const price = {};
-  const previous = {};
-  for (const tier of TIERS) {
-    const history = product.prices
-      .filter(p => p.tier === tier && p.effectiveFrom <= asOf)
-      .sort((a, b) => b.effectiveFrom.localeCompare(a.effectiveFrom));
-    price[tier] = history[0] ? history[0].amount : null;
-    previous[tier] = history[1] ? history[1].amount : null;
+/** The discount % for each rate in a product line: the line's own value, else the default. */
+function lineDiscounts(subBrand, defaults = DEFAULT_DISCOUNTS) {
+  const own = (subBrand && subBrand.tierDiscounts) || {};
+  const out = {};
+  for (const t of DISCOUNT_TIERS) {
+    const v = own[t] ?? defaults[t] ?? DEFAULT_DISCOUNTS[t];
+    out[t] = Number(v) || 0;
   }
+  return out;
+}
 
-  // Partner price: a fixed partner price wins; otherwise apply the product's discount %.
-  const d = product.partnerDiscountPct;
-  let partnerSource = price.partner != null ? 'fixed' : null;
-  if (price.partner == null && d != null && price.customer != null) {
-    price.partner = round2(price.customer * (1 - d / 100));
-    previous.partner = previous.customer != null ? round2(previous.customer * (1 - d / 100)) : null;
-    partnerSource = 'discount';
+function resolvePrices(product, discounts = DEFAULT_DISCOUNTS, asOf = today()) {
+  const history = product.prices
+    .filter(p => p.tier === 'customer' && p.effectiveFrom <= asOf)
+    .sort((a, b) => b.effectiveFrom.localeCompare(a.effectiveFrom));
+  const customer = history[0] ? history[0].amount : null;
+  const prevCustomer = history[1] ? history[1].amount : null;
+
+  const price = { customer };
+  const previous = { customer: prevCustomer };
+  for (const t of DISCOUNT_TIERS) {
+    const off = 1 - (discounts[t] || 0) / 100;
+    price[t] = customer == null ? null : round2(customer * off);
+    previous[t] = prevCustomer == null ? null : round2(prevCustomer * off);
   }
 
   const customerHistory = product.prices
@@ -35,12 +53,12 @@ function resolvePrices(product, asOf = today()) {
     .sort((a, b) => b.effectiveFrom.localeCompare(a.effectiveFrom))
     .map(p => ({ amount: p.amount, effectiveFrom: p.effectiveFrom, upcoming: p.effectiveFrom > asOf }));
 
-  const { prices, ...rest } = product;
+  const { prices, partnerDiscountPct, ...rest } = product; // partnerDiscountPct: old field, ignored
   return {
     ...rest,
     price,
     previousPrice: previous,
-    partnerSource,
+    discounts: { ...discounts },
     history: customerHistory,
     priceUpdatedOn: prices.filter(p => p.effectiveFrom <= asOf)
       .reduce((max, p) => (p.effectiveFrom > max ? p.effectiveFrom : max), ''),
@@ -48,30 +66,48 @@ function resolvePrices(product, asOf = today()) {
 }
 
 function createCatalogService(repo) {
+  /** A function that resolves one product with its line's discounts. Hidden lines count too. */
+  async function resolver() {
+    const [meta, allSubs] = await Promise.all([repo.getMeta(), repo.listAllSubBrands()]);
+    const subById = new Map(allSubs.map(s => [s.id, s]));
+    const defaults = { ...DEFAULT_DISCOUNTS, ...(meta.tierDiscounts || {}) };
+    return p => resolvePrices(p, lineDiscounts(subById.get(p.subBrandId), defaults));
+  }
+
   return {
     async getCatalog() {
       const [meta, brands, subBrands, { items }] = await Promise.all([
         repo.getMeta(), repo.listBrands(), repo.listSubBrands(), repo.listProducts(),
       ]);
-      return { meta, brands, subBrands, products: items.map(p => resolvePrices(p)) };
+      const defaults = { ...DEFAULT_DISCOUNTS, ...(meta.tierDiscounts || {}) };
+      const subById = new Map(subBrands.map(s => [s.id, s]));
+      return {
+        meta: { ...meta, tierDiscounts: defaults },
+        tiers: TIERS,
+        brands,
+        subBrands,
+        products: items.map(p => resolvePrices(p, lineDiscounts(subById.get(p.subBrandId), defaults))),
+      };
     },
 
     async listProducts(filter) {
-      const { items, total } = await repo.listProducts(filter);
-      return { items: items.map(p => resolvePrices(p)), total };
+      const [resolve, { items, total }] = await Promise.all([resolver(), repo.listProducts(filter)]);
+      return { items: items.map(resolve), total };
     },
 
     async getProduct(id) {
       const p = await repo.getProductById(id);
-      return p ? resolvePrices(p) : null;
+      return p ? (await resolver())(p) : null;
     },
 
     async listAllProducts() {
-      return (await repo.listAllProducts()).map(p => resolvePrices(p));
+      const [resolve, all] = await Promise.all([resolver(), repo.listAllProducts()]);
+      return all.map(resolve);
     },
 
+    resolver,
     getMeta: () => repo.getMeta(),
   };
 }
 
-export { createCatalogService, resolvePrices, round2 };
+export { createCatalogService, resolvePrices, lineDiscounts, round2, TIERS, DISCOUNT_TIERS, DEFAULT_DISCOUNTS };

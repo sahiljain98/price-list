@@ -4,7 +4,7 @@ import { state, search } from '../store.js';
 import { esc, shortDate } from '../format.js';
 import { icon, renderList, brandColor } from '../ui.js';
 import { sheets } from '../updates.js';
-import { showSeg, bindSeg, bindAdd } from './common.js';
+import { tierSelect, bindTier, bindAdd } from './common.js';
 
 const QUICK = [['Wires', 'wire'], ['MCB', 'mcb'], ['Switches', 'switch'], ['Modular sheets', 'sheet'], ['LED lamps', 'led lamp'], ['Boxes', 'box'], ['Fans', 'fan'], ['Cable', 'cable']];
 
@@ -24,7 +24,7 @@ export function render(el, params) {
   const clear = el.querySelector('.clear');
   const body = el.querySelector('#body');
   bindAdd(body);
-  bindSeg(body, () => draw(input.value));
+  bindTier(body, () => draw(input.value));
 
   let timer;
   input.addEventListener('input', () => {
@@ -48,7 +48,7 @@ export function render(el, params) {
   function draw(q) {
     if (q.trim()) {
       const results = search(q);
-      body.innerHTML = `<div class="toolbar"><span>${results.length} result${results.length === 1 ? '' : 's'}</span>${showSeg()}</div>
+      body.innerHTML = `<div class="toolbar"><span>${results.length} result${results.length === 1 ? '' : 's'}</span>${tierSelect()}</div>
         <div class="page"><ul class="list" id="results"></ul></div>`;
       renderList(body.querySelector('#results'), results, { context: true, emptyText: `Nothing matches “${q}”. Try fewer words.` });
       return;
