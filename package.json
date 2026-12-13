@@ -1,0 +1,21 @@
+{
+  "name": "price-list",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fast mobile price list: brands, partner prices, quotes, WhatsApp sharing. Runs on Node or Netlify.",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "import": "node scripts/import-csv.js",
+    "export": "node scripts/export-csv.js",
+    "test": "node scripts/smoke-test.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@netlify/blobs": "^10.7.8"
+  }
+}

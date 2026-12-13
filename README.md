@@ -1,0 +1,267 @@
+# Price List
+
+A fast, mobile-first price list for personal use, in Nishad red. Search across all brands, browse by brand
+and product line, see customer and partner prices side by side, build and save quotes, send them on WhatsApp,
+see what changed in each new price sheet, and edit prices and discounts from your phone.
+
+No build step. Running it yourself needs only Node 18 or later (no `npm install`). On Netlify, the one dependency
+(`@netlify/blobs`) is installed automatically.
+
+```bash
+ADMIN_PIN=482913 npm start   # http://127.0.0.1:3000 (choose your own PIN, 4+ characters)
+npm start                    # read-only: no editing, no saved quotes
+PORT=8080 npm start          # different port
+npm run export               # catalog -> prices-YYYY-MM-DD.csv, to edit in Excel
+npm run import -- sheet.csv   # merge an edited or supplier sheet back in (add --dry-run to preview)
+npm test                     # checks the catalog loads and prices resolve
+```
+
+## Deploy on Netlify
+
+The repo is ready for Netlify: `netlify.toml` serves `public/` and runs the API as a Function
+(`netlify/functions/api.mjs`). Data lives in **Netlify Blobs** (store `price-list`): the first request copies
+`data/catalog.json` in, and from then on Blobs is the single source of truth. Later deploys never overwrite it.
+
+1. **Environment variables** (Project configuration → Environment variables):
+   - `ADMIN_PIN`: your PIN, 4 or more characters. This is the only one you need.
+   - `SESSION_SECRET` is optional on Netlify. If you leave it out, the app creates a random one once and keeps it in Blobs.
+2. **Deploy** in one of these ways:
+   - **Drag and drop:** drag the whole `price-list` folder (with `package.json` and `netlify.toml` in it) onto the
+     project's Deploys page. Netlify installs `@netlify/blobs` and bundles the Function.
+   - **Netlify CLI:** run `npx netlify-cli deploy --prod` in the folder.
+   - **Git:** connect the repo, and every push deploys.
+3. Check `https://<your-site>.netlify.app/api/health`. It should show `{"ok":true}`.
+
+To change data after that, use the app: edits, Manage → Upload sheet. For a backup, use Manage → Download sheet,
+or `GET /api/admin/backup.json` (catalog + quotes). Keep the site set to **Private** (Netlify site protection) so only
+you can see prices.
+
+## Screens
+
+| Screen | URL | What it does |
+|---|---|---|
+| Home | `#/` | Search everything; latest price sheet; brand tiles; quick-find shortcuts |
+| Brand | `#/brand/nishad` | Product-line chips, search inside the brand, list grouped by category, "+" adds to the quote |
+| Product | `#/p/<id>` | Customer and partner prices, change since the last sheet, price history, details, share on WhatsApp |
+| Quotes | `#/quotes`, `#/quotes/saved` | Build a quote at customer or partner rates; save it, reopen it later, and see which prices changed since |
+| Updates | `#/updates` | One view per price sheet: what went up, down or is new, with changes of 40%+ flagged to check |
+| Manage | `#/manage`, `#/edit/<id>` | PIN unlock; edit price, MRP, discount, visibility; one discount for a whole line; download/upload the spreadsheet |
+
+The bottom bar switches between Home, Quotes, Updates and Manage. The last prices are kept on the phone, so the
+list opens instantly and still works offline.
+
+## Editing and saved quotes (PIN)
+
+- Set `ADMIN_PIN` when you start the server. Without it the site is read-only, and Manage tells you how to turn editing on.
+- Unlocking with the PIN keeps the phone logged in for 30 days (`SESSION_DAYS`). Set `SESSION_SECRET` to any long
+  random string so a server restart doesn't log you out.
+- Five wrong PINs from the same network lock it for 15 minutes.
+- Edits are saved to `catalog.json`. A changed price is added to the history with the date you pick, so the old
+  price still shows as "was".
+- Saved quotes are stored in `data/quotes.json` (git-ignored, since it holds customer names). Line prices are taken from
+  the server at save time.
+
+## Project layout
+
+```
+data/
+  catalog.json          <- THE SINGLE SOURCE OF TRUTH: products, prices and price history
+  schema.sql            <- the same structure as SQL tables, for when you move to a DB
+scripts/
+  export-csv.js         <- catalog.json -> spreadsheet (CSV)
+  import-csv.js         <- spreadsheet (CSV) -> merged into catalog.json
+  smoke-test.js
+  quotes.json           <- saved quotes (created on first save)
+server/
+  index.js              <- HTTP server: routes, static files, security headers
+  config.js             <- env-based settings
+  auth.js               <- PIN login, signed tokens, rate limit
+  lib/                  <- csv parse/write, atomic file writes
+  services/
+    catalogService.js   <- current price, partner price from discount %, price history
+    adminService.js     <- edits + line discounts
+    sheetService.js     <- spreadsheet export, and import with preview (merge rules)
+    quoteService.js     <- saved quotes (prices snapshotted from the catalog)
+  repositories/
+    ProductRepository.js / QuoteRepository.js   <- the interfaces the app depends on
+    JsonProductRepository.js / JsonQuoteRepository.js  <- JSON files (default)
+    SqlProductRepository.example.js             <- PostgreSQL version, ready to adapt
+    index.js                                    <- picks repositories from DATA_SOURCE
+public/                 <- the frontend (plain HTML/CSS + ES modules, no build step)
+  js/main.js            <- router + app shell
+  js/store.js           <- catalog cache, search, quote draft, session
+  js/updates.js         <- works out price sheets from price history
+  js/views/*.js         <- one file per screen
+  images/               <- product photos
+```
+
+The request flow is **routes → service → repository → data**. Only the repository knows where the data lives.
+
+## What's loaded
+
+`data/catalog.json` holds 571 products from your price sheets (latest sheet date shown):
+
+| Brand | Sub-brand | Items | Current sheet |
+|---|---|---|---|
+| Nishad | Distribution Boards (SPN / TPN double door) | 8 | 11 Jun 2026 |
+| Nishad | MCB & Isolators | 14 | 11 Jun 2026 |
+| Nishad | Metal Boxes | 11 | 11 Jun 2026 |
+| Nishad | Platinum Modular (switches, sockets, PC PM range, accessories, regulators, 3 sheet lines) | 68 | 11 Jun 2026 |
+| Nishad | Surface Boxes | 9 | 11 Jun 2026 |
+| Nishad | Insulation Tape | 1 | 11 Jun 2026 |
+| Nishad | Aluminium 2 Core Cable (100 yard) | 5 | 11 Jun 2026 |
+| Nishad | Heat Shield Wire (formerly "Multistand Wire") | 7 | 11 Jun 2026 |
+| Nishad | UltraGuard Wire, ZHFRLS (90 m, GST paid, coupon) | 7 | 11 Jun 2026 |
+| Nishad | Busbar with Indicator (GST paid) | 6 | 7 May 2026 |
+| Nishad | Changeover Switches / Clover (GST paid) | 7 | 7 May 2026 |
+| Nishad | Main & Reversible Switches (GST paid) | 7 | 7 May 2026 |
+| Indrason | FRLSH Wire (90 m) | 7 | 11 Jun 2026 |
+| Indrason | Aluminium 2 Core Cable (100 yard) | 7 | 1 Jan 2026 |
+| Indrason | FR PVC Multistand Wire (90 m) | 7 | 1 Jan 2026 |
+| Miraaz | MIRA FR PVC Multistand Wire | 7 | 1 Jan 2026 |
+| Hi-Tech | Cable Nail Clips (price per packet incl. GST) | 15 | no date on sheet |
+| Halonix | Lighting (lamps, battens, downlighters, flood, decorative, torches…) | 234 | Nov 2026 |
+| Halonix | Non-Lighting (exhaust fans, heaters, irons, cords, bells…) | 64 | Nov 2026 |
+| Halonix | Switchgear (Sûre / Sûre Plus MCB, isolator, RCCB, changeover, DB) | 80 | Nov 2026 |
+
+**Halonix:** customer price = RDP (distributor recommended price, tax paid); MRP is filled in.
+Your landing price (DLP tax paid and pre-tax), pack qty and margin over landing are shown on the product view.
+They are never included in shared prices or quotes. They *are* in the API response, though, so don't expose
+the site publicly without a login. To refresh next month, regenerate the Halonix rows from the new RDP/DLP PDFs.
+
+Products that are missing from a newer sheet are kept, with a note saying so (search for "Not on the 11/06/2026 sheet").
+To hide one, set `active` to `no`. The company's own product codes are in the **Code** column.
+
+The sheet price is the **customer price**. **Partner discount % is blank** for every product: fill it in per product.
+
+Everything, including price history, lives in `catalog.json`. **Back it up**: it is your data.
+
+## One source of truth
+
+`data/catalog.json` is the only place products and prices are stored. The app reads and writes it through the
+repository layer. A spreadsheet is only a way in and out, generated fresh each time, so the two can never drift apart.
+
+**Bulk edit in Excel**
+1. Manage → **Download sheet** (or `npm run export`). You get every product, hidden ones too, at today's prices.
+2. Edit it in Excel. Change prices and dates, fill partner discounts, add rows for new products.
+3. Save as **CSV UTF-8 (Comma delimited)**.
+4. Manage → **Upload sheet** (or `npm run import -- file.csv`). You see what will change (new, updated, price changes, or
+   errors with line numbers) and confirm before anything is saved.
+
+**A new supplier price list**: put just that supplier's rows in a sheet with the same columns and upload it.
+Rows are matched by `sku`. Matching products are updated, new SKUs are added, and products **not** in the sheet are
+left alone. A column you leave out of the sheet is left alone too, so a sheet without `partner_discount_pct` keeps
+your discounts. A column that is there but empty clears the value. To hide a product, set `active` to `no`.
+
+### Columns
+
+| column | required | notes |
+|---|---|---|
+| brand | yes | Nishad |
+| sub_brand | yes | Platinum Modular |
+| name | yes | 10A Flatino Switch |
+| customer_price | yes | the price from the company sheet |
+| partner_discount_pct | | e.g. `50` or `50%`. Partner price = customer_price × (1 − pct/100) |
+| partner_price | | fixed partner price; overrides the discount when filled |
+| sku | | stable code; keep it the same across updates so price history lines up |
+| category | | group inside a sub-brand (shown as a section heading) |
+| spec | | C series 10kA, 2*+2, Polycarbonate… |
+| unit | | 1 pc, Packet of 100, Box of 30 pcs |
+| mrp | | shown when filled |
+| effective_from | | `2026-01-01` or `01/01/2026`; blank = today |
+| image_url | | `/images/<file>` (put the file in `public/images/`) or a full URL |
+| tags | | extra search words, separated by `;` |
+| note | | shown on the product view |
+| active | | `no` hides the product |
+| *any other column* | | shown on the product view under its header, e.g. **Points**, **Pkt per Master Bag**, **Basic Price (ex-GST)** |
+
+**Price history is kept.** A new `customer_price` with its `effective_from` date is added to the history only when
+the amount changes. The app shows ▲/▼ and "was ₹…", and a future date shows as "upcoming" until that day.
+Re-uploading an unchanged sheet changes nothing (`npm test` checks this round trip).
+
+## Data format (`data/catalog.json`)
+
+Each top-level array is one future database table:
+
+```jsonc
+{
+  "schemaVersion": 2,
+  "currency": "INR",
+  "updatedAt": "2026-12-11",
+  "brands":    [{ "id": "nishad", "name": "Nishad", ... }],
+  "subBrands": [{ "id": "nishad--metal-boxes", "brandId": "nishad", "name": "Metal Boxes", ... }],
+  "products":  [{
+    "id": "nsh-mb-fbp", "sku": "NSH-MB-FBP", "subBrandId": "nishad--metal-boxes",
+    "category": "Metal Boxes", "name": "Fan Box Premium", "spec": "FB 8\" - 18/40 PC DLX",
+    "unit": "1 pc", "mrp": null, "imageUrl": "/images/nishad-fan-box.jpg",
+    "note": "Tata Steel, powder coated, 5 years bond. All prices GST paid",
+    "tags": [], "attributes": { "Points": "1" },
+    "partnerDiscountPct": null, "active": true,
+    "prices": [{ "tier": "customer", "amount": 148, "effectiveFrom": "2026-01-25" }]
+  }]
+}
+```
+
+`brands` → `brands`, `subBrands` → `sub_brands`, `products` → `products` (with `attributes` as a JSONB column),
+and each `products[].prices[]` row → `product_prices`. See `data/schema.sql`.
+
+## Moving to a database later
+
+1. Create the tables from `data/schema.sql`.
+2. Load `catalog.json` into them. It's one INSERT per array item, and the field names map directly.
+   After that, the database is the single source of truth, and the spreadsheet import and export work against it unchanged.
+3. `npm install pg`, then rename `SqlProductRepository.example.js` to `SqlProductRepository.js`.
+4. Uncomment the `sql` case in `server/repositories/index.js`.
+5. Run with `DATA_SOURCE=sql DATABASE_URL=postgres://…`.
+
+Nothing in the routes, service or frontend changes. `schema.sql` also has `quotes` and `quote_lines` tables;
+write a `SqlQuoteRepository` with the four methods in `QuoteRepository.js` the same way.
+
+## API
+
+| endpoint | returns |
+|---|---|
+| `GET /api/catalog` | brands, sub-brands, and all products with resolved prices (ETag-cached) |
+| `GET /api/products?brandId=&subBrandId=&q=&limit=&offset=` | filtered, paged products |
+| `GET /api/products/:id` | one product |
+| `GET /api/health` | `{ "ok": true }` |
+| `GET /api/session` | `{ editingEnabled, authenticated }` |
+| `POST /api/login` | `{ pin }` → `{ token, expiresAt }` |
+
+With `Authorization: Bearer <token>`:
+
+| endpoint | does |
+|---|---|
+| `GET /api/admin/products` | all products, hidden ones too |
+| `PATCH /api/admin/products/:id` | any of `customerPrice` (+ `effectiveFrom`), `mrp`, `partnerDiscountPct`, `active` |
+| `POST /api/admin/line-discount` | `{ subBrandId, category?, partnerDiscountPct }` |
+| `GET /api/admin/prices.csv` | every product as a spreadsheet, built from the catalog |
+| `POST /api/admin/import` | `{ csv, dryRun }`: preview (default) or merge a sheet. Problems come back as `{ ok: false, errors }` |
+| `GET/POST /api/quotes`, `PUT/DELETE /api/quotes/:id` | saved quotes: `{ name, tier, items: [{ productId, qty }] }` |
+
+Each product comes back with `price: { customer, partner }` (partner is `null` until set), `previousPrice`,
+`partnerSource` (`discount` / `fixed` / `null`), `history` (customer prices, newest first) and `priceUpdatedOn`.
+
+## Settings (environment variables)
+
+| var | default | |
+|---|---|---|
+| `PORT` | `3000` | |
+| `HOST` | `127.0.0.1` | localhost only; set this to whatever your hosting platform documents |
+| `DATA_SOURCE` | `json` | `sql` once you add the SQL repository |
+| `CATALOG_PATH` | `data/catalog.json` | |
+| `QUOTES_PATH` | `data/quotes.json` | |
+| `ADMIN_PIN` | *(none)* | turns on editing and saved quotes |
+| `SESSION_SECRET` | *(random per start)* | keeps logins valid across restarts |
+| `SESSION_DAYS` | `30` | how long an unlock lasts |
+
+## Things to know before you deploy
+
+- **Viewing prices needs no login.** The PIN protects editing and saved quotes only. Anyone with the URL can
+  see every price, including partner prices and Halonix landing prices. If the site is reachable from the
+  internet, put it behind your host's access protection (basic auth, IP allow-list, or a private network).
+- Serve it over **HTTPS** when it's online, so the PIN and token aren't sent in plain text.
+- The app writes to `data/`, so deploy it somewhere with a persistent disk (not a read-only or
+  throw-away filesystem), and back up `data/` now and then.
+- The current quote and the last-loaded catalog are saved in your phone's browser.
+- Use **Add to Home Screen** on your phone to get an app-like icon.

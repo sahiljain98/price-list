@@ -1,0 +1,35 @@
+# Netlify setup: static site from public/, API as a Function, data in Netlify Blobs.
+# Deploy with Git or the Netlify CLI (`npx netlify-cli deploy --prod`). Drag-and-drop
+# deploys don't include Functions, so the API (editing, quotes) would be missing.
+
+[build]
+  publish = "public"
+  # No build step. Netlify installs package.json dependencies (@netlify/blobs) for the Function.
+  command = "echo 'No build step needed'"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Security headers for the static files (the API sets its own).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+
+# The app shell, scripts and styles: always check for a newer version.
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

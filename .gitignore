@@ -1,0 +1,9 @@
+node_modules/
+*.tmp
+# saved quotes hold customer names: keep them out of git
+data/quotes.json
+.env
+
+# macOS and Netlify CLI local state
+.DS_Store
+.netlify/

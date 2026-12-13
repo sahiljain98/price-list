@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#C8102E">
+  <title>Price List</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <div id="view" class="view"></div>
+    <a id="quoteBar" class="qbar" href="#/quotes" hidden></a>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+      <a href="#/quotes" data-tab="quotes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>Quotes</a>
+      <a href="#/updates" data-tab="updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/></svg>Updates</a>
+      <a href="#/manage" data-tab="manage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Manage</a>
+    </nav>
+  </div>
+
+  <div id="modal" class="modal" hidden>
+    <form id="pinForm" class="modal-card" autocomplete="off">
+      <h2>Unlock with PIN</h2>
+      <p id="pinWhy" class="muted">Needed to edit prices and save quotes.</p>
+      <label class="field">PIN
+        <input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password" required minlength="4" maxlength="32">
+      </label>
+      <p id="pinError" class="error" hidden></p>
+      <div class="btn-row">
+        <button type="button" class="btn" id="pinCancel">Cancel</button>
+        <button type="submit" class="btn primary">Unlock</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+// Shared UI pieces: icons, product rows, thumbnails, toast, PIN prompt, sharing.
+
+import { state, brandOf, login } from './store.js';
+import { esc, money, pct, pctLabel, initials } from './format.js';
+import { newProductIds } from './updates.js';
+
+export const icon = {
+  back: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+  search: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+  edit: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+  trend: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
+  chevron: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;color:#71717A"><path d="M9 6l6 6-6 6"/></svg>',
+  lock: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+};
+
+// Brand accent colours (falls back to a stable colour from the name).
+const BRAND_COLORS = { nishad: '#C8102E', halonix: '#CA8A04', indrason: '#EAB308', 'hi-tech': '#1D4ED8', miraaz: '#3F3F46' };
+export function brandColor(id = '') {
+  if (BRAND_COLORS[id]) return BRAND_COLORS[id];
+  let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  return `hsl(${h} 50% 38%)`;
+}
+
+export function thumb(p) {
+  const { sub, brand } = brandOf(p);
+  const color = brandColor(brand && brand.id);
+  const img = p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="" loading="lazy" decoding="async">` : esc(initials(sub ? sub.name : p.name));
+  return `<div class="thumb" style="--tile:${color}">${img}</div>`;
+}
+
+export function changeBadge(p) {
+  const c = pct(p.previousPrice.customer, p.price.customer);
+  if (c == null || Math.abs(c) < 0.05) return '';
+  return `<span class="chg ${c > 0 ? 'up' : 'down'}">${c > 0 ? '▲' : '▼'}${esc(pctLabel(c).replace(/^[+−]/, ''))}</span>`;
+}
+
+export function subLine(p) {
+  return [p.spec, p.unit && p.unit !== '1 pc' ? p.unit : ''].filter(Boolean).join(' · ');
+}
+
+/** One product row. `context` adds brand/line names when the list mixes them. */
+export function productRow(p, { context = false, href = `#/p/${encodeURIComponent(p.id)}`, showAdd = true } = {}) {
+  const show = state.prefs.show;
+  const qty = state.quote.items[p.id];
+  const { sub, brand } = brandOf(p);
+  const isNew = newProductIds().has(p.id);
+  const partner = p.price.partner != null
+    ? `<div class="pt">Partner ${money(p.price.partner)}</div>`
+    : '<div class="pt none">Partner not set</div>';
+  const subText = [subLine(p), context ? [brand && brand.name, sub && sub.name].filter(Boolean).join(' · ') : '']
+    .filter(Boolean).join(' · ');
+  return `<li class="row">
+    <a class="row-link" href="${href}">
+      <div class="row-main">
+        <div class="row-name">${esc(p.name)}</div>
+        <div class="row-sub">${esc(subText)}${isNew ? ' · <span class="tag-new">New</span>' : ''}${p.active === false ? ' · <span class="tag-hidden">Hidden</span>' : ''}</div>
+      </div>
+      <div class="row-price">
+        ${show !== 'partner' ? `<div class="c">${money(p.price.customer)}${changeBadge(p)}</div>` : ''}
+        ${show !== 'customer' ? (show === 'partner' ? partner.replace('class="pt', 'class="c pt') : partner) : ''}
+      </div>
+    </a>
+    ${showAdd ? `<button class="add${qty ? ' in' : ''}" data-add="${esc(p.id)}" aria-label="Add ${esc(p.name)} to quote">${qty ? `×${qty}` : '+'}</button>` : ''}
+  </li>`;
+}
+
+/** Render a long list in chunks with a "Show more" button. */
+export function renderList(el, products, opts = {}) {
+  const PAGE = 120;
+  let shown = 0;
+  const { grouped = false } = opts;
+  const draw = () => {
+    let last = el.dataset.lastGroup || null;
+    const html = [];
+    for (const p of products.slice(shown, shown + PAGE)) {
+      if (grouped) {
+        const key = `${p.subBrandId}|${p.category || ''}`;
+        if (key !== last) {
+          last = key;
+          const { sub } = brandOf(p);
+          const title = opts.groupTitle ? opts.groupTitle(p) : (p.category || (sub && sub.name) || '');
+          html.push(`<li><h2 class="group-title">${esc(title)}</h2></li>`);
+        }
+      }
+      html.push(productRow(p, opts));
+    }
+    el.dataset.lastGroup = last || '';
+    el.querySelector('.more-li')?.remove();
+    el.insertAdjacentHTML('beforeend', html.join(''));
+    shown += PAGE;
+    if (shown < products.length) {
+      el.insertAdjacentHTML('beforeend', `<li class="more-li" style="display:flex;justify-content:center"><button class="btn more">Show ${Math.min(PAGE, products.length - shown)} more</button></li>`);
+      el.querySelector('.more').addEventListener('click', draw);
+    }
+  };
+  el.innerHTML = '';
+  el.dataset.lastGroup = '';
+  if (!products.length) { el.innerHTML = `<li class="empty">${esc(opts.emptyText || 'No products found.')}</li>`; return; }
+  draw();
+}
+
+// ---------- toast ----------
+let toastTimer;
+export function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 2200);
+}
+
+// ---------- PIN prompt ----------
+/** Resolves true once unlocked, false if cancelled. */
+export function requirePin(why) {
+  if (state.session.authenticated) return Promise.resolve(true);
+  if (!state.session.editingEnabled) {
+    toast(state.session.editingNote || 'Editing is off. Set ADMIN_PIN on the server to turn it on.');
+    return Promise.resolve(false);
+  }
+  const modal = document.getElementById('modal');
+  const form = document.getElementById('pinForm');
+  const input = document.getElementById('pinInput');
+  const err = document.getElementById('pinError');
+  document.getElementById('pinWhy').textContent = why || 'Needed to edit prices and save quotes.';
+  err.hidden = true;
+  input.value = '';
+  modal.hidden = false;
+  setTimeout(() => input.focus(), 30);
+  return new Promise(resolve => {
+    const done = ok => {
+      modal.hidden = true;
+      form.removeEventListener('submit', onSubmit);
+      document.getElementById('pinCancel').removeEventListener('click', onCancel);
+      resolve(ok);
+    };
+    const onCancel = () => done(false);
+    const onSubmit = async e => {
+      e.preventDefault();
+      try { await login(input.value); toast('Unlocked'); done(true); }
+      catch (ex) { err.textContent = ex.message; err.hidden = false; input.select(); }
+    };
+    form.addEventListener('submit', onSubmit);
+    document.getElementById('pinCancel').addEventListener('click', onCancel);
+  });
+}
+
+// ---------- sharing ----------
+export function shareWhatsApp(text) {
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+}
+
+export async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); toast('Copied'); }
+  catch { toast('Copy is not available here'); }
+}
