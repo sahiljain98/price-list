@@ -178,7 +178,13 @@ export function requirePin(why) {
 
 // ---------- sharing ----------
 export function shareWhatsApp(text) {
-  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  const msg = encodeURIComponent(text);
+  // Phones: open the WhatsApp app straight away. A new tab for wa.me would show a blank page first.
+  if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent))) {
+    location.href = `whatsapp://send?text=${msg}`;
+    return;
+  }
+  window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener');
 }
 
 export async function copyText(text) {
