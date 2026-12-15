@@ -2,9 +2,9 @@
 
 import { state, setQty, setQuoteField, clearQuote, loadQuote, quoteLines, quoteTotal, tierName } from '../store.js';
 import { tierSelect } from './common.js';
-import { api, ApiError } from '../api.js';
+import { localQuotes } from '../localQuotes.js';
 import { esc, money, date, shortDate } from '../format.js';
-import { settingsButton, toast, requirePin, shareWhatsApp, copyText, subLine } from '../ui.js';
+import { settingsButton, toast, shareWhatsApp, copyText, subLine } from '../ui.js';
 
 export function render(el, params) {
   const saved = params.tab === 'saved';
@@ -101,44 +101,25 @@ function renderCurrent(body) {
       return;
     }
     if (t.id === 'save' || t.id === 'saveNew') {
-      if (!(await requirePin('Unlock to save quotes on the server, so you can open them on any device.'))) return;
       const q = state.quote;
       const payload = { name: q.name, tier: q.tier, items: Object.entries(q.items).map(([productId, qty]) => ({ productId, qty })) };
-      t.disabled = true;
       try {
-        const res = t.id === 'save' && q.savedId ? await api.updateQuote(q.savedId, payload) : await api.createQuote(payload);
+        const res = t.id === 'save' && q.savedId ? localQuotes.update(q.savedId, payload) : localQuotes.create(payload);
+        if (!res) { setQuoteField('savedId', null); toast('That saved quote was deleted. Tap Save again to save it as new.'); draw(); return; }
         setQuoteField('savedId', res.id);
-        toast('Quote saved');
+        toast('Quote saved on this device');
         draw();
-      } catch (err) {
-        t.disabled = false;
-        if (err instanceof ApiError && err.status === 404 && q.savedId) { setQuoteField('savedId', null); toast('That saved quote was deleted. Tap Save again to save it as new.'); draw(); }
-        else toast(err.message);
-      }
+      } catch (err) { toast(err.message); }
     }
   });
 }
 
 // ---------- saved quotes ----------
 
-async function renderSaved(body) {
-  if (!state.session.editingEnabled) {
-    body.innerHTML = `<div class="card"><p class="muted">Saving quotes needs editing turned on. ${esc(state.session.editingNote || 'Set ADMIN_PIN on the server.')}</p></div>`;
-    return;
-  }
-  if (!state.session.authenticated) {
-    body.innerHTML = `<div class="card" style="display:flex;flex-direction:column;gap:10px">
-      <p class="muted">Saved quotes are private. Unlock with your PIN to see them.</p>
-      <button type="button" class="btn primary" id="unlock">Unlock</button></div>`;
-    body.querySelector('#unlock').addEventListener('click', async () => { if (await requirePin()) renderSaved(body); });
-    return;
-  }
-  body.innerHTML = '<p class="muted">Loading saved quotes…</p>';
-  let items;
-  try { items = (await api.quotes()).items; }
-  catch (err) { body.innerHTML = `<div class="card"><p class="error">${esc(err.message)}</p></div>`; return; }
+function renderSaved(body) {
+  const items = localQuotes.list();
   if (!items.length) {
-    body.innerHTML = '<div class="card empty"><p style="margin:0;font-weight:700;color:var(--ink)">No saved quotes yet</p><p class="muted">Build a quote and tap “Save quote”.</p></div>';
+    body.innerHTML = '<div class="card empty"><p style="margin:0;font-weight:700;color:var(--ink)">No saved quotes yet</p><p class="muted">Build a quote and tap “Save quote”. Quotes are saved on this device only.</p></div>';
     return;
   }
   body.innerHTML = `<ul class="list">${items.map(q => {
@@ -154,7 +135,8 @@ async function renderSaved(body) {
       <button type="button" class="btn" data-open style="min-height:40px">Open</button>
       <button type="button" class="btn danger" data-del style="min-height:40px;padding:0 12px" aria-label="Delete quote">Delete</button>
     </li>`;
-  }).join('')}</ul>`;
+  }).join('')}</ul>
+  <p class="muted" style="font-size:12px;margin-top:8px">Saved on this device only. Clearing the browser’s data deletes them.</p>`;
 
   body.addEventListener('click', async e => {
     const row = e.target.closest('[data-id]');
@@ -168,7 +150,7 @@ async function renderSaved(body) {
     const del = e.target.closest('[data-del]');
     if (del) {
       if (!del.dataset.armed) { del.dataset.armed = '1'; del.textContent = 'Sure?'; return; }
-      try { await api.deleteQuote(q.id); if (state.quote.savedId === q.id) setQuoteField('savedId', null); row.remove(); toast('Deleted'); }
+      try { localQuotes.delete(q.id); if (state.quote.savedId === q.id) setQuoteField('savedId', null); row.remove(); toast('Deleted'); }
       catch (err) { toast(err.message); }
     }
   });

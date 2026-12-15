@@ -10,7 +10,7 @@ No build step. Running it yourself needs only Node 18 or later (no `npm install`
 
 ```bash
 ADMIN_PIN=482913 npm start   # http://127.0.0.1:3000 (choose your own PIN, 4+ characters)
-npm start                    # read-only: no editing, no saved quotes
+npm start                    # read-only: no price editing (quotes still save on the device)
 PORT=8080 npm start          # different port
 npm run export               # catalog -> prices-YYYY-MM-DD.csv, to edit in Excel
 npm run import -- sheet.csv   # merge an edited or supplier sheet back in (add --dry-run to preview)
@@ -53,7 +53,7 @@ you can see prices.
 The bottom bar switches between Home, Compare and Quotes. Open the top-left menu for Settings, including Updates and Manage. The last prices are kept on the phone, so the
 list opens instantly and still works offline.
 
-## Editing and saved quotes (PIN)
+## Editing prices (PIN) and saved quotes (no PIN)
 
 - Set `ADMIN_PIN` when you start the server. Without it the site is read-only, and Manage tells you how to turn editing on.
 - Unlocking with the PIN keeps the phone logged in for 30 days (`SESSION_DAYS`). Set `SESSION_SECRET` to any long
@@ -61,8 +61,9 @@ list opens instantly and still works offline.
 - Five wrong PINs from the same network lock it for 15 minutes.
 - Edits are saved to `catalog.json`. A changed price is added to the history with the date you pick, so the old
   price still shows as "was".
-- Saved quotes are stored in `data/quotes.json` (git-ignored, since it holds customer names). Line prices are taken from
-  the server at save time.
+- Saved quotes need no PIN and no server: they are kept in the browser on each device (localStorage key
+  `pl.savedQuotes.v1`), with line prices snapshotted at save time. They don't sync between devices, and clearing the
+  browser's data deletes them. The `/api/quotes` endpoints still exist but the app no longer uses them.
 
 ## Project layout
 
@@ -286,7 +287,7 @@ Each product comes back with `price: { customer, retailer, distributor, premium 
 | `DATA_SOURCE` | `json` | `sql` once you add the SQL repository |
 | `CATALOG_PATH` | `data/catalog.json` | |
 | `QUOTES_PATH` | `data/quotes.json` | |
-| `ADMIN_PIN` | *(none)* | turns on editing and saved quotes |
+| `ADMIN_PIN` | *(none)* | turns on price editing |
 | `SESSION_SECRET` | *(random per start)* | keeps logins valid across restarts |
 | `SESSION_DAYS` | `30` | how long an unlock lasts |
 

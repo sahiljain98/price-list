@@ -47,7 +47,7 @@ export function render(el, params = {}) {
   if (!state.session.editingEnabled) {
     body.innerHTML = `<div class="card" style="display:flex;flex-direction:column;gap:8px">
       <strong class="lock-title">${icon.lock} Read-only access</strong>
-      <p class="muted">${esc(state.session.editingNote || 'Set ADMIN_PIN on the server to edit prices and save quotes from here.')}</p>
+      <p class="muted">${esc(state.session.editingNote || 'Set ADMIN_PIN on the server to edit prices from here.')}</p>
       <details class="setup"><summary>How to enable editing</summary><p class="muted">On Netlify: Project configuration → Environment variables, then redeploy. Running it yourself: <code>ADMIN_PIN=482913 npm start</code>.</p>
       <p class="muted">Without a PIN you can still change the discounts in <code>data/catalog.json</code> (see the README).</p></details></div>
       ${discountsTable()}`;
@@ -55,7 +55,7 @@ export function render(el, params = {}) {
   }
   if (!state.session.authenticated) {
     body.innerHTML = `<div class="card" style="display:flex;flex-direction:column;gap:10px">
-      <strong>Locked</strong><p class="muted">Unlock with your PIN to edit prices, discounts and saved quotes.</p>
+      <strong>Locked</strong><p class="muted">Unlock with your PIN to edit prices and discounts.</p>
       <button type="button" class="btn primary" id="unlock">Unlock</button></div>`;
     body.insertAdjacentHTML('beforeend', discountsTable());
     body.querySelector('#unlock').addEventListener('click', async () => { if (await requirePin()) render(el, params); });

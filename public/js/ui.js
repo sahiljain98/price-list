@@ -153,7 +153,7 @@ export function requirePin(why) {
   const form = document.getElementById('pinForm');
   const input = document.getElementById('pinInput');
   const err = document.getElementById('pinError');
-  document.getElementById('pinWhy').textContent = why || 'Needed to edit prices and save quotes.';
+  document.getElementById('pinWhy').textContent = why || 'Needed to edit prices.';
   err.hidden = true;
   input.value = '';
   modal.hidden = false;
