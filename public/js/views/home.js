@@ -6,7 +6,7 @@ import { esc, shortDate } from '../format.js';
 import { settingsButton, icon, renderList, brandMark } from '../ui.js';
 import { bindAdd, rateButton, bindRateSheet } from './common.js';
 
-const QUICK = [['MCB', 'mcb'], ['Switches', 'switch'], ['Modular sheets', 'sheet'], ['LED lamps', 'led lamp'], ['Boxes', 'box'], ['Fans', 'fan']];
+const QUICK = [['MCB', 'mcb'], ['Switches', 'switch'], ['Modular sheets', 'sheet'], ['LED lamps', 'led lamp'], ['Boxes', 'box'], ['Fans', 'fan'], ['Iron press', 'iron'], ['Immersion rod', 'immersion rod']];
 
 const drawings = [
   'M6 2h12v20H6zM6 7h12M6 17h12M9 10h6v4H9zM11 4.5h2M11 19.5h2',
@@ -15,6 +15,8 @@ const drawings = [
   'M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM9 20h6M11 23h2',
   'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7 5l9 5',
   'M10 10C4 0 20-1 14 10M14 11C26 10 20 24 13 14M10 14C3 24-3 10 9 11M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  'M2 18h17a3 3 0 0 0-3-7H8c-3 0-5 3-6 7zM8 11V8a2 2 0 0 1 2-2h6a3 3 0 0 1 3 3v2M6 21h2M11 21h2',
+  'M9 2h6v5H9zM12 7v3M8 10h8v3H8zM10 13v7a2 2 0 0 0 4 0v-7M7 15h2M7 18h2',
 ];
 export function render(el, params, signal) {
   const cat = state.catalog;

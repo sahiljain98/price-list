@@ -467,8 +467,12 @@ body:has(#settings[open]) { overflow:hidden; }
 .brand-mark[data-logo=nishad] { background:#eb3439; }
 .brand-mark[data-logo=hi-tech] { background:white; border:1px solid var(--line); }
 .brand-mark[data-logo=indrason] { background:linear-gradient(105deg,#ffc500,#ffda00); }
-.brand-mark[data-logo=miraaz] { background:#efefed; }
 .brand-mark[data-logo=halonix] { background:#ef6334; }
+.brand-mark[data-logo=usha], .brand-mark[data-logo=relaxo] { background:white; border:1px solid var(--line); }
+.brand-mark[data-logo=orient] { background:#f96a1b; }
+.brand-mark[data-logo=tony] { background:white; border:1px solid var(--line); }
+.brand-mark[data-logo=imdo] { background:#c4302b; }
+.brand-mark[data-logo=almond] { background:white; border:1px solid var(--line); }
 .brand-logo { width:100%; height:100%; min-width:0; min-height:0; object-fit:contain; }
 .tile .brand-mark { --mark-size:clamp(48px,15vw,66px); }
 .wire-matrix .brand-mark { margin-bottom:5px; }

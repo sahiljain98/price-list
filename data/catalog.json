@@ -31,17 +31,73 @@
       "active": true
     },
     {
-      "id": "miraaz",
-      "name": "Miraaz",
-      "logoUrl": "/images/miraaz-logo.png",
-      "sortOrder": 3,
-      "active": true
-    },
-    {
       "id": "halonix",
       "name": "Halonix",
       "logoUrl": "/images/halonix-logo.png",
       "sortOrder": 4,
+      "active": true
+    },
+    {
+      "id": "trailite",
+      "name": "Trailite",
+      "logoUrl": "/images/trailite-logo.png",
+      "sortOrder": 5,
+      "active": true
+    },
+    {
+      "id": "havells",
+      "name": "Havells",
+      "logoUrl": "/images/havells-logo.webp",
+      "sortOrder": 6,
+      "active": true
+    },
+    {
+      "id": "arkaylite",
+      "name": "Arkaylite",
+      "logoUrl": "/images/arkaylite-logo.png",
+      "sortOrder": 7,
+      "active": true
+    },
+    {
+      "id": "usha",
+      "name": "Usha",
+      "logoUrl": "/images/usha-logo.jpg",
+      "sortOrder": 8,
+      "active": true
+    },
+    {
+      "id": "orient",
+      "name": "Orient",
+      "logoUrl": "/images/orient-logo.jpg",
+      "sortOrder": 9,
+      "active": true
+    },
+    {
+      "id": "relaxo",
+      "name": "Relaxo",
+      "logoUrl": "/images/relaxo-logo.png",
+      "sortOrder": 10,
+      "active": true
+    },
+    {
+      "id": "tony",
+      "name": "Tony",
+      "logoUrl": "/images/tony-logo.png",
+      "sortOrder": 12,
+      "active": true
+    },
+    {
+      "id": "imdo",
+      "name": "Imdo",
+      "logoUrl": "/images/imdo-logo.png",
+      "sortOrder": 11,
+      "active": true
+    },
+    {
+      "id": "almond",
+      "name": "Almond",
+      "logoUrl": "/images/almond-logo.png",
+      "sortOrder": 12,
       "active": true
     }
   ],
@@ -127,22 +183,6 @@
       "tierDiscounts": {}
     },
     {
-      "id": "indrason--fr-pvc-multistand-wire",
-      "brandId": "indrason",
-      "name": "FR PVC Multistand Wire",
-      "sortOrder": 10,
-      "active": true,
-      "tierDiscounts": {}
-    },
-    {
-      "id": "miraaz--mira-fr-pvc-multistand-wire",
-      "brandId": "miraaz",
-      "name": "MIRA FR PVC Multistand Wire",
-      "sortOrder": 11,
-      "active": true,
-      "tierDiscounts": {}
-    },
-    {
       "id": "nishad--heat-shield-wire",
       "brandId": "nishad",
       "name": "Heat Shield Wire",
@@ -217,6 +257,138 @@
         "distributor": 0,
         "premium": 0
       }
+    },
+    {
+      "id": "trailite--trailite-wire",
+      "brandId": "trailite",
+      "name": "Trailite Wire",
+      "sortOrder": 20,
+      "active": true,
+      "tierDiscounts": {
+        "retailer": 0,
+        "distributor": 0,
+        "premium": 0
+      }
+    },
+    {
+      "id": "arkaylite--arkaylite-wire",
+      "brandId": "arkaylite",
+      "name": "Arkaylite Wire",
+      "sortOrder": 21,
+      "active": true,
+      "tierDiscounts": {
+        "retailer": 0,
+        "distributor": 0,
+        "premium": 0
+      }
+    },
+    {
+      "id": "havells--lifeline-wire",
+      "brandId": "havells",
+      "name": "Lifeline Wire",
+      "sortOrder": 22,
+      "active": true,
+      "tierDiscounts": {
+        "retailer": 0,
+        "distributor": 0,
+        "premium": 0
+      }
+    },
+    {
+      "id": "usha--electric-iron",
+      "brandId": "usha",
+      "name": "Electric Iron",
+      "sortOrder": 23,
+      "active": true,
+      "tierDiscounts": {
+        "retailer": 0,
+        "distributor": 0,
+        "premium": 0
+      }
+    },
+    {
+      "id": "orient--electric-iron",
+      "brandId": "orient",
+      "name": "Electric Iron",
+      "sortOrder": 24,
+      "active": true,
+      "tierDiscounts": {
+        "retailer": 0,
+        "distributor": 0,
+        "premium": 0
+      }
+    },
+    {
+      "id": "relaxo--electric-iron",
+      "brandId": "relaxo",
+      "name": "Electric Iron",
+      "sortOrder": 25,
+      "active": true,
+      "tierDiscounts": {
+        "retailer": 0,
+        "distributor": 0,
+        "premium": 0
+      }
+    },
+    {
+      "id": "nishad--immersion-rod",
+      "brandId": "nishad",
+      "name": "Immersion Rod",
+      "sortOrder": 26,
+      "active": true,
+      "tierDiscounts": {}
+    },
+    {
+      "id": "usha--immersion-rod",
+      "brandId": "usha",
+      "name": "Immersion Rod",
+      "sortOrder": 29,
+      "active": true,
+      "tierDiscounts": {
+        "retailer": 0,
+        "distributor": 0,
+        "premium": 0
+      }
+    },
+    {
+      "id": "tony--geyser-rod",
+      "brandId": "tony",
+      "name": "Geyser Rod",
+      "sortOrder": 30,
+      "active": true,
+      "tierDiscounts": {
+        "retailer": 0,
+        "distributor": 0,
+        "premium": 0
+      }
+    },
+    {
+      "id": "tony--immersion-rod",
+      "brandId": "tony",
+      "name": "Immersion Rod",
+      "sortOrder": 31,
+      "active": true,
+      "tierDiscounts": {
+        "retailer": 0,
+        "distributor": 0,
+        "premium": 0
+      }
+    },
+    {
+      "id": "imdo--immersion-rod",
+      "brandId": "imdo",
+      "name": "Immersion Rod",
+      "sortOrder": 27,
+      "active": true,
+      "tierDiscounts": {}
+    },
+    {
+      "id": "almond--immersion-rod",
+      "brandId": "almond",
+      "name": "Immersion Rod",
+      "sortOrder": 28,
+      "active": true,
+      "tierDiscounts": {}
     }
   ],
   "products": [
@@ -3970,405 +4142,6 @@
         }
       ],
       "priceCorrectedOn": "2026-12-15"
-    },
-    {
-      "id": "ind-frpvc-0075",
-      "sku": "IND-FRPVC-0075",
-      "subBrandId": "indrason--fr-pvc-multistand-wire",
-      "category": "FR PVC Multistand Wire",
-      "name": "0.75 sq mm FR PVC Multistand Wire",
-      "spec": "0.75 sq mm, FR PVC",
-      "unit": "90 m coil",
-      "mrp": null,
-      "imageUrl": null,
-      "note": "Net rate",
-      "tags": [
-        "fr",
-        "pvc",
-        "wire",
-        "multistrand",
-        "multi stand"
-      ],
-      "attributes": {},
-      "active": true,
-      "prices": [
-        {
-          "tier": "customer",
-          "amount": 860,
-          "effectiveFrom": "2026-01-01"
-        }
-      ]
-    },
-    {
-      "id": "ind-frpvc-0010",
-      "sku": "IND-FRPVC-0010",
-      "subBrandId": "indrason--fr-pvc-multistand-wire",
-      "category": "FR PVC Multistand Wire",
-      "name": "1 sq mm FR PVC Multistand Wire",
-      "spec": "1 sq mm, FR PVC",
-      "unit": "90 m coil",
-      "mrp": null,
-      "imageUrl": null,
-      "note": "Net rate",
-      "tags": [
-        "fr",
-        "pvc",
-        "wire",
-        "multistrand",
-        "multi stand"
-      ],
-      "attributes": {},
-      "active": true,
-      "prices": [
-        {
-          "tier": "customer",
-          "amount": 995,
-          "effectiveFrom": "2026-01-01"
-        }
-      ]
-    },
-    {
-      "id": "ind-frpvc-0015",
-      "sku": "IND-FRPVC-0015",
-      "subBrandId": "indrason--fr-pvc-multistand-wire",
-      "category": "FR PVC Multistand Wire",
-      "name": "1.5 sq mm FR PVC Multistand Wire",
-      "spec": "1.5 sq mm, FR PVC",
-      "unit": "90 m coil",
-      "mrp": null,
-      "imageUrl": null,
-      "note": "Net rate",
-      "tags": [
-        "fr",
-        "pvc",
-        "wire",
-        "multistrand",
-        "multi stand"
-      ],
-      "attributes": {},
-      "active": true,
-      "prices": [
-        {
-          "tier": "customer",
-          "amount": 1480,
-          "effectiveFrom": "2026-01-01"
-        }
-      ]
-    },
-    {
-      "id": "ind-frpvc-0025",
-      "sku": "IND-FRPVC-0025",
-      "subBrandId": "indrason--fr-pvc-multistand-wire",
-      "category": "FR PVC Multistand Wire",
-      "name": "2.5 sq mm FR PVC Multistand Wire",
-      "spec": "2.5 sq mm, FR PVC",
-      "unit": "90 m coil",
-      "mrp": null,
-      "imageUrl": null,
-      "note": "Net rate",
-      "tags": [
-        "fr",
-        "pvc",
-        "wire",
-        "multistrand",
-        "multi stand"
-      ],
-      "attributes": {},
-      "active": true,
-      "prices": [
-        {
-          "tier": "customer",
-          "amount": 2460,
-          "effectiveFrom": "2026-01-01"
-        }
-      ]
-    },
-    {
-      "id": "ind-frpvc-0040",
-      "sku": "IND-FRPVC-0040",
-      "subBrandId": "indrason--fr-pvc-multistand-wire",
-      "category": "FR PVC Multistand Wire",
-      "name": "4 sq mm FR PVC Multistand Wire",
-      "spec": "4 sq mm, FR PVC",
-      "unit": "90 m coil",
-      "mrp": null,
-      "imageUrl": null,
-      "note": "Net rate",
-      "tags": [
-        "fr",
-        "pvc",
-        "wire",
-        "multistrand",
-        "multi stand"
-      ],
-      "attributes": {},
-      "active": true,
-      "prices": [
-        {
-          "tier": "customer",
-          "amount": 3790,
-          "effectiveFrom": "2026-01-01"
-        }
-      ]
-    },
-    {
-      "id": "ind-frpvc-0060",
-      "sku": "IND-FRPVC-0060",
-      "subBrandId": "indrason--fr-pvc-multistand-wire",
-      "category": "FR PVC Multistand Wire",
-      "name": "6 sq mm FR PVC Multistand Wire",
-      "spec": "6 sq mm, FR PVC",
-      "unit": "90 m coil",
-      "mrp": null,
-      "imageUrl": null,
-      "note": "Net rate",
-      "tags": [
-        "fr",
-        "pvc",
-        "wire",
-        "multistrand",
-        "multi stand"
-      ],
-      "attributes": {},
-      "active": true,
-      "prices": [
-        {
-          "tier": "customer",
-          "amount": 5790,
-          "effectiveFrom": "2026-01-01"
-        }
-      ]
-    },
-    {
-      "id": "ind-frpvc-1000",
-      "sku": "IND-FRPVC-1000",
-      "subBrandId": "indrason--fr-pvc-multistand-wire",
-      "category": "FR PVC Multistand Wire",
-      "name": "10 sq mm FR PVC Multistand Wire",
-      "spec": "10 sq mm, FR PVC",
-      "unit": "90 m coil",
-      "mrp": null,
-      "imageUrl": null,
-      "note": "Net rate",
-      "tags": [
-        "fr",
-        "pvc",
-        "wire",
-        "multistrand",
-        "multi stand"
-      ],
-      "attributes": {},
-      "active": true,
-      "prices": [
-        {
-          "tier": "customer",
-          "amount": 10030,
-          "effectiveFrom": "2026-01-01"
-        }
-      ]
-    },
-    {
-      "id": "mrz-frpvc-0075",
-      "sku": "MRZ-FRPVC-0075",
-      "subBrandId": "miraaz--mira-fr-pvc-multistand-wire",
-      "category": "MIRA FR PVC Multistand Wire",
-      "name": "0.75 sq mm MIRA FR PVC Multistand Wire",
-      "spec": "0.75 sq mm, FR PVC",
-      "unit": "90 m coil",
-      "mrp": null,
-      "imageUrl": null,
-      "note": "Net rate",
-      "tags": [
-        "mira",
-        "fr",
-        "pvc",
-        "wire",
-        "multistrand",
-        "multi stand"
-      ],
-      "attributes": {},
-      "active": true,
-      "prices": [
-        {
-          "tier": "customer",
-          "amount": 799,
-          "effectiveFrom": "2026-01-01"
-        }
-      ]
-    },
-    {
-      "id": "mrz-frpvc-0010",
-      "sku": "MRZ-FRPVC-0010",
-      "subBrandId": "miraaz--mira-fr-pvc-multistand-wire",
-      "category": "MIRA FR PVC Multistand Wire",
-      "name": "1 sq mm MIRA FR PVC Multistand Wire",
-      "spec": "1 sq mm, FR PVC",
-      "unit": "90 m coil",
-      "mrp": null,
-      "imageUrl": null,
-      "note": "Net rate",
-      "tags": [
-        "mira",
-        "fr",
-        "pvc",
-        "wire",
-        "multistrand",
-        "multi stand"
-      ],
-      "attributes": {},
-      "active": true,
-      "prices": [
-        {
-          "tier": "customer",
-          "amount": 902,
-          "effectiveFrom": "2026-01-01"
-        }
-      ]
-    },
-    {
-      "id": "mrz-frpvc-0015",
-      "sku": "MRZ-FRPVC-0015",
-      "subBrandId": "miraaz--mira-fr-pvc-multistand-wire",
-      "category": "MIRA FR PVC Multistand Wire",
-      "name": "1.5 sq mm MIRA FR PVC Multistand Wire",
-      "spec": "1.5 sq mm, FR PVC",
-      "unit": "90 m coil",
-      "mrp": null,
-      "imageUrl": null,
-      "note": "Net rate",
-      "tags": [
-        "mira",
-        "fr",
-        "pvc",
-        "wire",
-        "multistrand",
-        "multi stand"
-      ],
-      "attributes": {},
-      "active": true,
-      "prices": [
-        {
-          "tier": "customer",
-          "amount": 1367,
-          "effectiveFrom": "2026-01-01"
-        }
-      ]
-    },
-    {
-      "id": "mrz-frpvc-0025",
-      "sku": "MRZ-FRPVC-0025",
-      "subBrandId": "miraaz--mira-fr-pvc-multistand-wire",
-      "category": "MIRA FR PVC Multistand Wire",
-      "name": "2.5 sq mm MIRA FR PVC Multistand Wire",
-      "spec": "2.5 sq mm, FR PVC",
-      "unit": "90 m coil",
-      "mrp": null,
-      "imageUrl": null,
-      "note": "Net rate",
-      "tags": [
-        "mira",
-        "fr",
-        "pvc",
-        "wire",
-        "multistrand",
-        "multi stand"
-      ],
-      "attributes": {},
-      "active": true,
-      "prices": [
-        {
-          "tier": "customer",
-          "amount": 2270,
-          "effectiveFrom": "2026-01-01"
-        }
-      ]
-    },
-    {
-      "id": "mrz-frpvc-0040",
-      "sku": "MRZ-FRPVC-0040",
-      "subBrandId": "miraaz--mira-fr-pvc-multistand-wire",
-      "category": "MIRA FR PVC Multistand Wire",
-      "name": "4 sq mm MIRA FR PVC Multistand Wire",
-      "spec": "4 sq mm, FR PVC",
-      "unit": "90 m coil",
-      "mrp": null,
-      "imageUrl": null,
-      "note": "Net rate",
-      "tags": [
-        "mira",
-        "fr",
-        "pvc",
-        "wire",
-        "multistrand",
-        "multi stand"
-      ],
-      "attributes": {},
-      "active": true,
-      "prices": [
-        {
-          "tier": "customer",
-          "amount": 3411,
-          "effectiveFrom": "2026-01-01"
-        }
-      ]
-    },
-    {
-      "id": "mrz-frpvc-0060",
-      "sku": "MRZ-FRPVC-0060",
-      "subBrandId": "miraaz--mira-fr-pvc-multistand-wire",
-      "category": "MIRA FR PVC Multistand Wire",
-      "name": "6 sq mm MIRA FR PVC Multistand Wire",
-      "spec": "6 sq mm, FR PVC",
-      "unit": "90 m coil",
-      "mrp": null,
-      "imageUrl": null,
-      "note": "Net rate",
-      "tags": [
-        "mira",
-        "fr",
-        "pvc",
-        "wire",
-        "multistrand",
-        "multi stand"
-      ],
-      "attributes": {},
-      "active": true,
-      "prices": [
-        {
-          "tier": "customer",
-          "amount": 5385,
-          "effectiveFrom": "2026-01-01"
-        }
-      ]
-    },
-    {
-      "id": "mrz-frpvc-1000",
-      "sku": "MRZ-FRPVC-1000",
-      "subBrandId": "miraaz--mira-fr-pvc-multistand-wire",
-      "category": "MIRA FR PVC Multistand Wire",
-      "name": "10 sq mm MIRA FR PVC Multistand Wire",
-      "spec": "10 sq mm, FR PVC",
-      "unit": "90 m coil",
-      "mrp": null,
-      "imageUrl": null,
-      "note": "Net rate",
-      "tags": [
-        "mira",
-        "fr",
-        "pvc",
-        "wire",
-        "multistrand",
-        "multi stand"
-      ],
-      "attributes": {},
-      "active": true,
-      "prices": [
-        {
-          "tier": "customer",
-          "amount": 9328,
-          "effectiveFrom": "2026-01-01"
-        }
-      ]
     },
     {
       "id": "nsh-msw-0075",
@@ -18549,6 +18322,883 @@
         }
       ],
       "priceCorrectedOn": "2026-12-15"
+    },
+    {
+      "id": "trl-wire-0075",
+      "sku": "TRL-WIRE-0075",
+      "subBrandId": "trailite--trailite-wire",
+      "category": "Trailite Wire",
+      "name": "Trailite Wire 0.75 sq mm",
+      "spec": "0.75 sq mm",
+      "unit": "90 m coil",
+      "mrp": null,
+      "imageUrl": null,
+      "note": "Net rate",
+      "tags": [
+        "trailite",
+        "atlantic",
+        "wire"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 730,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "trl-wire-0100",
+      "sku": "TRL-WIRE-0100",
+      "subBrandId": "trailite--trailite-wire",
+      "category": "Trailite Wire",
+      "name": "Trailite Wire 1 sq mm",
+      "spec": "1 sq mm",
+      "unit": "90 m coil",
+      "mrp": null,
+      "imageUrl": null,
+      "note": "Net rate",
+      "tags": [
+        "trailite",
+        "atlantic",
+        "wire"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 870,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "trl-wire-0150",
+      "sku": "TRL-WIRE-0150",
+      "subBrandId": "trailite--trailite-wire",
+      "category": "Trailite Wire",
+      "name": "Trailite Wire 1.5 sq mm",
+      "spec": "1.5 sq mm",
+      "unit": "90 m coil",
+      "mrp": null,
+      "imageUrl": null,
+      "note": "Net rate",
+      "tags": [
+        "trailite",
+        "atlantic",
+        "wire"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 1310,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "trl-wire-0250",
+      "sku": "TRL-WIRE-0250",
+      "subBrandId": "trailite--trailite-wire",
+      "category": "Trailite Wire",
+      "name": "Trailite Wire 2.5 sq mm",
+      "spec": "2.5 sq mm",
+      "unit": "90 m coil",
+      "mrp": null,
+      "imageUrl": null,
+      "note": "Net rate",
+      "tags": [
+        "trailite",
+        "atlantic",
+        "wire"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 2140,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "trl-wire-0400",
+      "sku": "TRL-WIRE-0400",
+      "subBrandId": "trailite--trailite-wire",
+      "category": "Trailite Wire",
+      "name": "Trailite Wire 4 sq mm",
+      "spec": "4 sq mm",
+      "unit": "90 m coil",
+      "mrp": null,
+      "imageUrl": null,
+      "note": "Net rate",
+      "tags": [
+        "trailite",
+        "atlantic",
+        "wire"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 3250,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "ark-wire-0100",
+      "sku": "ARK-WIRE-0100",
+      "subBrandId": "arkaylite--arkaylite-wire",
+      "category": "Arkaylite Wire",
+      "name": "Arkaylite Wire 1 sq mm",
+      "spec": "1 sq mm",
+      "unit": "90 m coil",
+      "mrp": null,
+      "imageUrl": null,
+      "note": "Net rate",
+      "tags": [
+        "arkaylite",
+        "rk",
+        "lite",
+        "wire"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 1080,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "ark-wire-0150",
+      "sku": "ARK-WIRE-0150",
+      "subBrandId": "arkaylite--arkaylite-wire",
+      "category": "Arkaylite Wire",
+      "name": "Arkaylite Wire 1.5 sq mm",
+      "spec": "1.5 sq mm",
+      "unit": "90 m coil",
+      "mrp": null,
+      "imageUrl": null,
+      "note": "Net rate",
+      "tags": [
+        "arkaylite",
+        "rk",
+        "lite",
+        "wire"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 1670,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "ark-wire-0250",
+      "sku": "ARK-WIRE-0250",
+      "subBrandId": "arkaylite--arkaylite-wire",
+      "category": "Arkaylite Wire",
+      "name": "Arkaylite Wire 2.5 sq mm",
+      "spec": "2.5 sq mm",
+      "unit": "90 m coil",
+      "mrp": null,
+      "imageUrl": null,
+      "note": "Net rate",
+      "tags": [
+        "arkaylite",
+        "rk",
+        "lite",
+        "wire"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 2740,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "ark-wire-0400",
+      "sku": "ARK-WIRE-0400",
+      "subBrandId": "arkaylite--arkaylite-wire",
+      "category": "Arkaylite Wire",
+      "name": "Arkaylite Wire 4 sq mm",
+      "spec": "4 sq mm",
+      "unit": "90 m coil",
+      "mrp": null,
+      "imageUrl": null,
+      "note": "Net rate",
+      "tags": [
+        "arkaylite",
+        "rk",
+        "lite",
+        "wire"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 4400,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "hvl-lfl-0075",
+      "sku": "HVL-LFL-0075",
+      "subBrandId": "havells--lifeline-wire",
+      "category": "Lifeline Wire",
+      "name": "Havells Lifeline Wire 0.75 sq mm",
+      "spec": "0.75 sq mm",
+      "unit": "90 m coil",
+      "mrp": null,
+      "imageUrl": null,
+      "note": "Net rate",
+      "tags": [
+        "havells",
+        "lifeline",
+        "wire"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 1321,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "hvl-lfl-0100",
+      "sku": "HVL-LFL-0100",
+      "subBrandId": "havells--lifeline-wire",
+      "category": "Lifeline Wire",
+      "name": "Havells Lifeline Wire 1 sq mm",
+      "spec": "1 sq mm",
+      "unit": "90 m coil",
+      "mrp": null,
+      "imageUrl": null,
+      "note": "Net rate",
+      "tags": [
+        "havells",
+        "lifeline",
+        "wire"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 1815,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "hvl-lfl-0150",
+      "sku": "HVL-LFL-0150",
+      "subBrandId": "havells--lifeline-wire",
+      "category": "Lifeline Wire",
+      "name": "Havells Lifeline Wire 1.5 sq mm",
+      "spec": "1.5 sq mm",
+      "unit": "90 m coil",
+      "mrp": null,
+      "imageUrl": null,
+      "note": "Net rate",
+      "tags": [
+        "havells",
+        "lifeline",
+        "wire"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 2663,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "hvl-lfl-0250",
+      "sku": "HVL-LFL-0250",
+      "subBrandId": "havells--lifeline-wire",
+      "category": "Lifeline Wire",
+      "name": "Havells Lifeline Wire 2.5 sq mm",
+      "spec": "2.5 sq mm",
+      "unit": "90 m coil",
+      "mrp": null,
+      "imageUrl": null,
+      "note": "Net rate",
+      "tags": [
+        "havells",
+        "lifeline",
+        "wire"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 4246,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "hvl-lfl-0400",
+      "sku": "HVL-LFL-0400",
+      "subBrandId": "havells--lifeline-wire",
+      "category": "Lifeline Wire",
+      "name": "Havells Lifeline Wire 4 sq mm",
+      "spec": "4 sq mm",
+      "unit": "90 m coil",
+      "mrp": null,
+      "imageUrl": null,
+      "note": "Net rate",
+      "tags": [
+        "havells",
+        "lifeline",
+        "wire"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 6200,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "ush-iron-4175",
+      "sku": "USH-IRON-4175",
+      "subBrandId": "usha--electric-iron",
+      "category": "Electric Iron",
+      "name": "Usha Iron 4175 Model",
+      "spec": null,
+      "unit": "1 pc",
+      "mrp": null,
+      "imageUrl": null,
+      "note": "Net rate",
+      "tags": [
+        "usha",
+        "iron",
+        "press",
+        "electric iron"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 580,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "ush-iron-plain",
+      "sku": "USH-IRON-PLAIN",
+      "subBrandId": "usha--electric-iron",
+      "category": "Electric Iron",
+      "name": "Usha Iron Plain",
+      "spec": null,
+      "unit": "1 pc",
+      "mrp": null,
+      "imageUrl": null,
+      "note": "Net rate",
+      "tags": [
+        "usha",
+        "iron",
+        "press",
+        "electric iron"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 530,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "ort-iron",
+      "sku": "ORT-IRON",
+      "subBrandId": "orient--electric-iron",
+      "category": "Electric Iron",
+      "name": "Orient Iron",
+      "spec": null,
+      "unit": "1 pc",
+      "mrp": null,
+      "imageUrl": null,
+      "note": "Net rate",
+      "tags": [
+        "orient",
+        "iron",
+        "press",
+        "electric iron"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 680,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "rlx-iron-plain",
+      "sku": "RLX-IRON-PLAIN",
+      "subBrandId": "relaxo--electric-iron",
+      "category": "Electric Iron",
+      "name": "Relaxo Iron Plain",
+      "spec": null,
+      "unit": "1 pc",
+      "mrp": null,
+      "imageUrl": null,
+      "note": "Net rate",
+      "tags": [
+        "relaxo",
+        "iron",
+        "press",
+        "electric iron"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 350,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "rlx-iron-heavy-duty",
+      "sku": "RLX-IRON-HEAVY-DUTY",
+      "subBrandId": "relaxo--electric-iron",
+      "category": "Electric Iron",
+      "name": "Relaxo Iron Heavy Duty",
+      "spec": null,
+      "unit": "1 pc",
+      "mrp": null,
+      "imageUrl": null,
+      "note": "Net rate",
+      "tags": [
+        "relaxo",
+        "iron",
+        "press",
+        "electric iron"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 680,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "nis-imr-2000",
+      "sku": "NIS-IMR-2000",
+      "subBrandId": "nishad--immersion-rod",
+      "category": "Immersion Rod",
+      "name": "Nishad Immersion Rod 2000W",
+      "spec": "2000 W",
+      "unit": "1 pc",
+      "mrp": null,
+      "imageUrl": null,
+      "note": null,
+      "tags": [
+        "nishad",
+        "immersion",
+        "rod",
+        "water heater"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 350,
+          "effectiveFrom": "2026-12-15",
+          "fixedRates": {
+            "retailer": 220,
+            "distributor": 220,
+            "premium": 220
+          }
+        }
+      ]
+    },
+    {
+      "id": "nis-imr-1500",
+      "sku": "NIS-IMR-1500",
+      "subBrandId": "nishad--immersion-rod",
+      "category": "Immersion Rod",
+      "name": "Nishad Immersion Rod 1500W",
+      "spec": "1500 W",
+      "unit": "1 pc",
+      "mrp": null,
+      "imageUrl": null,
+      "note": null,
+      "tags": [
+        "nishad",
+        "immersion",
+        "rod",
+        "water heater"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 300,
+          "effectiveFrom": "2026-12-15",
+          "fixedRates": {
+            "retailer": 190,
+            "distributor": 190,
+            "premium": 190
+          }
+        }
+      ]
+    },
+    {
+      "id": "imd-imr-1500",
+      "sku": "IMD-IMR-1500",
+      "subBrandId": "imdo--immersion-rod",
+      "category": "Immersion Rod",
+      "name": "Imdo Immersion Rod 1500W",
+      "spec": "1500 W",
+      "unit": "1 pc",
+      "mrp": null,
+      "imageUrl": null,
+      "note": null,
+      "tags": [
+        "imdo",
+        "immersion",
+        "rod",
+        "water heater"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 280,
+          "effectiveFrom": "2026-12-15",
+          "fixedRates": {
+            "retailer": 190,
+            "distributor": 190,
+            "premium": 190
+          }
+        }
+      ]
+    },
+    {
+      "id": "alm-imr-2000",
+      "sku": "ALM-IMR-2000",
+      "subBrandId": "almond--immersion-rod",
+      "category": "Immersion Rod",
+      "name": "Almond Immersion Rod 2000W",
+      "spec": "2000 W",
+      "unit": "1 pc",
+      "mrp": null,
+      "imageUrl": null,
+      "note": null,
+      "tags": [
+        "almond",
+        "immersion",
+        "rod",
+        "water heater"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 320,
+          "effectiveFrom": "2026-12-15",
+          "fixedRates": {
+            "retailer": 200,
+            "distributor": 200,
+            "premium": 200
+          }
+        }
+      ]
+    },
+    {
+      "id": "ush-imr-1500",
+      "sku": "USH-IMR-1500",
+      "subBrandId": "usha--immersion-rod",
+      "category": "Immersion Rod",
+      "name": "Usha Immersion Rod 1500W",
+      "spec": "1500 W",
+      "unit": "1 pc",
+      "mrp": null,
+      "imageUrl": null,
+      "note": null,
+      "tags": [
+        "usha",
+        "immersion",
+        "rod",
+        "water heater"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 580,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "ton-grod-kettle-tanki",
+      "sku": "TON-GROD-KETTLE-TANKI",
+      "subBrandId": "tony--geyser-rod",
+      "category": "Geyser Rod",
+      "name": "Tony Kettle Tanki Rod (Copper)",
+      "spec": null,
+      "unit": "1 pc",
+      "mrp": null,
+      "imageUrl": null,
+      "note": null,
+      "tags": [
+        "tony",
+        "rod",
+        "copper",
+        "kettle",
+        "tanki"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 330,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "ton-grod-tikona-tp-thermo",
+      "sku": "TON-GROD-TIKONA-TP-THERMO",
+      "subBrandId": "tony--geyser-rod",
+      "category": "Geyser Rod",
+      "name": "Tony Tikona Geyser Rod T.P. with Thermostat (Copper)",
+      "spec": null,
+      "unit": "1 pc",
+      "mrp": null,
+      "imageUrl": null,
+      "note": null,
+      "tags": [
+        "tony",
+        "rod",
+        "copper",
+        "tikona",
+        "thermostat"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 450,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "ton-grod-tikona-tp",
+      "sku": "TON-GROD-TIKONA-TP",
+      "subBrandId": "tony--geyser-rod",
+      "category": "Geyser Rod",
+      "name": "Tony Tikona Geyser Rod T.P. without Thermostat (Copper)",
+      "spec": null,
+      "unit": "1 pc",
+      "mrp": null,
+      "imageUrl": null,
+      "note": null,
+      "tags": [
+        "tony",
+        "rod",
+        "copper",
+        "tikona"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 420,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "ton-grod-cup-3kw",
+      "sku": "TON-GROD-CUP-3KW",
+      "subBrandId": "tony--geyser-rod",
+      "category": "Geyser Rod",
+      "name": "Tony Geyser Rod Cup Type 3KW Round (Copper)",
+      "spec": "3 kW",
+      "unit": "1 pc",
+      "mrp": null,
+      "imageUrl": null,
+      "note": null,
+      "tags": [
+        "tony",
+        "rod",
+        "copper",
+        "cup type"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 450,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "ton-grod-glassline",
+      "sku": "TON-GROD-GLASSLINE",
+      "subBrandId": "tony--geyser-rod",
+      "category": "Geyser Rod",
+      "name": "Tony Geyser Rod Glassline (Copper)",
+      "spec": null,
+      "unit": "1 pc",
+      "mrp": null,
+      "imageUrl": null,
+      "note": null,
+      "tags": [
+        "tony",
+        "rod",
+        "copper",
+        "glassline"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 1100,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "ton-grod-h-type",
+      "sku": "TON-GROD-H-TYPE",
+      "subBrandId": "tony--geyser-rod",
+      "category": "Geyser Rod",
+      "name": "Tony Geyser Rod H Type (Copper)",
+      "spec": null,
+      "unit": "1 pc",
+      "mrp": null,
+      "imageUrl": null,
+      "note": null,
+      "tags": [
+        "tony",
+        "rod",
+        "copper",
+        "h type"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 950,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "ton-grod-c-type",
+      "sku": "TON-GROD-C-TYPE",
+      "subBrandId": "tony--geyser-rod",
+      "category": "Geyser Rod",
+      "name": "Tony Geyser Rod C Type (Copper)",
+      "spec": null,
+      "unit": "1 pc",
+      "mrp": null,
+      "imageUrl": null,
+      "note": null,
+      "tags": [
+        "tony",
+        "rod",
+        "copper",
+        "c type"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 950,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "ton-imr-1500",
+      "sku": "TON-IMR-1500",
+      "subBrandId": "tony--immersion-rod",
+      "category": "Immersion Rod",
+      "name": "Tony Immersion Rod 1500W",
+      "spec": "1500 W",
+      "unit": "1 pc",
+      "mrp": null,
+      "imageUrl": null,
+      "note": null,
+      "tags": [
+        "tony",
+        "rod",
+        "heater",
+        "immersion",
+        "water heater"
+      ],
+      "attributes": {},
+      "active": true,
+      "prices": [
+        {
+          "tier": "customer",
+          "amount": 320,
+          "effectiveFrom": "2026-12-15"
+        }
+      ]
     }
   ]
 }

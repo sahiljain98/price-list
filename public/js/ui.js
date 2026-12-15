@@ -23,8 +23,16 @@ const bundledLogos = new Map([
   ['nishad', '/images/nishad-logo.jpg'],
   ['hi-tech', '/images/hi-tech-logo.png'],
   ['indrason', '/images/indrason-logo.png'],
-  ['miraaz', '/images/miraaz-logo.png'],
   ['halonix', '/images/halonix-logo.png'],
+  ['arkaylite', '/images/arkaylite-logo.png'],
+  ['trailite', '/images/trailite-logo.png'],
+  ['havells', '/images/havells-logo.webp'],
+  ['relaxo', '/images/relaxo-logo.png'],
+  ['tony', '/images/tony-logo.png'],
+  ['imdo', '/images/imdo-logo.png'],
+  ['almond', '/images/almond-logo.png'],
+  ['usha', '/images/usha-logo.jpg'],
+  ['orient', '/images/orient-logo.jpg'],
 ]);
 
 export function brandMark(brand, { labelled = false } = {}) {

@@ -122,8 +122,9 @@ The request flow is **routes → service → repository → data**. Only the rep
 | Nishad | Main & Reversible Switches (GST paid) | 7 | 15 Dec 2026 |
 | Indrason | FRLSH Wire (90 m) | 7 | 15 Dec 2026 |
 | Indrason | Aluminium 2 Core Cable (100 yard) | 7 | 1 Jan 2026 |
-| Indrason | FR PVC Multistand Wire (90 m) | 7 | 1 Jan 2026 |
-| Miraaz | MIRA FR PVC Multistand Wire (90 m) | 7 | 1 Jan 2026 |
+| Trailite (Atlantic) | Trailite Wire (90 m, net rate, one price for every rate) | 5 | 15 Dec 2026 |
+| Arkaylite | Arkaylite Wire (90 m, net rate, one price for every rate) | 4 | 15 Dec 2026 |
+| Havells | Lifeline Wire (90 m, net rate, one price for every rate) | 5 | 15 Dec 2026 |
 | Hi-Tech | Cable Nail Clips (price per packet incl. GST) | 15 | no date on sheet |
 | Halonix | Lighting (lamps, battens, downlighters, flood, decorative, torches…) | 234 | Nov 2026 |
 | Halonix | Non-Lighting (exhaust fans, heaters, irons, cords, bells…) | 64 | Nov 2026 |

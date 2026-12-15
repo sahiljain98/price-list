@@ -7,7 +7,7 @@ const rows = wireRows(catalog);
 const byId = id => rows.find(row => row.p.id === id);
 assert.equal(byId('nsh-ni-012126').size, 16);
 assert.equal(byId('nsh-msw-0015').metres, 90);
-assert.equal(byId('mrz-frpvc-0015').metres, 90);
+assert.equal(byId('ark-wire-0150').metres, 90);
 assert.equal(byId('ind-frlsh-0015').metres, 90);
 assert.equal(byId('nsh-al2c-0060').metres, 91.44);
 assert.deepEqual(rows.filter(r => r.brandId === 'indrason' && r.family === 'cable' && r.size === 6)
