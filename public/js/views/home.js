@@ -1,3 +1,4 @@
+import { sectionNavigator } from './sections.js';
 // Home: search everything, latest price sheet, brand tiles, quick-find shortcuts.
 
 import { state, search, recentProducts } from '../store.js';
@@ -17,7 +18,7 @@ const drawings = [
   'M10 10C4 0 20-1 14 10M14 11C26 10 20 24 13 14M10 14C3 24-3 10 9 11M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
   'M8 3v5M16 3v5M5 8h14v2a7 7 0 0 1-14 0zM12 17v5',
 ];
-export function render(el, params) {
+export function render(el, params, signal) {
   const cat = state.catalog;
   el.innerHTML = `
     <header class="hdr catalog-head">
@@ -30,12 +31,14 @@ export function render(el, params) {
         <input id="q" type="search" placeholder="Search by product, size or code" aria-label="Search products" autocomplete="off" enterkeyhint="search" value="${esc(params.q || '')}">
         <button type="button" class="clear" aria-label="Clear search" ${params.q ? '' : 'hidden'}>×</button>
       </label>
+      <div class="chips section-pills" role="group" hidden></div>
     </header>
     <div id="body"></div>`;
 
   const input = el.querySelector('#q');
   const clear = el.querySelector('.clear');
   const body = el.querySelector('#body');
+  const show = sectionNavigator(el, params, signal);
   bindAdd(body);
   bindRateSheet(el, () => draw(input.value));
 
@@ -68,10 +71,11 @@ export function render(el, params) {
     if (q.trim()) {
       const results = search(q);
       body.innerHTML = `<div class="toolbar"><span>${results.length} result${results.length === 1 ? '' : 's'}</span></div>
-        <div class="page"><ul class="list" id="results"></ul></div>`;
-      renderList(body.querySelector('#results'), results, { context: true, emptyText: `Nothing matches “${q}”. Try fewer words.` });
+        <div class="page section-list" id="results"></div>`;
+      show(body.querySelector('#results'), results, true, q);
       return;
     }
+    show(null);
     const recent = recentProducts();
     const seen = new Set();
     const picks = recent.length ? recent : cat.products.filter(p => {
