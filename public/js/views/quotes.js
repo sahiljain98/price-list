@@ -4,13 +4,13 @@ import { state, setQty, setQuoteField, clearQuote, loadQuote, quoteLines, quoteT
 import { tierSelect } from './common.js';
 import { api, ApiError } from '../api.js';
 import { esc, money, date, shortDate } from '../format.js';
-import { toast, requirePin, shareWhatsApp, copyText, subLine } from '../ui.js';
+import { settingsButton, toast, requirePin, shareWhatsApp, copyText, subLine } from '../ui.js';
 
 export function render(el, params) {
   const saved = params.tab === 'saved';
   el.innerHTML = `
     <header class="hdr">
-      <div class="hdr-row"><h1>Quotes</h1></div>
+      <div class="hdr-row">${settingsButton}<h1>Quotes</h1></div>
       <nav class="tabs" aria-label="Quote views">
         <a href="#/quotes" ${saved ? '' : 'aria-current="page"'}>Current</a>
         <a href="#/quotes/saved" ${saved ? 'aria-current="page"' : ''}>Saved</a>
@@ -41,9 +41,10 @@ function renderCurrent(body) {
     const lines = quoteLines();
     if (!lines.length) {
       body.innerHTML = `<div class="card empty">
-        <p style="margin:0 0 6px;font-weight:700;color:var(--ink)">Your quote is empty</p>
+        <div class="empty-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5ZM14 3v5h5M9 12h6M9 16h4"/></svg></div>
+        <h2 class="h2">Start a quote</h2>
         <p class="muted">Tap <b>+</b> on any product to add it.</p>
-        <p style="margin:14px 0 0"><a class="btn primary" href="#/">Find products</a></p>
+        <p style="margin:14px 0 0"><a class="btn primary" href="#/brand/all">Browse products</a></p>
         ${q.savedId ? '<p class="muted" style="margin-top:10px">Saved quotes are under <a href="#/quotes/saved">Saved</a>.</p>' : ''}
       </div>`;
       return;
@@ -66,7 +67,7 @@ function renderCurrent(body) {
           <div class="amt">${l.amount == null ? '—' : money(l.amount)}</div>
         </div>`).join('')}</div>
       ${missing ? `<p class="warn">${missing} item${missing === 1 ? ' has' : 's have'} no ${esc(tierName(q.tier).toLowerCase())} price and ${missing === 1 ? 'is' : 'are'} left out of the total.</p>` : ''}
-      <div class="q-total"><span style="font-weight:600">Total · ${pcs} pcs</span><b>${money(quoteTotal(lines))}</b></div>
+      <div class="q-total"><span style="font-weight:600">Total · ${pcs} ${pcs === 1 ? 'pc' : 'pcs'}</span><b>${money(quoteTotal(lines))}</b></div>
       <div class="btn-row">
         <button type="button" class="btn" id="save">${q.savedId ? 'Save changes' : 'Save quote'}</button>
         <button type="button" class="btn wa" id="wa">Send on WhatsApp</button>

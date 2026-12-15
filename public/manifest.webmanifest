@@ -1,6 +1,6 @@
 {
-  "name": "Price List",
-  "short_name": "Prices",
+  "name": "RSE Price List",
+  "short_name": "RSE Price List",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f6f7f9",

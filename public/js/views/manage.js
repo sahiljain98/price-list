@@ -4,7 +4,7 @@
 import { state, logout, loadCatalog, tiers } from '../store.js';
 import { api } from '../api.js';
 import { esc, norm, money, shortDate, todayIso } from '../format.js';
-import { icon, toast, requirePin, productRow, pctOff } from '../ui.js';
+import { settingsButton, icon, toast, requirePin, productRow, pctOff } from '../ui.js';
 
 export const keepOnData = true; // keep the import result on screen when the catalog refreshes
 
@@ -24,28 +24,32 @@ function discountsTable() {
   const SHORT = { retailer: 'Retail', distributor: 'Dist.', premium: 'Prem.' };
   const head = RATE_TIERS().map(t => `<th title="${esc(t.name)}">${esc(SHORT[t.id] || t.name)}</th>`).join('');
   const rows = brands.flatMap(b => subBrands.filter(s => s.brandId === b.id).map(s => {
+    const products = state.catalog.products.filter(p => p.subBrandId === s.id);
+    if (products.length && products.every(p => RATE_TIERS().every(t => p.fixedRates?.[t.id] != null))) {
+      return `<tr><td>${esc(b.name)} · ${esc(s.name)}</td><td colspan="3" class="fixed-label">Sheet rates</td></tr>`;
+    }
     const own = s.tierDiscounts || {};
     return `<tr><td>${esc(b.name)} · ${esc(s.name)}</td>${RATE_TIERS().map(t => `<td${own[t.id] != null ? ' class="own"' : ''}>${esc(pctOff(own[t.id] ?? d[t.id]))}</td>`).join('')}</tr>`;
   }));
   return `<section class="card" style="display:flex;flex-direction:column;gap:10px">
     <h2 class="h2" style="font-size:18px">Rate discounts</h2>
-    <p class="muted">% off the customer price. Fixed sheet rates take priority. Defaults: ${RATE_TIERS().map(t => `${esc(t.name)} ${esc(pctOff(d[t.id]))}`).join(' · ')}. <b>Bold</b> = the line's own value.</p>
+    <p class="muted">Discounts apply to the customer price unless the sheet provides a fixed rate. Defaults are ${RATE_TIERS().map(t => `${esc(t.name)} ${esc(pctOff(d[t.id]))}`).join(' · ')}. <b>Bold</b> = the line's own value.</p>
     <div class="table-wrap"><table class="dtable"><thead><tr><th>Product line</th>${head}</tr></thead><tbody>${rows.join('')}</tbody></table></div>
   </section>`;
 }
 
 export function render(el, params = {}) {
-  el.innerHTML = `<header class="hdr"><div class="hdr-row"><h1>Manage</h1>
+  el.innerHTML = `<header class="hdr"><div class="hdr-row">${settingsButton}<h1>Manage</h1>
     ${state.session.authenticated ? `<span class="sub" style="display:flex;gap:4px;align-items:center">${icon.lock} Unlocked</span>` : ''}</div></header>
     <div class="page" id="body"></div>`;
   const body = el.querySelector('#body');
 
   if (!state.session.editingEnabled) {
     body.innerHTML = `<div class="card" style="display:flex;flex-direction:column;gap:8px">
-      <strong>Editing is turned off</strong>
+      <strong class="lock-title">${icon.lock} Read-only access</strong>
       <p class="muted">${esc(state.session.editingNote || 'Set ADMIN_PIN on the server to edit prices and save quotes from here.')}</p>
-      <p class="muted">On Netlify: Project configuration → Environment variables, then redeploy. Running it yourself: <code>ADMIN_PIN=482913 npm start</code>.</p>
-      <p class="muted">Without a PIN you can still change the discounts in <code>data/catalog.json</code> (see the README).</p></div>
+      <details class="setup"><summary>How to enable editing</summary><p class="muted">On Netlify: Project configuration → Environment variables, then redeploy. Running it yourself: <code>ADMIN_PIN=482913 npm start</code>.</p>
+      <p class="muted">Without a PIN you can still change the discounts in <code>data/catalog.json</code> (see the README).</p></details></div>
       ${discountsTable()}`;
     return;
   }

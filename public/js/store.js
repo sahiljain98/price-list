@@ -2,6 +2,7 @@
 // display preferences and the login session.
 
 import { api, token, request } from './api.js';
+import { platinumGroup, ranges } from './platinum.js';
 import { setCurrency, norm } from './format.js';
 
 const CACHE_KEY = 'pl.catalog.v3';
@@ -55,7 +56,9 @@ function apply(data) {
   state.index = data.products.map(p => {
     const sb = state.subById.get(p.subBrandId);
     const b = sb && state.brandById.get(sb.brandId);
-    const hay = norm([p.name, p.sku, p.category, p.spec, p.unit, ...(p.tags || []), ...Object.values(p.attributes || {}),
+    const group = platinumGroup(p);
+    const range = group && ranges.find(([id]) => id === group.range)[1];
+    const hay = norm([range, group?.label, p.name, p.sku, p.category, p.spec, p.unit, ...(p.tags || []), ...Object.values(p.attributes || {}),
       b && b.name, sb && sb.name].filter(Boolean).join(' '));
     return { product: p, brandId: sb && sb.brandId, hay, compact: hay.replace(/\s+/g, '') };
   });
@@ -106,6 +109,16 @@ export function search(q, { brandId, subBrandId } = {}) {
     results.sort((a, b) => scored.get(b) - scored.get(a));
   }
   return results;
+}
+
+// Keep recent products on this device and ignore retired product IDs.
+export function recentProducts() {
+  const ids = storage.get('pl.recent');
+  return Array.isArray(ids) ? ids.map(id => state.productById.get(id)).filter(Boolean) : [];
+}
+export function rememberProduct(id) {
+  const previous = recentProducts().map(p => p.id).filter(other => other !== id);
+  storage.set('pl.recent', [id, ...previous].slice(0, 5));
 }
 
 // ---------- prefs ----------

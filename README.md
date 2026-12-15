@@ -1,4 +1,4 @@
-# Price List
+# RSE Price List
 
 A fast, mobile-first price list for personal use, in Nishad red. Search across all brands, browse by brand
 and product line, switch the whole list between **Customer, Retailer, Distributor and Premium Distributor** rates,
@@ -44,14 +44,14 @@ you can see prices.
 
 | Screen | URL | What it does |
 |---|---|---|
-| Home | `#/` | Search everything; latest price sheet; brand tiles; quick-find shortcuts |
+| Home | `#/` | Search, brands, quick find and recently viewed products |
 | Brand | `#/brand/nishad` | Product-line chips, search inside the brand, list grouped by category, "+" adds to the quote |
 | Product | `#/p/<id>` | The price at the chosen rate, all four rates, change since the last sheet, price history, details, share on WhatsApp |
 | Quotes | `#/quotes`, `#/quotes/saved` | Build a quote at any rate; save it, reopen it later, and see which prices changed since |
 | Updates | `#/updates` | One view per price sheet: what went up, down or is new, with changes of 40%+ flagged to check |
 | Manage | `#/manage`, `#/edit/<id>` | PIN unlock; edit price, MRP, visibility; rate discounts (defaults and per product line); download/upload the spreadsheet |
 
-The bottom bar switches between Home, Quotes, Updates and Manage. The last prices are kept on the phone, so the
+The bottom bar switches between Home, Compare and Quotes. Open the top-left menu for Settings, including Updates and Manage. The last prices are kept on the phone, so the
 list opens instantly and still works offline.
 
 ## Editing and saved quotes (PIN)
@@ -114,7 +114,7 @@ The request flow is **routes → service → repository → data**. Only the rep
 | Nishad | Surface Boxes | 9 | 15 Dec 2026 |
 | Nishad | Insulation Tape | 2 | 15 Dec 2026 |
 | Nishad | Aluminium 2 Core Cable (100 yard) | 5 | 15 Dec 2026 |
-| Nishad | Heat Shield Wire (formerly "Multistand Wire") | 7 | 15 Dec 2026 |
+| Nishad | Heat Shield Wire (90 m, formerly "Multistand Wire") | 7 | 15 Dec 2026 |
 | Nishad | UltraGuard Wire, ZHFRLS (90 m, GST paid, coupon) | 8 | 15 Dec 2026 |
 | Nishad | Busbar with Indicator (GST paid) | 6 | 15 Dec 2026 |
 | Nishad | Changeover Switches / Clover (GST paid) | 7 | 15 Dec 2026 |
@@ -122,7 +122,7 @@ The request flow is **routes → service → repository → data**. Only the rep
 | Indrason | FRLSH Wire (90 m) | 7 | 15 Dec 2026 |
 | Indrason | Aluminium 2 Core Cable (100 yard) | 7 | 1 Jan 2026 |
 | Indrason | FR PVC Multistand Wire (90 m) | 7 | 1 Jan 2026 |
-| Miraaz | MIRA FR PVC Multistand Wire | 7 | 1 Jan 2026 |
+| Miraaz | MIRA FR PVC Multistand Wire (90 m) | 7 | 1 Jan 2026 |
 | Hi-Tech | Cable Nail Clips (price per packet incl. GST) | 15 | no date on sheet |
 | Halonix | Lighting (lamps, battens, downlighters, flood, decorative, torches…) | 234 | Nov 2026 |
 | Halonix | Non-Lighting (exhaust fans, heaters, irons, cords, bells…) | 64 | Nov 2026 |

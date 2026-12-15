@@ -4,6 +4,11 @@ import { state, brandOf, login } from './store.js';
 import { esc, money, pct, pctLabel, initials } from './format.js';
 import { newProductIds } from './updates.js';
 
+export const settingsButton = `<button class="icon-btn menu-trigger" type="button" data-settings
+  aria-label="Open settings" aria-haspopup="dialog" aria-controls="settings">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+</button>`;
+
 export const icon = {
   back: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
   search: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
@@ -19,6 +24,14 @@ export function brandColor(id = '') {
   if (BRAND_COLORS[id]) return BRAND_COLORS[id];
   let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) % 360;
   return `hsl(${h} 50% 38%)`;
+}
+
+export function brandMark(brand) {
+  const initials = brand.name.slice(0, 1);
+  const content = brand.logoUrl
+    ? `<img class="brand-logo" src="${esc(brand.logoUrl)}" alt="">`
+    : `<b>${esc(initials)}</b>`;
+  return `<span class="brand-mark" data-logo="${esc(brand.id)}" aria-hidden="true">${content}</span>`;
 }
 
 export function thumb(p) {
@@ -46,23 +59,23 @@ export function subLine(p) {
 }
 
 /** One product row. `context` adds brand/line names when the list mixes them. */
-export function productRow(p, { context = false, href = `#/p/${encodeURIComponent(p.id)}`, showAdd = true } = {}) {
+export function productRow(p, { context = false, images = false, href = `#/p/${encodeURIComponent(p.id)}`, showAdd = true } = {}) {
   const tier = state.prefs.tier;
   const qty = state.quote.items[p.id];
   const { sub, brand } = brandOf(p);
   const isNew = newProductIds().has(p.id);
-  const subText = [subLine(p), context ? [brand && brand.name, sub && sub.name].filter(Boolean).join(' · ') : '']
+  const subText = [p.attributes?.Code ? 'Code ' + p.attributes.Code : subLine(p), context ? [brand && brand.name, sub && sub.name].filter(Boolean).join(' · ') : '']
     .filter(Boolean).join(' · ');
   return `<li class="row">
     <a class="row-link" href="${href}">
+      ${images ? thumb(p) : ''}
       <div class="row-main">
         <div class="row-name">${esc(p.name)}</div>
-        ${correctionTag(p)}
         <div class="row-sub">${esc(subText)}${isNew ? ' · <span class="tag-new">New</span>' : ''}${p.active === false ? ' · <span class="tag-hidden">Hidden</span>' : ''}</div>
       </div>
       <div class="row-price">
         <div class="c">${money(p.price[tier])}${changeBadge(p, tier)}</div>
-        ${p.fixedRates?.[tier] != null ? '<div class="pt">Sheet rate</div>' : tier !== 'customer' ? `<div class="pt">${esc(pctOff(p.discounts && p.discounts[tier]))} off ${money(p.price.customer)}</div>` : ''}
+        ${correctionTag(p) || (p.fixedRates?.[tier] == null && tier !== 'customer' ? `<div class="pt">${esc(pctOff(p.discounts && p.discounts[tier]))} off ${money(p.price.customer)}</div>` : '')}
       </div>
     </a>
     ${showAdd ? `<button class="add${qty ? ' in' : ''}" data-add="${esc(p.id)}" aria-label="Add ${esc(p.name)} to quote">${qty ? `×${qty}` : '+'}</button>` : ''}
@@ -72,6 +85,8 @@ export function productRow(p, { context = false, href = `#/p/${encodeURIComponen
 /** Render a long list in chunks with a "Show more" button. */
 export function renderList(el, products, opts = {}) {
   const PAGE = 120;
+  const anchor = history.state?.product;
+  const restoreIndex = anchor ? products.findIndex(p => '#/p/' + encodeURIComponent(p.id) === anchor) : -1;
   let shown = 0;
   const { grouped = false } = opts;
   const draw = () => {
@@ -84,7 +99,7 @@ export function renderList(el, products, opts = {}) {
           last = key;
           const { sub } = brandOf(p);
           const title = opts.groupTitle ? opts.groupTitle(p) : (p.category || (sub && sub.name) || '');
-          html.push(`<li><h2 class="group-title">${esc(title)}</h2></li>`);
+          if (title) html.push(`<li><h2 class="group-title">${esc(title)}</h2></li>`);
         }
       }
       html.push(productRow(p, opts));
@@ -101,7 +116,7 @@ export function renderList(el, products, opts = {}) {
   el.innerHTML = '';
   el.dataset.lastGroup = '';
   if (!products.length) { el.innerHTML = `<li class="empty">${esc(opts.emptyText || 'No products found.')}</li>`; return; }
-  draw();
+  do { draw(); } while (shown <= restoreIndex);
 }
 
 // ---------- toast ----------

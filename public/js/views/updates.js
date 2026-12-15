@@ -2,12 +2,12 @@
 
 import { brandOf } from '../store.js';
 import { esc, money, pctLabel, shortDate } from '../format.js';
-import { correctionTag } from '../ui.js';
+import { settingsButton, correctionTag } from '../ui.js';
 import { sheets } from '../updates.js';
 
 export function render(el, params) {
   const list = sheets();
-  el.innerHTML = `<header class="hdr"><div class="hdr-row"><h1>Price updates</h1></div>
+  el.innerHTML = `<header class="hdr"><div class="hdr-row">${settingsButton}<h1>Price updates</h1></div>
     ${list.length ? `<div class="chips" role="group" aria-label="Price sheets">${list.map(s =>
       `<button type="button" class="chip" data-sheet="${esc(s.key)}">${esc(shortDate(s.date))} · ${esc(s.brandName)}</button>`).join('')}</div>` : ''}
     </header><div class="page" id="body"></div>`;

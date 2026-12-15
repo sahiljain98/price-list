@@ -1,18 +1,20 @@
 // Product page: the price at the chosen rate, all four rates, history, details,
 // add to quote, share.
 
-import { state, brandOf, setQty, tiers, tierName } from '../store.js';
+import { state, rememberProduct, brandOf, setTier, setQty, tiers, tierName } from '../store.js';
 import { esc, money, date, shortDate } from '../format.js';
 import { icon, thumb, correctionTag, subLine, toast, shareWhatsApp, pctOff } from '../ui.js';
+import { wireInfo } from '../wires.js';
 import { newProductIds } from '../updates.js';
-import { tierSelect, bindTier } from './common.js';
 
 export const hideNav = true;
 
 export function render(el, params) {
   const p = state.productById.get(params.id);
   if (!p) { el.innerHTML = '<div class="empty">This product is not in the price list. <a href="#/">Go home</a></div>'; return; }
+  rememberProduct(p.id);
   const { sub, brand } = brandOf(p);
+  const wire = wireInfo(p, sub);
   const hist = p.history.filter(h => !h.upcoming);
   const upcoming = p.history.filter(h => h.upcoming);
   const prev = hist[1];
@@ -44,15 +46,15 @@ export function render(el, params) {
         </div>
       </div>
 
-      <div class="rate-head">${tierSelect()}</div>
       <div class="pcard main"><div class="lbl">${esc(tierName(tier))} price</div><div class="val">${money(p.price[tier])}</div>
         <div class="note" style="color:${diff > 0 ? 'var(--up)' : diff < 0 ? 'var(--down)' : 'var(--muted)'};font-weight:${diff ? 600 : 400}">
           ${diff ? `${diff > 0 ? '▲' : '▼'} ${money(Math.abs(diff))} since ${esc(shortDate(prev.effectiveFrom))}` : `Since ${esc(shortDate(p.priceUpdatedOn))}`}${p.fixedRates?.[tier] != null ? ' · Sheet rate' : tier !== 'customer' ? ` · ${esc(pctOff(p.discounts[tier]))} off customer` : ''}</div></div>
 
+      ${wire ? `<a class="wire-link" href="#/wires?family=${wire.family}&size=${wire.size}">Compare ${wire.size} mm² prices across brands ${icon.chevron}</a>` : ''}
       <section class="card rates" aria-label="All rates">
         ${tiers().map(t => `<button type="button" class="rate-row${t.id === tier ? ' on' : ''}" data-rate="${esc(t.id)}" aria-pressed="${t.id === tier}">
-          <span>${esc(t.name)}${t.id === 'customer' ? '' : p.fixedRates?.[t.id] != null ? ' · Sheet rate' : ` <span class="muted">· ${esc(pctOff(p.discounts[t.id]))} off</span>`}</span>
-          <strong>${money(p.price[t.id])}</strong></button>`).join('')}
+          <span>${esc(t.name)}${t.id === 'customer' || p.fixedRates?.[t.id] != null ? '' : ` <span class="muted">· ${esc(pctOff(p.discounts[t.id]))} off</span>`}</span>
+          <strong>${t.id === tier ? '<span aria-hidden="true">✓</span> ' : ''}${money(p.price[t.id])}</strong></button>`).join('')}
       </section>
 
       ${hist.length > 1 || upcoming.length ? `<section class="card history"><h2 class="h2" style="font-size:16px;color:var(--muted)">Customer price history</h2>
@@ -86,12 +88,13 @@ export function render(el, params) {
     el.querySelector('#add').textContent = 'Update quote';
     toast(`${n} × ${p.name} in quote`);
   });
-  bindTier(el.querySelector('.rate-head'), () => render(el, params));
   el.querySelector('.rates').addEventListener('click', e => {
     const b = e.target.closest('[data-rate]');
     if (!b) return;
-    el.querySelector('[data-tier-select]').value = b.dataset.rate;
-    el.querySelector('[data-tier-select]').dispatchEvent(new Event('change', { bubbles: true }));
+    setTier(b.dataset.rate);
+    render(el, params);
+    el.querySelector('#qty').value = qtyInput.value;
+    el.querySelector('.rate-row.on').focus({ preventScroll: true });
   });
   el.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', () => {
     const lines = [`*${p.name}*`, subLine(p), `Price: *${money(p.price[tier])}*`, p.mrp != null ? `MRP: ${money(p.mrp)}` : ''].filter(Boolean);
