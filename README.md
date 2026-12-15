@@ -103,23 +103,23 @@ The request flow is **routes → service → repository → data**. Only the rep
 
 ## What's loaded
 
-`data/catalog.json` holds 571 products from your price sheets (latest sheet date shown):
+`data/catalog.json` holds 602 active products from your price sheets (latest sheet date shown):
 
 | Brand | Sub-brand | Items | Current sheet |
 |---|---|---|---|
-| Nishad | Distribution Boards (SPN / TPN double door) | 8 | 11 Jun 2026 |
-| Nishad | MCB & Isolators | 14 | 11 Jun 2026 |
-| Nishad | Metal Boxes | 11 | 11 Jun 2026 |
-| Nishad | Platinum Modular (switches, sockets, PC PM range, accessories, regulators, 3 sheet lines) | 68 | 11 Jun 2026 |
-| Nishad | Surface Boxes | 9 | 11 Jun 2026 |
-| Nishad | Insulation Tape | 1 | 11 Jun 2026 |
-| Nishad | Aluminium 2 Core Cable (100 yard) | 5 | 11 Jun 2026 |
-| Nishad | Heat Shield Wire (formerly "Multistand Wire") | 7 | 11 Jun 2026 |
-| Nishad | UltraGuard Wire, ZHFRLS (90 m, GST paid, coupon) | 7 | 11 Jun 2026 |
-| Nishad | Busbar with Indicator (GST paid) | 6 | 7 May 2026 |
-| Nishad | Changeover Switches / Clover (GST paid) | 7 | 7 May 2026 |
-| Nishad | Main & Reversible Switches (GST paid) | 7 | 7 May 2026 |
-| Indrason | FRLSH Wire (90 m) | 7 | 11 Jun 2026 |
+| Nishad | Distribution Boards and MCB Box | 9 | 15 Dec 2026 |
+| Nishad | MCB & Isolators | 16 | 15 Dec 2026 |
+| Nishad | Metal Boxes | 12 | 15 Dec 2026 |
+| Nishad | Platinum Modular (switches, sockets, PC PM range, accessories, regulators, 5 sheet lines) | 93 | 15 Dec 2026 |
+| Nishad | Surface Boxes | 9 | 15 Dec 2026 |
+| Nishad | Insulation Tape | 2 | 15 Dec 2026 |
+| Nishad | Aluminium 2 Core Cable (100 yard) | 5 | 15 Dec 2026 |
+| Nishad | Heat Shield Wire (formerly "Multistand Wire") | 7 | 15 Dec 2026 |
+| Nishad | UltraGuard Wire, ZHFRLS (90 m, GST paid, coupon) | 8 | 15 Dec 2026 |
+| Nishad | Busbar with Indicator (GST paid) | 6 | 15 Dec 2026 |
+| Nishad | Changeover Switches / Clover (GST paid) | 7 | 15 Dec 2026 |
+| Nishad | Main & Reversible Switches (GST paid) | 7 | 15 Dec 2026 |
+| Indrason | FRLSH Wire (90 m) | 7 | 15 Dec 2026 |
 | Indrason | Aluminium 2 Core Cable (100 yard) | 7 | 1 Jan 2026 |
 | Indrason | FR PVC Multistand Wire (90 m) | 7 | 1 Jan 2026 |
 | Miraaz | MIRA FR PVC Multistand Wire | 7 | 1 Jan 2026 |
@@ -133,10 +133,11 @@ are filled in. Landing prices (DLP) and margins are **not stored** anywhere in t
 take the RDP column from the new PDFs. Leave the DLP columns out of the sheet you upload: any extra column is stored
 and shown on the product page.
 
-Products that are missing from a newer sheet are kept, with a note saying so (search for "Not on the 11/06/2026 sheet").
-To hide one, set `active` to `no`. The company's own product codes are in the **Code** column.
+The 15 Dec 2026 Nishad import uses the import date because the CSV has no effective date. The 181 Nishad rows replace the previous Nishad list and its historical prices. The CSV Category supplies the product name and Product supplies the group. The app displays Code and retains unique internal SKUs for imports. Seven Indrason FRLSH wires from the same file are updated under Indrason. Other products are unchanged. The Code attribute stores the supplier code, which can be shared by variants. Use SKU as the unique key.
 
-The sheet price is the **customer price**. The other rates are worked out from it (see below).
+The import uses Customer Price as the customer amount and stores Dealer and Distributor as fixed Retailer and Distributor rates on the dated customer row. Premium currently matches Distributor. The GST-paid rate is a separate attribute. Earlier Indrason FRLSH history used the GST-paid list rate, so comparisons across the import reflect a change in pricing basis.
+
+Fixed rates take precedence over discounts. A new customer price without fixed rates uses the usual discounts. Export shows the resolved rates. The standard CSV importer ignores partner columns, so use the JSON backup to preserve fixed rates when moving the catalog.
 
 ## Rates: Customer, Retailer, Distributor, Premium Distributor
 
@@ -150,7 +151,7 @@ their own). The choice is remembered on the phone.
 | Distributor | customer × (1 − distributor %) |
 | Premium Distributor | customer × (1 − premium %) |
 
-The discounts start at **5% / 10% / 12%** for every product line. Any product line can have its own value for any
+For prices without fixed rates, discounts start at **5% / 10% / 12%** for every product line. Any product line can have its own value for any
 rate; a line without its own value uses the default. Prices are rounded to the paisa.
 
 **Change them in the app** (needs `ADMIN_PIN`): Manage → **Rate discounts**. Change the defaults, or pick a brand and

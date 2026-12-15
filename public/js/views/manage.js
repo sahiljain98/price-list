@@ -29,7 +29,7 @@ function discountsTable() {
   }));
   return `<section class="card" style="display:flex;flex-direction:column;gap:10px">
     <h2 class="h2" style="font-size:18px">Rate discounts</h2>
-    <p class="muted">% off the customer price. Defaults: ${RATE_TIERS().map(t => `${esc(t.name)} ${esc(pctOff(d[t.id]))}`).join(' · ')}. <b>Bold</b> = the line's own value.</p>
+    <p class="muted">% off the customer price. Fixed sheet rates take priority. Defaults: ${RATE_TIERS().map(t => `${esc(t.name)} ${esc(pctOff(d[t.id]))}`).join(' · ')}. <b>Bold</b> = the line's own value.</p>
     <div class="table-wrap"><table class="dtable"><thead><tr><th>Product line</th>${head}</tr></thead><tbody>${rows.join('')}</tbody></table></div>
   </section>`;
 }
@@ -71,7 +71,7 @@ export function render(el, params = {}) {
 
     <section class="card" style="display:flex;flex-direction:column;gap:12px" id="rates">
       <h2 class="h2" style="font-size:18px">Rate discounts</h2>
-      <p class="muted">% off the customer price. Retailer, Distributor and Premium Distributor prices everywhere follow these.</p>
+      <p class="muted">% off the customer price. Fixed sheet rates take priority over discounts.</p>
       <strong style="font-size:14px">Defaults (every product line)</strong>
       <div class="grid3" id="defInputs"></div>
       <button type="button" class="btn blue" id="defSave">Save defaults</button>
@@ -114,7 +114,7 @@ export function render(el, params = {}) {
     try { all = await adminProducts(); } catch (err) { found.innerHTML = `<li class="error">${esc(err.message)}</li>`; return; }
     const terms = q.split(/\s+/).filter(Boolean);
     const hits = all.filter(p => (!onlyHidden.checked || p.active === false)
-      && terms.every(t => norm(`${p.name} ${p.sku} ${p.spec || ''} ${p.category || ''}`).includes(t))).slice(0, 60);
+      && terms.every(t => norm(`${p.name} ${p.attributes?.Code || ''} ${p.sku} ${p.spec || ''} ${p.category || ''}`).includes(t))).slice(0, 60);
     found.innerHTML = hits.length
       ? hits.map(p => productRow(p, { href: `#/edit/${encodeURIComponent(p.id)}`, showAdd: false, context: true })).join('')
       : '<li class="empty">No products found.</li>';

@@ -6,7 +6,7 @@
 import path from 'node:path';
 import assert from 'node:assert';
 import { JsonProductRepository } from '../server/repositories/JsonProductRepository.js';
-import { createCatalogService } from '../server/services/catalogService.js';
+import { createCatalogService, resolvePrices } from '../server/services/catalogService.js';
 import { createSheetService } from '../server/services/sheetService.js';
 import { fileURLToPath } from 'node:url';
 
@@ -27,7 +27,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
     assert(typeof p.price.customer === 'number', `${p.sku}: customer price`);
     assert(subById.has(p.subBrandId), `${p.sku}: sub-brand exists`);
     for (const t of ['retailer', 'distributor', 'premium']) {
-      assert.strictEqual(p.price[t], r2(p.price.customer * (1 - p.discounts[t] / 100)), `${p.sku}: ${t} maths`);
+      assert.strictEqual(p.price[t], p.fixedRates[t] ?? r2(p.price.customer * (1 - p.discounts[t] / 100)), `${p.sku}: ${t} maths`);
     }
     assert(!('partner' in p.price), `${p.sku}: no partner price any more`);
     for (const k of Object.keys(p.attributes || {})) assert(!SENSITIVE.test(k), `${p.sku}: "${k}" should not be in the catalog`);
@@ -44,6 +44,18 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
   });
   const x = await stub.getProduct('x');
   assert.deepStrictEqual(x.price, { customer: 600, retailer: 525, distributor: 540, premium: 528 }, 'line discounts applied');
+
+  // Supplier prices can differ from the line discounts, including through rounding.
+  const fixed = { retailer: 847, distributor: 770, premium: 770 };
+  const dated = { prices: [
+    { tier: 'customer', amount: 924, effectiveFrom: '2026-12-15', fixedRates: fixed },
+    { tier: 'customer', amount: 1000, effectiveFrom: '2027-01-01' },
+  ] };
+  const sheet = resolvePrices(dated, undefined, '2026-12-15');
+  assert.deepStrictEqual(sheet.price, { customer: 924, ...fixed });
+  const later = resolvePrices(dated, undefined, '2027-01-01');
+  assert.deepStrictEqual(later.previousPrice, sheet.price);
+  assert.strictEqual(later.price.retailer, 950);
 
   const first = catalog.products[0];
   const found = await service.listProducts({ q: first.sku });

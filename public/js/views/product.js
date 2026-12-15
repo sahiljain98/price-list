@@ -3,7 +3,7 @@
 
 import { state, brandOf, setQty, tiers, tierName } from '../store.js';
 import { esc, money, date, shortDate } from '../format.js';
-import { icon, thumb, subLine, toast, shareWhatsApp, pctOff } from '../ui.js';
+import { icon, thumb, correctionTag, subLine, toast, shareWhatsApp, pctOff } from '../ui.js';
 import { newProductIds } from '../updates.js';
 import { tierSelect, bindTier } from './common.js';
 
@@ -22,8 +22,8 @@ export function render(el, params) {
   const details = [
     ['MRP', p.mrp != null ? money(p.mrp) : null],
     ...Object.entries(p.attributes || {}),
-    ['Category', p.category],
-    ['SKU', p.sku],
+    [p.attributes?.Item ? 'Product' : 'Category', p.category],
+    ['SKU', p.attributes?.Code ? null : p.sku],
   ].filter(([, v]) => v != null && v !== '');
 
   const qty = state.quote.items[p.id] || 1;
@@ -39,6 +39,7 @@ export function render(el, params) {
       <div class="p-head">${thumb(p)}
         <div style="min-width:0">
           <h1 class="p-title">${esc(p.name)}</h1>
+          ${correctionTag(p)}
           <div class="muted" style="margin-top:4px">${esc(subLine(p) || p.unit || '')}${newProductIds().has(p.id) ? ' · <span class="tag-new">New</span>' : ''}</div>
         </div>
       </div>
@@ -46,11 +47,11 @@ export function render(el, params) {
       <div class="rate-head">${tierSelect()}</div>
       <div class="pcard main"><div class="lbl">${esc(tierName(tier))} price</div><div class="val">${money(p.price[tier])}</div>
         <div class="note" style="color:${diff > 0 ? 'var(--up)' : diff < 0 ? 'var(--down)' : 'var(--muted)'};font-weight:${diff ? 600 : 400}">
-          ${diff ? `${diff > 0 ? '▲' : '▼'} ${money(Math.abs(diff))} since ${esc(shortDate(prev.effectiveFrom))}` : `Since ${esc(shortDate(p.priceUpdatedOn))}`}${tier !== 'customer' ? ` · ${esc(pctOff(p.discounts[tier]))} off customer` : ''}</div></div>
+          ${diff ? `${diff > 0 ? '▲' : '▼'} ${money(Math.abs(diff))} since ${esc(shortDate(prev.effectiveFrom))}` : `Since ${esc(shortDate(p.priceUpdatedOn))}`}${p.fixedRates?.[tier] != null ? ' · Sheet rate' : tier !== 'customer' ? ` · ${esc(pctOff(p.discounts[tier]))} off customer` : ''}</div></div>
 
       <section class="card rates" aria-label="All rates">
         ${tiers().map(t => `<button type="button" class="rate-row${t.id === tier ? ' on' : ''}" data-rate="${esc(t.id)}" aria-pressed="${t.id === tier}">
-          <span>${esc(t.name)}${t.id === 'customer' ? '' : ` <span class="muted">· ${esc(pctOff(p.discounts[t.id]))} off</span>`}</span>
+          <span>${esc(t.name)}${t.id === 'customer' ? '' : p.fixedRates?.[t.id] != null ? ' · Sheet rate' : ` <span class="muted">· ${esc(pctOff(p.discounts[t.id]))} off</span>`}</span>
           <strong>${money(p.price[t.id])}</strong></button>`).join('')}
       </section>
 

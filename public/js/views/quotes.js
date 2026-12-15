@@ -59,6 +59,7 @@ function renderCurrent(body) {
       <div>${lines.map(l => `<div class="q-line" data-id="${esc(l.p.id)}">
           <div style="flex:1;min-width:0">
             <div class="nm">${esc(l.p.name)}</div>
+            ${l.p.attributes?.Code ? `<div class="sb">Code ${esc(l.p.attributes.Code)}</div>` : ''}
             <div class="sb">${l.unit == null ? '<span class="warn">No price for this tier</span>' : `${money(l.unit)} each`} · <button type="button" class="link-btn" data-remove>Remove</button></div>
           </div>
           <div class="stepper sm"><button type="button" data-d="-1" aria-label="Decrease">−</button><input type="number" inputmode="numeric" min="0" value="${l.qty}" aria-label="Quantity"><button type="button" data-d="1" aria-label="Increase">+</button></div>

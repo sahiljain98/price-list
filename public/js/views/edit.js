@@ -31,7 +31,7 @@ export async function render(el, params) {
     </div></header>
     <form class="page" id="form" novalidate>
       <div>
-        <div class="muted" style="font-size:12px">${esc([brand && brand.name, sub && sub.name, p.sku].filter(Boolean).join(' · '))}</div>
+        <div class="muted" style="font-size:12px">${esc([brand && brand.name, sub && sub.name, p.attributes?.Code || p.sku].filter(Boolean).join(' · '))}</div>
         <div style="font-weight:700;font-size:18px;margin-top:2px">${esc(p.name)}</div>
       </div>
       <section class="card" style="display:flex;flex-direction:column;gap:12px">
@@ -39,6 +39,7 @@ export async function render(el, params) {
           <label class="field">Customer price (₹)<input class="strong" id="price" type="number" inputmode="decimal" min="0.01" step="0.01" value="${p.price.customer ?? ''}" required></label>
           <label class="field">MRP (₹)<input id="mrp" type="number" inputmode="decimal" min="0" step="0.01" value="${p.mrp ?? ''}" placeholder="Optional"></label>
         </div>
+        ${Object.keys(p.fixedRates || {}).length ? '<p class="muted">Changing the customer price replaces sheet rates with the line discounts from the new effective date.</p>' : ''}
         <div class="rates-preview" id="ratesPreview"></div>
         <a class="muted" style="font-size:13px" href="#/manage?line=${encodeURIComponent(p.subBrandId)}">Change the rate discounts for ${esc(sub ? sub.name : 'this line')} →</a>
         <label class="field">New price effective from<input id="from" type="date" value="${todayIso()}"></label>
@@ -57,6 +58,9 @@ export async function render(el, params) {
   const preview = () => {
     const price = Number($('price').value);
     $('ratesPreview').innerHTML = tiers().filter(t => t.id !== 'customer').map(t => {
+      if (price === p.price.customer && p.fixedRates?.[t.id] != null) {
+        return `<div class="preview"><span>${esc(t.name)} · Sheet rate</span><strong>${money(p.price[t.id])}</strong></div>`;
+      }
       const d = (p.discounts && p.discounts[t.id]) || 0;
       return `<div class="preview"><span>${esc(t.name)} · ${esc(pctOff(d))} off</span><strong>${price > 0 ? money(Math.round(price * (1 - d / 100) * 100) / 100) : '—'}</strong></div>`;
     }).join('');

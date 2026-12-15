@@ -1,7 +1,7 @@
 /**
  * Business logic on top of the repository: works out the *current* customer price
  * from the price history, and the price for each rate (Retailer, Distributor,
- * Premium Distributor) from the discount set for the product line.
+ * Premium Distributor) from dated sheet prices or the product line discount.
  * Routes call this; this calls the repository. Never the other way round.
  *
  * Discounts: catalog.tierDiscounts holds the defaults ({ retailer: 5, distributor: 10,
@@ -44,8 +44,8 @@ function resolvePrices(product, discounts = DEFAULT_DISCOUNTS, asOf = today()) {
   const previous = { customer: prevCustomer };
   for (const t of DISCOUNT_TIERS) {
     const off = 1 - (discounts[t] || 0) / 100;
-    price[t] = customer == null ? null : round2(customer * off);
-    previous[t] = prevCustomer == null ? null : round2(prevCustomer * off);
+    price[t] = history[0]?.fixedRates?.[t] ?? (customer == null ? null : round2(customer * off));
+    previous[t] = history[1]?.fixedRates?.[t] ?? (prevCustomer == null ? null : round2(prevCustomer * off));
   }
 
   const customerHistory = product.prices
@@ -57,6 +57,7 @@ function resolvePrices(product, discounts = DEFAULT_DISCOUNTS, asOf = today()) {
   return {
     ...rest,
     price,
+    fixedRates: history[0]?.fixedRates || {},
     previousPrice: previous,
     discounts: { ...discounts },
     history: customerHistory,

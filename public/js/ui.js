@@ -28,6 +28,11 @@ export function thumb(p) {
   return `<div class="thumb" style="--tile:${color}">${img}</div>`;
 }
 
+export function correctionTag(p, date = p.priceUpdatedOn) {
+  return p.priceCorrectedOn && p.priceCorrectedOn === date
+    ? '<span class="tag-corrected">Price corrected</span>' : '';
+}
+
 export function changeBadge(p, tier = 'customer') {
   const c = pct(p.previousPrice[tier], p.price[tier]);
   if (c == null || Math.abs(c) < 0.05) return '';
@@ -37,7 +42,7 @@ export function changeBadge(p, tier = 'customer') {
 export const pctOff = d => `${Number(d || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}%`;
 
 export function subLine(p) {
-  return [p.spec, p.unit && p.unit !== '1 pc' ? p.unit : ''].filter(Boolean).join(' · ');
+  return [p.attributes?.Code ? `Code ${p.attributes.Code}` : '', p.spec, p.unit && p.unit !== '1 pc' ? p.unit : ''].filter(Boolean).join(' · ');
 }
 
 /** One product row. `context` adds brand/line names when the list mixes them. */
@@ -52,11 +57,12 @@ export function productRow(p, { context = false, href = `#/p/${encodeURIComponen
     <a class="row-link" href="${href}">
       <div class="row-main">
         <div class="row-name">${esc(p.name)}</div>
+        ${correctionTag(p)}
         <div class="row-sub">${esc(subText)}${isNew ? ' · <span class="tag-new">New</span>' : ''}${p.active === false ? ' · <span class="tag-hidden">Hidden</span>' : ''}</div>
       </div>
       <div class="row-price">
         <div class="c">${money(p.price[tier])}${changeBadge(p, tier)}</div>
-        ${tier !== 'customer' ? `<div class="pt">${esc(pctOff(p.discounts && p.discounts[tier]))} off ${money(p.price.customer)}</div>` : ''}
+        ${p.fixedRates?.[tier] != null ? '<div class="pt">Sheet rate</div>' : tier !== 'customer' ? `<div class="pt">${esc(pctOff(p.discounts && p.discounts[tier]))} off ${money(p.price.customer)}</div>` : ''}
       </div>
     </a>
     ${showAdd ? `<button class="add${qty ? ' in' : ''}" data-add="${esc(p.id)}" aria-label="Add ${esc(p.name)} to quote">${qty ? `×${qty}` : '+'}</button>` : ''}

@@ -2,6 +2,7 @@
 
 import { brandOf } from '../store.js';
 import { esc, money, pctLabel, shortDate } from '../format.js';
+import { correctionTag } from '../ui.js';
 import { sheets } from '../updates.js';
 
 export function render(el, params) {
@@ -37,12 +38,12 @@ export function render(el, params) {
 
   function row(c) {
     const { sub } = brandOf(c.p);
-    const where = [sub && sub.name, c.p.category && c.p.category !== (sub && sub.name) ? c.p.category : ''].filter(Boolean).join(' · ');
+    const where = [c.p.attributes?.Code ? `Code ${c.p.attributes.Code}` : '', sub && sub.name, c.p.category && c.p.category !== (sub && sub.name) ? c.p.category : ''].filter(Boolean).join(' · ');
     const right = c.from == null
       ? `<div class="chg-old"><span class="tag-new">New</span></div><div class="c">${money(c.to)}</div>`
       : `<div class="chg-old">${money(c.from)} →</div><div class="c">${money(c.to)} <span class="chg ${c.to > c.from ? 'up' : 'down'}">${esc(pctLabel(c.pct))}</span></div>`;
     return `<li class="row"><a class="row-link" href="#/p/${encodeURIComponent(c.p.id)}">
-      <div class="row-main"><div class="row-name">${esc(c.p.name)}</div><div class="row-sub">${esc(where)}</div></div>
+      <div class="row-main"><div class="row-name">${esc(c.p.name)}</div>${correctionTag(c.p, current.date)}<div class="row-sub">${esc(where)}</div></div>
       <div class="row-price">${right}</div></a></li>`;
   }
 

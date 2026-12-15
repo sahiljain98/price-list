@@ -67,7 +67,11 @@ function currentRow(prices, tier, asOf = todayIso()) {
 /** Add a price row unless it repeats the price already in effect on that date. */
 function mergePrice(prices, tier, amount, effectiveFrom) {
   const sameDay = prices.find(p => p.tier === tier && p.effectiveFrom === effectiveFrom);
-  if (sameDay) { sameDay.amount = amount; return; }
+  if (sameDay) {
+    if (sameDay.amount !== amount) delete sameDay.fixedRates;
+    sameDay.amount = amount;
+    return;
+  }
   const before = prices.filter(p => p.tier === tier && p.effectiveFrom < effectiveFrom)
     .sort((a, b) => b.effectiveFrom.localeCompare(a.effectiveFrom))[0];
   if (before && before.amount === amount) return;
@@ -98,7 +102,7 @@ function createSheetService(repo) {
       const brand = sub && brandById.get(sub.brandId);
       const cust = currentRow(p.prices, 'customer');
       const d = lineDiscounts(sub, defaults);
-      const at = t => (cust ? round2(cust.amount * (1 - d[t] / 100)) : '');
+      const at = t => cust?.fixedRates?.[t] ?? (cust ? round2(cust.amount * (1 - d[t] / 100)) : '');
       const val = {
         brand: brand ? brand.name : '', sub_brand: sub ? sub.name : '', category: p.category, sku: p.sku, name: p.name,
         spec: p.spec, unit: p.unit, customer_price: cust ? cust.amount : '', effective_from: cust ? cust.effectiveFrom : '',

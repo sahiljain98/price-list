@@ -41,7 +41,10 @@ function cleanPatch(body) {
 function applyPatch(p, patch) {
   if (patch.customerPrice != null) {
     const sameDay = p.prices.find(x => x.tier === 'customer' && x.effectiveFrom === patch.effectiveFrom);
-    if (sameDay) sameDay.amount = patch.customerPrice;
+    if (sameDay) {
+      if (sameDay.amount !== patch.customerPrice) delete sameDay.fixedRates;
+      sameDay.amount = patch.customerPrice;
+    }
     else p.prices.push({ tier: 'customer', amount: patch.customerPrice, effectiveFrom: patch.effectiveFrom });
     p.prices.sort((a, b) => a.effectiveFrom.localeCompare(b.effectiveFrom) || a.tier.localeCompare(b.tier));
   }
