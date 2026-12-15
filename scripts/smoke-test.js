@@ -31,6 +31,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
     }
     assert(!('partner' in p.price), `${p.sku}: no partner price any more`);
     for (const k of Object.keys(p.attributes || {})) assert(!SENSITIVE.test(k), `${p.sku}: "${k}" should not be in the catalog`);
+    for (const k of Object.keys(p)) assert(!SENSITIVE.test(k), `${p.sku}: cost field "${k}" must not be in the public catalog`);
   }
   assert.deepStrictEqual(catalog.meta.tierDiscounts, { retailer: 5, distributor: 10, premium: 12 }, 'default discounts');
   assert.deepStrictEqual(catalog.tiers.map(t => t.id), ['customer', 'retailer', 'distributor', 'premium'], 'tiers');

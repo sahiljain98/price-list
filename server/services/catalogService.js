@@ -53,7 +53,8 @@ function resolvePrices(product, discounts = DEFAULT_DISCOUNTS, asOf = today()) {
     .sort((a, b) => b.effectiveFrom.localeCompare(a.effectiveFrom))
     .map(p => ({ amount: p.amount, effectiveFrom: p.effectiveFrom, upcoming: p.effectiveFrom > asOf }));
 
-  const { prices, partnerDiscountPct, ...rest } = product; // partnerDiscountPct: old field, ignored
+  // partnerDiscountPct: old field, ignored. dlp: your cost price, never sent to the public pages.
+  const { prices, partnerDiscountPct, dlp, ...rest } = product;
   return {
     ...rest,
     price,
@@ -104,6 +105,12 @@ function createCatalogService(repo) {
     async listAllProducts() {
       const [resolve, all] = await Promise.all([resolver(), repo.listAllProducts()]);
       return all.map(resolve);
+    },
+
+    /** Cost prices (DLP) by product id, for the PIN-protected admin API only. */
+    async listCosts() {
+      const all = await repo.listAllProducts();
+      return Object.fromEntries(all.filter(p => typeof p.dlp === 'number').map(p => [p.id, p.dlp]));
     },
 
     resolver,

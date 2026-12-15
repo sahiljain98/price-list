@@ -36,6 +36,7 @@ export const state = {
   index: [],
   offline: false,
   session: { editingEnabled: false, authenticated: false },
+  costs: {}, // DLP by product id: loaded only after unlocking with the PIN, never cached
   prefs: { tier: 'customer', ...(storage.get(PREF_KEY) || {}) },
   quote: { name: '', tier: 'customer', items: {}, savedId: null, ...(storage.get(QUOTE_KEY) || {}) },
 };
@@ -162,7 +163,15 @@ export async function refreshSession() {
   try { state.session = await api.session(); }
   catch { state.session = { editingEnabled: false, authenticated: false, unknown: true }; }
   if (!state.session.authenticated) token.clear();
+  loadCosts();
   return state.session;
+}
+
+/** Cost prices (DLP) for the profit labels. Only for an unlocked session. */
+async function loadCosts() {
+  if (!state.session.authenticated) { state.costs = {}; return; }
+  try { state.costs = (await api.costs()).costs || {}; emit('costs'); }
+  catch { state.costs = {}; }
 }
 
 export async function login(pin) {
@@ -170,10 +179,13 @@ export async function login(pin) {
   token.set(t);
   state.session = { ...state.session, authenticated: true };
   emit('session');
+  loadCosts();
 }
 
 export function logout() {
   token.clear();
   state.session = { ...state.session, authenticated: false };
+  state.costs = {};
   emit('session');
+  emit('costs');
 }

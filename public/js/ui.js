@@ -47,6 +47,21 @@ export function changeBadge(p, tier = 'customer') {
   return `<span class="chg ${c > 0 ? 'up' : 'down'}">${c > 0 ? '▲' : '▼'}${esc(pctLabel(c).replace(/^[+−]/, ''))}</span>`;
 }
 
+/**
+ * The line under a price. Products with an RDP sell at it, so nothing is shown unless a price
+ * differs from the RDP. Other products: "x% off ₹customer". Never "0% off".
+ */
+export function priceTag(p, tier) {
+  const price = p.price[tier];
+  if (price == null) return '';
+  if (typeof p.rdp === 'number') {
+    return Math.abs(price - p.rdp) < 0.005 ? '' : `<div class="pt tag-rdp">RDP ${money(p.rdp)}</div>`;
+  }
+  const off = p.discounts && p.discounts[tier];
+  if (tier !== 'customer' && p.fixedRates?.[tier] == null && off) return `<div class="pt">${esc(pctOff(off))} off ${money(p.price.customer)}</div>`;
+  return '';
+}
+
 export const pctOff = d => `${Number(d || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}%`;
 
 export function subLine(p) {
@@ -71,6 +86,20 @@ export function quoteControls(p) {
 }
 
 /** One product row. `context` adds brand/line names when the list mixes them. */
+/**
+ * TEMPORARY, while RDP prices are being checked: an ⓘ beside the name that shows the DLP (your cost)
+ * on tap or hover. Only when unlocked with the PIN. To remove: delete this, its call in productRow,
+ * the .dlp-tip CSS, and the "dlp" fields in catalog.json.
+ */
+function dlpTip(p, tier) {
+  const dlp = state.costs[p.id];
+  if (!(dlp > 0)) return '';
+  const price = p.price[tier];
+  const profit = price > 0 ? ` · profit ${pctOff(Math.round((price / dlp - 1) * 1000) / 10)}` : '';
+  const text = `DLP ${money(dlp)}${profit}`;
+  return `<span class="dlp-tip" role="button" tabindex="0" data-tip="${esc(text)}" aria-label="${esc(text)}">i</span>`;
+}
+
 export function productRow(p, { context = false, thumbnail = null, href = null, showAdd = true } = {}) {
   const tier = state.prefs.tier;
   const { sub, brand } = brandOf(p);
@@ -83,12 +112,12 @@ export function productRow(p, { context = false, thumbnail = null, href = null, 
     ${href ? `<a class="row-link" href="${esc(href)}">` : '<div class="row-link">'}
       ${image}
       <div class="row-main">
-        <div class="row-name">${esc(p.name)}</div>
+        <div class="row-name">${esc(p.name)}${dlpTip(p, tier)}</div>
         <div class="row-sub">${esc(subText)}${isNew ? ' · <span class="tag-new">New</span>' : ''}${p.active === false ? ' · <span class="tag-hidden">Hidden</span>' : ''}</div>
       </div>
       <div class="row-price">
         <div class="c">${money(p.price[tier])}${changeBadge(p, tier)}</div>
-        ${correctionTag(p) || (p.fixedRates?.[tier] == null && tier !== 'customer' ? `<div class="pt">${esc(pctOff(p.discounts && p.discounts[tier]))} off ${money(p.price.customer)}</div>` : '')}
+        ${correctionTag(p) || priceTag(p, tier)}
       </div>
     ${href ? '</a>' : '</div>'}
     ${showAdd ? quoteControls(p) : ''}

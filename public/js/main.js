@@ -29,6 +29,15 @@ const settings = document.getElementById('settings');
 viewEl.addEventListener('click', e => {
   if (e.target.closest('[data-settings]')) settings.showModal();
 });
+// DLP tooltip (temporary): tap to open, tap elsewhere to close. Don't follow the row's link.
+document.addEventListener('click', e => {
+  const tip = e.target.closest('.dlp-tip');
+  document.querySelectorAll('.dlp-tip.open').forEach(t => { if (t !== tip) t.classList.remove('open'); });
+  if (!tip) return;
+  e.preventDefault();
+  e.stopPropagation();
+  tip.classList.toggle('open');
+}, true);
 settings.addEventListener('click', e => {
   const bounds = settings.getBoundingClientRect();
   if (e.target.closest('button, a') || e.clientX < bounds.left || e.clientX > bounds.right) settings.close();
@@ -83,6 +92,7 @@ function updateQuoteBar() {
 onChange(what => {
   if (what === 'quote') updateQuoteBar();
   if (what === 'catalog' && (!current || !current.view.keepOnData)) route({ scroll: !current });
+  if (what === 'costs' && current && !current.view.keepOnData) route({ scroll: false });
   if (what === 'session' && current && current.tab === 'manage' && current.view === manage) route({ scroll: false });
 });
 

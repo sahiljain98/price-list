@@ -10,6 +10,7 @@
   },
   "scripts": {
     "start": "node server/index.js",
+    "dev": "ADMIN_PIN=1234 HOST=127.0.0.1 node server/index.js",
     "import": "node scripts/import-csv.js",
     "export": "node scripts/export-csv.js",
     "test": "node scripts/smoke-test.js"

@@ -38,6 +38,7 @@ export const api = {
   session: () => request('/api/session'),
   login: pin => request('/api/login', { method: 'POST', body: { pin } }),
   adminProducts: () => request('/api/admin/products'),
+  costs: () => request('/api/admin/costs'),
   updateProduct: (id, patch) => request(`/api/admin/products/${encodeURIComponent(id)}`, { method: 'PATCH', body: patch }),
   tierDiscounts: body => request('/api/admin/tier-discounts', { method: 'PUT', body }),
   pricesCsv: () => request('/api/admin/prices.csv', { raw: true }),

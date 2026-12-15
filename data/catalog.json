@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "dataRevision": 2,
+  "dataRevision": 3,
   "currency": "INR",
   "updatedAt": "2026-12-15",
   "tierDiscounts": {
@@ -188,7 +188,11 @@
       "name": "Lighting",
       "sortOrder": 17,
       "active": true,
-      "tierDiscounts": {}
+      "tierDiscounts": {
+        "retailer": 0,
+        "distributor": 0,
+        "premium": 0
+      }
     },
     {
       "id": "halonix--non-lighting",
@@ -196,7 +200,11 @@
       "name": "Non-Lighting",
       "sortOrder": 18,
       "active": true,
-      "tierDiscounts": {}
+      "tierDiscounts": {
+        "retailer": 0,
+        "distributor": 0,
+        "premium": 0
+      }
     },
     {
       "id": "halonix--switchgear",
@@ -204,7 +212,11 @@
       "name": "Switchgear",
       "sortOrder": 19,
       "active": true,
-      "tierDiscounts": {}
+      "tierDiscounts": {
+        "retailer": 0,
+        "distributor": 0,
+        "premium": 0
+      }
     }
   ],
   "products": [
@@ -6068,7 +6080,9 @@
           "amount": 23.91,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 23.91,
+      "dlp": 22.14
     },
     {
       "id": "hlx-pluggy-lamp-0-5w-y-smile-6k-3k-r-g-b-p",
@@ -6094,7 +6108,9 @@
           "amount": 44.6,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 44.6,
+      "dlp": 41.3
     },
     {
       "id": "hlx-astron-led-lamp-2-9w-b22-6k-3k",
@@ -6119,8 +6135,15 @@
           "tier": "customer",
           "amount": 39.12,
           "effectiveFrom": "2026-11-01"
+        },
+        {
+          "tier": "customer",
+          "amount": 50,
+          "effectiveFrom": "2026-12-15"
         }
-      ]
+      ],
+      "rdp": 39.12,
+      "dlp": 36.23
     },
     {
       "id": "hlx-astron-led-lamp-4-9w-b22-6k-3k",
@@ -6145,8 +6168,15 @@
           "tier": "customer",
           "amount": 39.12,
           "effectiveFrom": "2026-11-01"
+        },
+        {
+          "tier": "customer",
+          "amount": 50,
+          "effectiveFrom": "2026-12-15"
         }
-      ]
+      ],
+      "rdp": 39.12,
+      "dlp": 36.23
     },
     {
       "id": "hlx-led-star-4-9w-candle-e14-6k-3k",
@@ -6172,7 +6202,9 @@
           "amount": 98.34,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 98.34,
+      "dlp": 91.06
     },
     {
       "id": "hlx-led-star-4-9w-mashroom-6k-3k",
@@ -6198,7 +6230,9 @@
           "amount": 117.39,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 117.39,
+      "dlp": 108.69
     },
     {
       "id": "hlx-astron-led-lamp-7w-b22-6k-3k",
@@ -6223,8 +6257,15 @@
           "tier": "customer",
           "amount": 36.32,
           "effectiveFrom": "2026-11-01"
+        },
+        {
+          "tier": "customer",
+          "amount": 50,
+          "effectiveFrom": "2026-12-15"
         }
-      ]
+      ],
+      "rdp": 36.32,
+      "dlp": 33.63
     },
     {
       "id": "hlx-astron-led-lamp-9w-b22-6k-3k",
@@ -6249,8 +6290,15 @@
           "tier": "customer",
           "amount": 37.77,
           "effectiveFrom": "2026-11-01"
+        },
+        {
+          "tier": "customer",
+          "amount": 50,
+          "effectiveFrom": "2026-12-15"
         }
-      ]
+      ],
+      "rdp": 37.77,
+      "dlp": 34.98
     },
     {
       "id": "hlx-astron-color-9w-b22-y-r-g-b-p",
@@ -6276,7 +6324,9 @@
           "amount": 51.48,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 51.48,
+      "dlp": 47.67
     },
     {
       "id": "hlx-astron-led-9w-mosquito-lamp",
@@ -6302,7 +6352,9 @@
           "amount": 56.07,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 56.07,
+      "dlp": 51.92
     },
     {
       "id": "hlx-led-bulb-astron-plus-n-12w-b22-cw-sh",
@@ -6328,7 +6380,9 @@
           "amount": 62.45,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 62.45,
+      "dlp": 57.82
     },
     {
       "id": "hlx-astron-led-lamp-12w-b22-6k-3k",
@@ -6354,7 +6408,9 @@
           "amount": 67.54,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 67.54,
+      "dlp": 62.54
     },
     {
       "id": "hlx-led-bulb-astron-plus-14w-b22-cw-sh",
@@ -6380,7 +6436,9 @@
           "amount": 95.58,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 95.58,
+      "dlp": 88.5
     },
     {
       "id": "hlx-astron-led-lamp-15w-b22-6k-3k",
@@ -6406,7 +6464,9 @@
           "amount": 109.42,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 109.42,
+      "dlp": 101.31
     },
     {
       "id": "hlx-led-bulb-astron-plus-18w-b22-cw-sh",
@@ -6432,7 +6492,9 @@
           "amount": 151.65,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 151.65,
+      "dlp": 140.42
     },
     {
       "id": "hlx-astron-led-lamp-20w-b22-6k-3k",
@@ -6458,7 +6520,9 @@
           "amount": 167.51,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 167.51,
+      "dlp": 155.1
     },
     {
       "id": "hlx-astron-led-lamp-24w-b22-6k-3k",
@@ -6484,7 +6548,9 @@
           "amount": 209.38,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 209.38,
+      "dlp": 193.87
     },
     {
       "id": "hlx-astron-jumbo-30w-b22-e27-6k-3k",
@@ -6510,7 +6576,9 @@
           "amount": 205.94,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 205.94,
+      "dlp": 190.69
     },
     {
       "id": "hlx-astron-jumbo-40w-b22-e27-6k-3k",
@@ -6536,7 +6604,9 @@
           "amount": 314.01,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 314.01,
+      "dlp": 290.75
     },
     {
       "id": "hlx-astron-jumbo-50w-b22-e27-6k-3k",
@@ -6562,7 +6632,9 @@
           "amount": 430.19,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 430.19,
+      "dlp": 398.32
     },
     {
       "id": "hlx-astron-jumbo-60w-b22-e27-6k-3k",
@@ -6588,7 +6660,9 @@
           "amount": 671.99,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 671.99,
+      "dlp": 622.21
     },
     {
       "id": "hlx-astron-jumbo-70w-b22-e27-6k-3k",
@@ -6614,7 +6688,9 @@
           "amount": 753.04,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 753.04,
+      "dlp": 697.26
     },
     {
       "id": "hlx-astron-jumbo-blaze-100w-cw",
@@ -6640,7 +6716,9 @@
           "amount": 854.36,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 854.36,
+      "dlp": 791.07
     },
     {
       "id": "hlx-led-tube-light-mini-10w-b22-cw-ww",
@@ -6667,7 +6745,9 @@
           "amount": 107.12,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 107.12,
+      "dlp": 99.19
     },
     {
       "id": "hlx-led-tube-light-mini-10w-b22-trios",
@@ -6694,7 +6774,9 @@
           "amount": 156.97,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 156.97,
+      "dlp": 145.34
     },
     {
       "id": "hlx-led-tube-light-mini-10w-b22-cw-tiranga",
@@ -6721,7 +6803,9 @@
           "amount": 136.44,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 136.44,
+      "dlp": 126.33
     },
     {
       "id": "hlx-led-tube-light-mini-15w-b22-cw",
@@ -6748,7 +6832,9 @@
           "amount": 191.01,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 191.01,
+      "dlp": 176.86
     },
     {
       "id": "hlx-led-tube-light-mini-30w-b22-cw",
@@ -6775,7 +6861,9 @@
           "amount": 327.45,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 327.45,
+      "dlp": 303.19
     },
     {
       "id": "hlx-led-batten-streak-square-plus-5w-2h9-3k-4k-6k",
@@ -6802,7 +6890,9 @@
           "amount": 104.96,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 104.96,
+      "dlp": 97.19
     },
     {
       "id": "hlx-led-batten-streak-square-plus-10w-2h9-3k-4k-6k",
@@ -6829,7 +6919,9 @@
           "amount": 111.88,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 111.88,
+      "dlp": 103.59
     },
     {
       "id": "hlx-led-batten-streak-square-plus-20w-2ft-3k-4k-6k",
@@ -6856,7 +6948,9 @@
           "amount": 107.05,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 107.05,
+      "dlp": 99.12
     },
     {
       "id": "hlx-led-batten-streak-square-20w-2ft-3k-4k-6k-3h7",
@@ -6883,7 +6977,9 @@
           "amount": 111.06,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 111.06,
+      "dlp": 102.84
     },
     {
       "id": "hlx-led-batten-streak-square-neo-20w-2h6-3k-4k-6k",
@@ -6910,7 +7006,9 @@
           "amount": 111.06,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 111.06,
+      "dlp": 102.84
     },
     {
       "id": "hlx-led-batten-streak-square-plus-20w-2h9-3k-4k-6k",
@@ -6937,7 +7035,9 @@
           "amount": 119.09,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 119.09,
+      "dlp": 110.27
     },
     {
       "id": "hlx-led-batten-streak-square-20w-color-r-g-b",
@@ -6964,7 +7064,9 @@
           "amount": 127.12,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 127.12,
+      "dlp": 117.71
     },
     {
       "id": "hlx-led-batten-streak-square-neo-20w-tiranga",
@@ -6991,7 +7093,9 @@
           "amount": 141.84,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 141.84,
+      "dlp": 131.33
     },
     {
       "id": "hlx-led-batten-streak-square-plus-22w-2h9-3k-4k-6k",
@@ -7018,7 +7122,9 @@
           "amount": 131.14,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 131.14,
+      "dlp": 121.42
     },
     {
       "id": "hlx-led-batten-streak-square-26w-3k-4k-6k-37mm",
@@ -7045,7 +7151,9 @@
           "amount": 200.72,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 200.72,
+      "dlp": 185.85
     },
     {
       "id": "hlx-led-batten-streak-square-36w-3h7-cw-ww-nw",
@@ -7072,7 +7180,9 @@
           "amount": 276.97,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 276.97,
+      "dlp": 256.45
     },
     {
       "id": "hlx-led-batten-glory-pro-20w-6k-with-remote",
@@ -7099,7 +7209,9 @@
           "amount": 224.8,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 224.8,
+      "dlp": 208.15
     },
     {
       "id": "hlx-led-batten-lotus-36w-cw-ww",
@@ -7126,7 +7238,9 @@
           "amount": 292.67,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 292.67,
+      "dlp": 270.99
     },
     {
       "id": "hlx-led-batten-lotus-36w-trios-pc",
@@ -7153,7 +7267,9 @@
           "amount": 347.85,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 347.85,
+      "dlp": 322.08
     },
     {
       "id": "hlx-led-batten-lotus-40w-cw-pc",
@@ -7180,7 +7296,9 @@
           "amount": 354.51,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 354.51,
+      "dlp": 328.25
     },
     {
       "id": "hlx-led-batten-lotus-48w-cw-pc",
@@ -7207,7 +7325,9 @@
           "amount": 465.16,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 465.16,
+      "dlp": 430.7
     },
     {
       "id": "hlx-led-batten-lotus-60w-cw-al",
@@ -7234,7 +7354,9 @@
           "amount": 591.32,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 591.32,
+      "dlp": 547.52
     },
     {
       "id": "hlx-led-batten-flatron-80w-cw-pc",
@@ -7261,7 +7383,9 @@
           "amount": 866.59,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 866.59,
+      "dlp": 802.4
     },
     {
       "id": "hlx-led-batten-flatron-100w-cw-pc",
@@ -7288,7 +7412,9 @@
           "amount": 1140.59,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1140.59,
+      "dlp": 1056.1
     },
     {
       "id": "hlx-led-batten-flatron-80w-cw-al",
@@ -7315,7 +7441,9 @@
           "amount": 932.1,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 932.1,
+      "dlp": 863.05
     },
     {
       "id": "hlx-led-batten-flatron-100w-cw-al",
@@ -7342,7 +7470,9 @@
           "amount": 1242.79,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1242.79,
+      "dlp": 1150.74
     },
     {
       "id": "hlx-mini-spot-2w-rd-sq-3k-6k-r-g-b-pi-pu",
@@ -7369,7 +7499,9 @@
           "amount": 61.46,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 61.46,
+      "dlp": 56.91
     },
     {
       "id": "hlx-halo-spot-3w-rd-3k-4k-6k",
@@ -7396,7 +7528,9 @@
           "amount": 122.34,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 122.34,
+      "dlp": 113.28
     },
     {
       "id": "hlx-halo-spot-6w-rd-3k-4k-6k",
@@ -7423,7 +7557,9 @@
           "amount": 159.68,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 159.68,
+      "dlp": 147.85
     },
     {
       "id": "hlx-halo-spot-9w-rd-3k-4k-6k",
@@ -7450,7 +7586,9 @@
           "amount": 213.72,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 213.72,
+      "dlp": 197.89
     },
     {
       "id": "hlx-halo-spot-12w-rd-3k-4k-6k",
@@ -7477,7 +7615,9 @@
           "amount": 272.85,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 272.85,
+      "dlp": 252.64
     },
     {
       "id": "hlx-ace-pro-led-panel-3w-rd-sq-3k-4k-6k",
@@ -7504,7 +7644,9 @@
           "amount": 142.62,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 142.62,
+      "dlp": 132.06
     },
     {
       "id": "hlx-ace-pro-led-panel-6w-rd-sq-3k-4k-6k",
@@ -7531,7 +7673,9 @@
           "amount": 202.85,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 202.85,
+      "dlp": 187.82
     },
     {
       "id": "hlx-ace-pro-led-panel-10w-rd-sq-3k-4k-6k",
@@ -7558,7 +7702,9 @@
           "amount": 290.91,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 290.91,
+      "dlp": 269.36
     },
     {
       "id": "hlx-ace-pro-led-panel-15w-rd-sq-3k-4k-6k",
@@ -7585,7 +7731,9 @@
           "amount": 328.72,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 328.72,
+      "dlp": 304.37
     },
     {
       "id": "hlx-ace-pro-led-panel-18w-rd-sq-3k-4k-6k",
@@ -7612,7 +7760,9 @@
           "amount": 489.47,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 489.47,
+      "dlp": 453.21
     },
     {
       "id": "hlx-led-downlighter-aura-3w-3w-rnd-pgb-rgb",
@@ -7639,7 +7789,9 @@
           "amount": 202.85,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 202.85,
+      "dlp": 187.82
     },
     {
       "id": "hlx-led-downlighter-aura-6w-6w-rnd-pgb-rgb",
@@ -7666,7 +7818,9 @@
           "amount": 251.73,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 251.73,
+      "dlp": 233.09
     },
     {
       "id": "hlx-halonix-led-aura-6w-6w-surface-ring",
@@ -7693,7 +7847,9 @@
           "amount": 34.18,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 34.18,
+      "dlp": 31.65
     },
     {
       "id": "hlx-deco-spot-7w-cw-ww-rose-gold-blk-p-wht",
@@ -7720,7 +7876,9 @@
           "amount": 169.26,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 169.26,
+      "dlp": 156.73
     },
     {
       "id": "hlx-deco-spot-7w-cw-ww-gun-metal-blk-rg-wht",
@@ -7747,7 +7905,9 @@
           "amount": 169.26,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 169.26,
+      "dlp": 156.73
     },
     {
       "id": "hlx-cosma-neo-6w-rd-sq-3k-4k-6k",
@@ -7774,7 +7934,9 @@
           "amount": 197.9,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 197.9,
+      "dlp": 183.24
     },
     {
       "id": "hlx-cosma-neo-12w-rd-sq-3k-4k-6k",
@@ -7801,7 +7963,9 @@
           "amount": 307.05,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 307.05,
+      "dlp": 284.31
     },
     {
       "id": "hlx-cosma-neo-15w-rd-sq-3k-4k-6k",
@@ -7828,7 +7992,9 @@
           "amount": 320.7,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 320.7,
+      "dlp": 296.94
     },
     {
       "id": "hlx-cosma-neo-18w-rd-sq-3k-4k-6k",
@@ -7855,7 +8021,9 @@
           "amount": 477.53,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 477.53,
+      "dlp": 442.16
     },
     {
       "id": "hlx-led-bulb-duoglow-14w",
@@ -7881,7 +8049,9 @@
           "amount": 318.6,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 318.6,
+      "dlp": 295.0
     },
     {
       "id": "hlx-led-panel-duoglow-15w",
@@ -7907,7 +8077,9 @@
           "amount": 497.02,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 497.02,
+      "dlp": 460.2
     },
     {
       "id": "hlx-led-prime-flexverter-5w-cw",
@@ -7933,7 +8105,9 @@
           "amount": 222.89,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 222.89,
+      "dlp": 206.38
     },
     {
       "id": "hlx-led-inverter-bulb-9w",
@@ -7959,7 +8133,9 @@
           "amount": 210.28,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 210.28,
+      "dlp": 194.7
     },
     {
       "id": "hlx-led-inverter-bulb-12w",
@@ -7985,7 +8161,9 @@
           "amount": 254.88,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 254.88,
+      "dlp": 236.0
     },
     {
       "id": "hlx-led-inverter-bulb-15w",
@@ -8011,7 +8189,9 @@
           "amount": 412.01,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 412.01,
+      "dlp": 381.49
     },
     {
       "id": "hlx-led-inverter-bulb-20w",
@@ -8037,7 +8217,9 @@
           "amount": 516.03,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 516.03,
+      "dlp": 477.81
     },
     {
       "id": "hlx-led-inverter-bulb-30w-b22-cw",
@@ -8063,7 +8245,9 @@
           "amount": 702.45,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 702.45,
+      "dlp": 650.42
     },
     {
       "id": "hlx-inverter-batten-light-mini-10w-b22-cw",
@@ -8089,7 +8273,9 @@
           "amount": 316.91,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 316.91,
+      "dlp": 293.44
     },
     {
       "id": "hlx-inverter-batten-10w-cw",
@@ -8115,7 +8301,9 @@
           "amount": 405.71,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 405.71,
+      "dlp": 375.65
     },
     {
       "id": "hlx-led-batten-styl-indirect-20w-3k-6k",
@@ -8141,7 +8329,9 @@
           "amount": 581.13,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 581.13,
+      "dlp": 538.08
     },
     {
       "id": "hlx-led-speaker-lamp-9w-b22-bt-enabled",
@@ -8167,7 +8357,9 @@
           "amount": 437.95,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 437.95,
+      "dlp": 405.51
     },
     {
       "id": "hlx-led-dj-speaker-lamp-9w-b22-app-based",
@@ -8193,7 +8385,9 @@
           "amount": 664.09,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 664.09,
+      "dlp": 614.9
     },
     {
       "id": "hlx-up-down-glow-10w-cw-blue-cw-ww",
@@ -8219,7 +8413,9 @@
           "amount": 167.51,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 167.51,
+      "dlp": 155.1
     },
     {
       "id": "hlx-radar-lamp-10w-b22-6k-motion-sensor",
@@ -8245,7 +8441,9 @@
           "amount": 214.25,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 214.25,
+      "dlp": 198.38
     },
     {
       "id": "hlx-shield-fire-alarm-lamp-10w-b22",
@@ -8271,7 +8469,9 @@
           "amount": 600.32,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 600.32,
+      "dlp": 555.86
     },
     {
       "id": "hlx-prism-bt-bulb-10w-b22-smart-lamp",
@@ -8297,7 +8497,9 @@
           "amount": 811.73,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 811.73,
+      "dlp": 751.6
     },
     {
       "id": "hlx-prism-bt-downlight-15w-rd-smart-panel",
@@ -8323,7 +8525,9 @@
           "amount": 913.59,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 913.59,
+      "dlp": 845.92
     },
     {
       "id": "hlx-all-rounder-lamp-15w-b22-6k-dimmable",
@@ -8349,7 +8553,9 @@
           "amount": 167.91,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 167.91,
+      "dlp": 155.47
     },
     {
       "id": "hlx-smart-wifi-plug-socket-16amp",
@@ -8375,7 +8581,9 @@
           "amount": 740.27,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 740.27,
+      "dlp": 685.44
     },
     {
       "id": "hlx-led-jazz-multi-wattage-rnd-10w",
@@ -8402,7 +8610,9 @@
           "amount": 223.76,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 223.76,
+      "dlp": 207.18
     },
     {
       "id": "hlx-led-jazz-multi-wattage-rnd-15w",
@@ -8429,7 +8639,9 @@
           "amount": 251.73,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 251.73,
+      "dlp": 233.09
     },
     {
       "id": "hlx-orion-sensor-d-l-rnd-10w-cw",
@@ -8456,7 +8668,9 @@
           "amount": 335.64,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 335.64,
+      "dlp": 310.77
     },
     {
       "id": "hlx-orion-multi-wattage-rnd-10w",
@@ -8483,7 +8697,9 @@
           "amount": 251.73,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 251.73,
+      "dlp": 233.09
     },
     {
       "id": "hlx-orion-multi-wattage-rnd-15w",
@@ -8510,7 +8726,9 @@
           "amount": 279.7,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 279.7,
+      "dlp": 258.98
     },
     {
       "id": "hlx-slim-glow-5w-rd-sq-ram-om-ganesh",
@@ -8537,7 +8755,9 @@
           "amount": 208.71,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 208.71,
+      "dlp": 193.25
     },
     {
       "id": "hlx-spiritual-12w-rd-sq-ram-om-ganesh",
@@ -8564,7 +8784,9 @@
           "amount": 208.71,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 208.71,
+      "dlp": 193.25
     },
     {
       "id": "hlx-wall-de-light-12w-rd-sq-6k",
@@ -8591,7 +8813,9 @@
           "amount": 197.76,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 197.76,
+      "dlp": 183.11
     },
     {
       "id": "hlx-led-flood-light-solaris-10w",
@@ -8617,7 +8841,9 @@
           "amount": 436.6,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 436.6,
+      "dlp": 404.26
     },
     {
       "id": "hlx-led-flood-light-solaris-20w",
@@ -8643,7 +8869,9 @@
           "amount": 573.04,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 573.04,
+      "dlp": 530.59
     },
     {
       "id": "hlx-led-flood-light-solaris-30w",
@@ -8669,7 +8897,9 @@
           "amount": 750.27,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 750.27,
+      "dlp": 694.69
     },
     {
       "id": "hlx-led-flood-light-solaris-50w",
@@ -8695,7 +8925,9 @@
           "amount": 810.52,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 810.52,
+      "dlp": 750.48
     },
     {
       "id": "hlx-led-flood-light-solaris-100w",
@@ -8721,7 +8953,9 @@
           "amount": 1688.58,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1688.58,
+      "dlp": 1563.5
     },
     {
       "id": "hlx-led-flood-light-floz-neo-10w",
@@ -8747,7 +8981,9 @@
           "amount": 483.61,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 483.61,
+      "dlp": 447.79
     },
     {
       "id": "hlx-led-flood-light-floz-neo-20w",
@@ -8773,7 +9009,9 @@
           "amount": 643.15,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 643.15,
+      "dlp": 595.51
     },
     {
       "id": "hlx-led-flood-light-floz-neo-30w",
@@ -8799,7 +9037,9 @@
           "amount": 984.1,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 984.1,
+      "dlp": 911.21
     },
     {
       "id": "hlx-led-flood-light-floz-neo-50w",
@@ -8825,7 +9065,9 @@
           "amount": 1121.76,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1121.76,
+      "dlp": 1038.66
     },
     {
       "id": "hlx-led-flood-light-floz-neo-100w",
@@ -8851,7 +9093,9 @@
           "amount": 2220.42,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 2220.42,
+      "dlp": 2055.94
     },
     {
       "id": "hlx-led-flood-light-floz-multi-70w-red",
@@ -8877,7 +9121,9 @@
           "amount": 1080.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1080.69,
+      "dlp": 1000.64
     },
     {
       "id": "hlx-led-flood-light-floz-multi-100w-b-g-p",
@@ -8903,7 +9149,9 @@
           "amount": 1080.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1080.69,
+      "dlp": 1000.64
     },
     {
       "id": "hlx-500w-halogen-245v-rx7s",
@@ -8929,7 +9177,9 @@
           "amount": 96.85,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 96.85,
+      "dlp": 89.68
     },
     {
       "id": "hlx-1000w-halogen-245v-rx7s",
@@ -8955,7 +9205,9 @@
           "amount": 159.3,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 159.3,
+      "dlp": 147.5
     },
     {
       "id": "hlx-1000w-halogen-video-245v-rx7s",
@@ -8981,7 +9233,9 @@
           "amount": 165.67,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 165.67,
+      "dlp": 153.4
     },
     {
       "id": "hlx-halonix-joy-desk-lamp-5w",
@@ -9007,7 +9261,9 @@
           "amount": 338.99,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 338.99,
+      "dlp": 313.88
     },
     {
       "id": "hlx-halonix-magnus-desk-light",
@@ -9033,7 +9289,9 @@
           "amount": 391.24,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 391.24,
+      "dlp": 362.26
     },
     {
       "id": "hlx-halonix-diana-rechargeable-desk-light-5w",
@@ -9059,7 +9317,9 @@
           "amount": 545.44,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 545.44,
+      "dlp": 505.04
     },
     {
       "id": "hlx-halonix-flip-desk-light-5w",
@@ -9085,7 +9345,9 @@
           "amount": 683.08,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 683.08,
+      "dlp": 632.48
     },
     {
       "id": "hlx-halonix-glam-lightpod",
@@ -9111,7 +9373,9 @@
           "amount": 772.29,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 772.29,
+      "dlp": 715.08
     },
     {
       "id": "hlx-halonix-fan-o-glow-desk-light-3w",
@@ -9137,7 +9401,9 @@
           "amount": 819.44,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 819.44,
+      "dlp": 758.74
     },
     {
       "id": "hlx-halonix-led-prime-flexi-360-4-in-1-desk-lamp",
@@ -9163,7 +9429,9 @@
           "amount": 861.49,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 861.49,
+      "dlp": 797.68
     },
     {
       "id": "hlx-halonix-add-on-massal-mini-torch-1w",
@@ -9189,7 +9457,9 @@
           "amount": 100.68,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 100.68,
+      "dlp": 93.22
     },
     {
       "id": "hlx-halonix-add-on-massal-pro-torch-1w",
@@ -9215,7 +9485,9 @@
           "amount": 104.5,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 104.5,
+      "dlp": 96.76
     },
     {
       "id": "hlx-halonix-add-on-massal-neon-torch-1w-3a",
@@ -9241,7 +9513,9 @@
           "amount": 114.7,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 114.7,
+      "dlp": 106.2
     },
     {
       "id": "hlx-halonix-add-on-massal-xl-torch-1w",
@@ -9267,7 +9541,9 @@
           "amount": 123.62,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 123.62,
+      "dlp": 114.46
     },
     {
       "id": "hlx-halonix-add-on-micra-torch-1w",
@@ -9293,7 +9569,9 @@
           "amount": 108.32,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 108.32,
+      "dlp": 100.3
     },
     {
       "id": "hlx-halonix-add-on-minilite-torch-1w-2w-rc",
@@ -9319,7 +9597,9 @@
           "amount": 225.57,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 225.57,
+      "dlp": 208.86
     },
     {
       "id": "hlx-halonix-add-on-radiant-pro-torch-1w",
@@ -9345,7 +9625,9 @@
           "amount": 228.12,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 228.12,
+      "dlp": 211.22
     },
     {
       "id": "hlx-halonix-add-on-agni-torch-3w-rc",
@@ -9371,7 +9653,9 @@
           "amount": 290.56,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 290.56,
+      "dlp": 269.04
     },
     {
       "id": "hlx-halonix-glimer-pro-torch-5w-3w-usb",
@@ -9397,7 +9681,9 @@
           "amount": 559.46,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 559.46,
+      "dlp": 518.02
     },
     {
       "id": "hlx-stylx-headgear-trekking-torch",
@@ -9423,7 +9709,9 @@
           "amount": 453.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 453.69,
+      "dlp": 420.08
     },
     {
       "id": "hlx-halonix-stylx-headgear-ultra-2400mah-3w",
@@ -9449,7 +9737,9 @@
           "amount": 509.76,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 509.76,
+      "dlp": 472.0
     },
     {
       "id": "hlx-decorer-wall-art-2w-ww-2x-pc",
@@ -9475,7 +9765,9 @@
           "amount": 310.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 310.69,
+      "dlp": 287.68
     },
     {
       "id": "hlx-decorer-wall-art-4w-ww-2x-pc",
@@ -9501,7 +9793,9 @@
           "amount": 405.26,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 405.26,
+      "dlp": 375.24
     },
     {
       "id": "hlx-decorer-wall-art-6w-ww-2x-pc",
@@ -9527,7 +9821,9 @@
           "amount": 486.31,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 486.31,
+      "dlp": 450.29
     },
     {
       "id": "hlx-decorer-wall-art-8w-ww-2x-pc",
@@ -9553,7 +9849,9 @@
           "amount": 522.5,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 522.5,
+      "dlp": 483.8
     },
     {
       "id": "hlx-decorer-wall-art-orb-4w-ww-4x-pc",
@@ -9579,7 +9877,9 @@
           "amount": 418.77,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 418.77,
+      "dlp": 387.75
     },
     {
       "id": "hlx-decorer-wall-art-orb-2w-ww-4x-pc",
@@ -9605,7 +9905,9 @@
           "amount": 318.6,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 318.6,
+      "dlp": 295.0
     },
     {
       "id": "hlx-decorer-wall-art-hk-lite-2w-ww-1x-pc",
@@ -9631,7 +9933,9 @@
           "amount": 350.46,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 350.46,
+      "dlp": 324.5
     },
     {
       "id": "hlx-decorer-wall-art-k-lite-5w-ww-2x-pc",
@@ -9657,7 +9961,9 @@
           "amount": 446.04,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 446.04,
+      "dlp": 413.0
     },
     {
       "id": "hlx-led-lamp-ignus-milky-g4-2w-6k-3k",
@@ -9683,7 +9989,9 @@
           "amount": 120.09,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 120.09,
+      "dlp": 111.19
     },
     {
       "id": "hlx-led-lamp-ignus-pygmy-clear-4w-e14-6k-3k",
@@ -9709,7 +10017,9 @@
           "amount": 170.62,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 170.62,
+      "dlp": 157.98
     },
     {
       "id": "hlx-led-lamp-ignus-clear-g9-7w-6k-3k",
@@ -9735,7 +10045,9 @@
           "amount": 211.55,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 211.55,
+      "dlp": 195.88
     },
     {
       "id": "hlx-led-kornet-mini-3w-rd-3k-4k-6k",
@@ -9762,7 +10074,9 @@
           "amount": 69.23,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 69.23,
+      "dlp": 64.1
     },
     {
       "id": "hlx-led-kornet-mini-3w-rd-r-g-b-pi-pu",
@@ -9789,7 +10103,9 @@
           "amount": 72,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 72,
+      "dlp": 66.67
     },
     {
       "id": "hlx-led-kornet-trios-downlight-3w-rbm",
@@ -9816,7 +10132,9 @@
           "amount": 82.84,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 82.84,
+      "dlp": 76.7
     },
     {
       "id": "hlx-led-kornet-max-5-5w-rd-3k-4k-6k",
@@ -9843,7 +10161,9 @@
           "amount": 76.87,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 76.87,
+      "dlp": 71.18
     },
     {
       "id": "hlx-led-kornet-max-5-5w-rd-r-g-b-pi-pu",
@@ -9870,7 +10190,9 @@
           "amount": 79.52,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 79.52,
+      "dlp": 73.63
     },
     {
       "id": "hlx-led-kornet-5-5w-trios-3-in-1",
@@ -9897,7 +10219,9 @@
           "amount": 125.91,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 125.91,
+      "dlp": 116.58
     },
     {
       "id": "hlx-led-kornet-max-7w-rd-3k-4k-6k",
@@ -9924,7 +10248,9 @@
           "amount": 96.51,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 96.51,
+      "dlp": 89.36
     },
     {
       "id": "hlx-led-kornet-max-9w-rd-3k-4k-6k",
@@ -9951,7 +10277,9 @@
           "amount": 118.94,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 118.94,
+      "dlp": 110.13
     },
     {
       "id": "hlx-led-kornet-max-12w-rd-3k-4k-6k-alm",
@@ -9978,7 +10306,9 @@
           "amount": 159.24,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 159.24,
+      "dlp": 147.44
     },
     {
       "id": "hlx-led-kornet-i-glow-d-l-12w-cw-ww",
@@ -10005,7 +10335,9 @@
           "amount": 193.71,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 193.71,
+      "dlp": 179.36
     },
     {
       "id": "hlx-led-jazz-rnd-sqr-6w-cw-nw-ww",
@@ -10032,7 +10364,9 @@
           "amount": 125.86,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 125.86,
+      "dlp": 116.54
     },
     {
       "id": "hlx-led-jazz-rnd-sqr-12w-cw-nw-ww",
@@ -10059,7 +10393,9 @@
           "amount": 181.8,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 181.8,
+      "dlp": 168.33
     },
     {
       "id": "hlx-led-jazz-rnd-sqr-15w-cw-nw-ww",
@@ -10086,7 +10422,9 @@
           "amount": 209.78,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 209.78,
+      "dlp": 194.24
     },
     {
       "id": "hlx-led-jazz-rnd-sqr-18w-cw-nw-ww",
@@ -10113,7 +10451,9 @@
           "amount": 265.71,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 265.71,
+      "dlp": 246.03
     },
     {
       "id": "hlx-led-jazz-rnd-sqr-20w-cw-nw-ww",
@@ -10140,7 +10480,9 @@
           "amount": 279.7,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 279.7,
+      "dlp": 258.98
     },
     {
       "id": "hlx-led-jazz-rnd-sqr-24w-cw-nw-ww",
@@ -10167,7 +10509,9 @@
           "amount": 335.64,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 335.64,
+      "dlp": 310.77
     },
     {
       "id": "hlx-led-jazz-rnd-6w-trios",
@@ -10194,7 +10538,9 @@
           "amount": 167.82,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 167.82,
+      "dlp": 155.39
     },
     {
       "id": "hlx-led-jazz-rnd-12w-trios",
@@ -10221,7 +10567,9 @@
           "amount": 251.73,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 251.73,
+      "dlp": 233.09
     },
     {
       "id": "hlx-led-jazz-rnd-18w-trios",
@@ -10248,7 +10596,9 @@
           "amount": 342.7,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 342.7,
+      "dlp": 317.31
     },
     {
       "id": "hlx-led-jazz-rd-sq-12w-cw-5-inch",
@@ -10275,7 +10625,9 @@
           "amount": 223.76,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 223.76,
+      "dlp": 207.18
     },
     {
       "id": "hlx-led-jazz-rd-sq-15w-cw-6-inch",
@@ -10302,7 +10654,9 @@
           "amount": 251.73,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 251.73,
+      "dlp": 233.09
     },
     {
       "id": "hlx-led-rigel-7w-rm-nw-ww-rose-gold-g-black",
@@ -10329,7 +10683,9 @@
           "amount": 371.49,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 371.49,
+      "dlp": 343.97
     },
     {
       "id": "hlx-led-rigel-12w-rm-nw-ww-rose-gold-g-black",
@@ -10356,7 +10712,9 @@
           "amount": 472.8,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 472.8,
+      "dlp": 437.78
     },
     {
       "id": "hlx-led-rigel-18w-rm-nw-ww-rose-gold-g-black",
@@ -10383,7 +10741,9 @@
           "amount": 634.91,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 634.91,
+      "dlp": 587.88
     },
     {
       "id": "hlx-led-rigel-pro-7w-rm-ww-nw-chrome-r-gold",
@@ -10410,7 +10770,9 @@
           "amount": 465.24,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 465.24,
+      "dlp": 430.78
     },
     {
       "id": "hlx-led-rigel-pro-7w-rm-ww-nw-gun-m-blk",
@@ -10437,7 +10799,9 @@
           "amount": 465.24,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 465.24,
+      "dlp": 430.78
     },
     {
       "id": "hlx-led-rigel-pro-12w-rm-ww-nw-chrome-r-gold",
@@ -10464,7 +10828,9 @@
           "amount": 573.04,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 573.04,
+      "dlp": 530.59
     },
     {
       "id": "hlx-led-rigel-pro-12w-rm-ww-nw-gun-m-blk",
@@ -10491,7 +10857,9 @@
           "amount": 573.04,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 573.04,
+      "dlp": 530.59
     },
     {
       "id": "hlx-led-rigel-pro-18w-rm-ww-nw-chrome-r-gold",
@@ -10518,7 +10886,9 @@
           "amount": 679.35,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 679.35,
+      "dlp": 629.03
     },
     {
       "id": "hlx-led-rigel-pro-cob-18w-rm-ww-nw-gun-m-blk",
@@ -10545,7 +10915,9 @@
           "amount": 679.35,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 679.35,
+      "dlp": 629.03
     },
     {
       "id": "hlx-led-rigel-pro-cob-7w-sm-ww-crm-r-g-g-b",
@@ -10572,7 +10944,9 @@
           "amount": 573.04,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 573.04,
+      "dlp": 530.59
     },
     {
       "id": "hlx-led-rigel-pro-cob-12w-sm-ww-crm-r-g-g-b",
@@ -10599,7 +10973,9 @@
           "amount": 776.21,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 776.21,
+      "dlp": 718.71
     },
     {
       "id": "hlx-galaxy-surface-cob-downlighter-7w-ww",
@@ -10626,7 +11002,9 @@
           "amount": 418.77,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 418.77,
+      "dlp": 387.75
     },
     {
       "id": "hlx-galaxy-surface-cob-downlighter-12w-ww",
@@ -10653,7 +11031,9 @@
           "amount": 614.64,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 614.64,
+      "dlp": 569.11
     },
     {
       "id": "hlx-galaxy-surface-cob-downlighter-18w-ww",
@@ -10680,7 +11060,9 @@
           "amount": 797.01,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 797.01,
+      "dlp": 737.97
     },
     {
       "id": "hlx-orion-surface-panel-8w-rd-sq-3k-4k-6k",
@@ -10707,7 +11089,9 @@
           "amount": 195.79,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 195.79,
+      "dlp": 181.29
     },
     {
       "id": "hlx-orion-surface-panel-15w-rd-sq-3k-4k-6k",
@@ -10734,7 +11118,9 @@
           "amount": 303.51,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 303.51,
+      "dlp": 281.03
     },
     {
       "id": "hlx-orion-surface-panel-22w-rd-sq-3k-4k-6k",
@@ -10761,7 +11147,9 @@
           "amount": 461.5,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 461.5,
+      "dlp": 427.31
     },
     {
       "id": "hlx-orion-pro-surface-panel-sm-rnd-24w-cw",
@@ -10788,7 +11176,9 @@
           "amount": 484.27,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 484.27,
+      "dlp": 448.4
     },
     {
       "id": "hlx-orion-pro-surface-panel-sm-rnd-30w-cw",
@@ -10815,7 +11205,9 @@
           "amount": 547.99,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 547.99,
+      "dlp": 507.4
     },
     {
       "id": "hlx-orion-rnd-15w-trios",
@@ -10842,7 +11234,9 @@
           "amount": 307.67,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 307.67,
+      "dlp": 284.88
     },
     {
       "id": "hlx-spiker-cabinate-3w-rd-3k-4k-6k-r-g-b-pi-pu",
@@ -10869,7 +11263,9 @@
           "amount": 84.56,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 84.56,
+      "dlp": 78.3
     },
     {
       "id": "hlx-7w-ww-nw-chrome-grey-rose-gold-gold",
@@ -10896,7 +11292,9 @@
           "amount": 225.19,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 225.19,
+      "dlp": 208.51
     },
     {
       "id": "hlx-lazer-spot-5w-wht-black-cw-ww-nw",
@@ -10923,7 +11321,9 @@
           "amount": 114.7,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 114.7,
+      "dlp": 106.2
     },
     {
       "id": "hlx-lazer-spot-10w-wht-black-cw-ww-cw",
@@ -10950,7 +11350,9 @@
           "amount": 178.42,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 178.42,
+      "dlp": 165.2
     },
     {
       "id": "hlx-led-downlight-mun-pro-deep-8w-cw-ww",
@@ -10977,7 +11379,9 @@
           "amount": 138.46,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 138.46,
+      "dlp": 128.21
     },
     {
       "id": "hlx-led-downlight-mun-pro-deep-15w-cw-ww",
@@ -11004,7 +11408,9 @@
           "amount": 297.7,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 297.7,
+      "dlp": 275.65
     },
     {
       "id": "hlx-edge-o-glow-6w-6w-rnd-cw",
@@ -11031,7 +11437,9 @@
           "amount": 230.82,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 230.82,
+      "dlp": 213.72
     },
     {
       "id": "hlx-edge-o-glow12w-12w-rnd-cw",
@@ -11058,7 +11466,9 @@
           "amount": 363.61,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 363.61,
+      "dlp": 336.68
     },
     {
       "id": "hlx-spark-rope-6w-48-led-mtr-10m-multi",
@@ -11084,7 +11494,9 @@
           "amount": 624.1,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 624.1,
+      "dlp": 577.87
     },
     {
       "id": "hlx-10m-3k-4-6k-b-g-amber-pink-120-led",
@@ -11110,7 +11522,9 @@
           "amount": 865.9,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 865.9,
+      "dlp": 801.76
     },
     {
       "id": "hlx-50m-3k-4-6k-b-g-amber-pink-120-led",
@@ -11136,7 +11550,9 @@
           "amount": 3249.72,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 3249.72,
+      "dlp": 3009.0
     },
     {
       "id": "hlx-spark-rope-11w-120-led-m-18m-tiranga",
@@ -11162,7 +11578,9 @@
           "amount": 1638.6,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1638.6,
+      "dlp": 1517.22
     },
     {
       "id": "hlx-driver-for-24w-led-strip-12v-2amp",
@@ -11188,7 +11606,9 @@
           "amount": 210.73,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 210.73,
+      "dlp": 195.12
     },
     {
       "id": "hlx-driver-for-48w-led-strip-12v-5amp",
@@ -11214,7 +11634,9 @@
           "amount": 434.98,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 434.98,
+      "dlp": 402.76
     },
     {
       "id": "hlx-led-strip-flash-48w-3k-blue-240-led-p-m",
@@ -11240,7 +11662,9 @@
           "amount": 621.4,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 621.4,
+      "dlp": 575.37
     },
     {
       "id": "hlx-led-strip-24w-w-o-driver-3k-4k-6k-r-g-b",
@@ -11266,7 +11690,9 @@
           "amount": 272.87,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 272.87,
+      "dlp": 252.66
     },
     {
       "id": "hlx-led-rectifier-spark-rope-light-45-50w",
@@ -11292,7 +11718,9 @@
           "amount": 112.12,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 112.12,
+      "dlp": 103.82
     },
     {
       "id": "hlx-led-decorer-string-crystal-rbrg",
@@ -11318,7 +11746,9 @@
           "amount": 480.23,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 480.23,
+      "dlp": 444.66
     },
     {
       "id": "hlx-led-decorer-string-crystal-ww",
@@ -11344,7 +11774,9 @@
           "amount": 459.83,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 459.83,
+      "dlp": 425.77
     },
     {
       "id": "hlx-led-decorer-string-glowly-globe-ww",
@@ -11370,7 +11802,9 @@
           "amount": 212.9,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 212.9,
+      "dlp": 197.13
     },
     {
       "id": "hlx-led-decorer-string-glowly-gold-ww",
@@ -11396,7 +11830,9 @@
           "amount": 212.9,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 212.9,
+      "dlp": 197.13
     },
     {
       "id": "hlx-led-decorer-string-snowflakes-rbrg",
@@ -11422,7 +11858,9 @@
           "amount": 144.68,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 144.68,
+      "dlp": 133.97
     },
     {
       "id": "hlx-led-decorer-string-snowflakes-ww",
@@ -11448,7 +11886,9 @@
           "amount": 133.74,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 133.74,
+      "dlp": 123.83
     },
     {
       "id": "hlx-led-decorer-string-swastika-ww",
@@ -11474,7 +11914,9 @@
           "amount": 219.66,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 219.66,
+      "dlp": 203.38
     },
     {
       "id": "hlx-led-decorer-string-torrent-10x5-multi",
@@ -11500,7 +11942,9 @@
           "amount": 452.95,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 452.95,
+      "dlp": 419.4
     },
     {
       "id": "hlx-led-decorer-string-torrent-10x5-ww",
@@ -11526,7 +11970,9 @@
           "amount": 439.3,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 439.3,
+      "dlp": 406.76
     },
     {
       "id": "hlx-led-decorer-string-waterfall-10x10-multi",
@@ -11552,7 +11998,9 @@
           "amount": 722.98,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 722.98,
+      "dlp": 669.43
     },
     {
       "id": "hlx-led-decorer-string-waterfall-10x10-ww",
@@ -11578,7 +12026,9 @@
           "amount": 709.34,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 709.34,
+      "dlp": 656.8
     },
     {
       "id": "hlx-led-decorer-string-zesty-sphere-ww",
@@ -11604,7 +12054,9 @@
           "amount": 309.76,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 309.76,
+      "dlp": 286.81
     },
     {
       "id": "hlx-halonix-twinkle-10m-multi",
@@ -11630,7 +12082,9 @@
           "amount": 122.79,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 122.79,
+      "dlp": 113.69
     },
     {
       "id": "hlx-halonix-twinkle-10m-rgrb",
@@ -11656,7 +12110,9 @@
           "amount": 128.33,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 128.33,
+      "dlp": 118.83
     },
     {
       "id": "hlx-twinkle-10m-blue-green-red-cw-ww",
@@ -11682,7 +12138,9 @@
           "amount": 109.15,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 109.15,
+      "dlp": 101.07
     },
     {
       "id": "hlx-halonix-lumino-track-light-10w-ww-nw-blk",
@@ -11708,7 +12166,9 @@
           "amount": 634.91,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 634.91,
+      "dlp": 587.88
     },
     {
       "id": "hlx-halonix-lumino-track-light-20w-ww-nw-blk",
@@ -11734,7 +12194,9 @@
           "amount": 810.52,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 810.52,
+      "dlp": 750.48
     },
     {
       "id": "hlx-halonix-lumino-track-light-30w-ww-nw-blk",
@@ -11760,7 +12222,9 @@
           "amount": 945.6,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 945.6,
+      "dlp": 875.56
     },
     {
       "id": "hlx-senso-pro-linear-cabinet-light-ww-3-led",
@@ -11786,7 +12250,9 @@
           "amount": 403.91,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 403.91,
+      "dlp": 373.99
     },
     {
       "id": "hlx-senso-pro-linear-cabinet-light-ww-4-led",
@@ -11812,7 +12278,9 @@
           "amount": 498.47,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 498.47,
+      "dlp": 461.55
     },
     {
       "id": "hlx-led-light-fitting-gu10-5w-cw-ww",
@@ -11838,7 +12306,9 @@
           "amount": 147.83,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 147.83,
+      "dlp": 136.88
     },
     {
       "id": "hlx-led-light-fitting-mr16-5w-cw-ww",
@@ -11864,7 +12334,9 @@
           "amount": 179.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 179.69,
+      "dlp": 166.38
     },
     {
       "id": "hlx-led-plc-9w-6k-3k",
@@ -11890,7 +12362,9 @@
           "amount": 377.22,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 377.22,
+      "dlp": 349.28
     },
     {
       "id": "hlx-led-hll-18w-6k-3k",
@@ -11916,7 +12390,9 @@
           "amount": 447.31,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 447.31,
+      "dlp": 414.18
     },
     {
       "id": "hlx-led-bulb-nano-glow-9w-g24-cw",
@@ -11942,7 +12418,9 @@
           "amount": 84.7,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 84.7,
+      "dlp": 78.42
     },
     {
       "id": "hlx-led-bulb-nano-glow-9w-g24-ww",
@@ -11968,7 +12446,9 @@
           "amount": 84.7,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 84.7,
+      "dlp": 78.42
     },
     {
       "id": "hlx-ovate-bulk-head-10w-cw",
@@ -11994,7 +12474,9 @@
           "amount": 170.62,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 170.62,
+      "dlp": 157.98
     },
     {
       "id": "hlx-ovate-bulk-head-20w-cw",
@@ -12020,7 +12502,9 @@
           "amount": 245.59,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 245.59,
+      "dlp": 227.4
     },
     {
       "id": "hlx-ovate-motion-sensor-bulk-head-10w-cw",
@@ -12046,7 +12530,9 @@
           "amount": 259.23,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 259.23,
+      "dlp": 240.02
     },
     {
       "id": "hlx-400w",
@@ -12072,7 +12558,9 @@
           "amount": 604.8,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 604.8,
+      "dlp": 560.0
     },
     {
       "id": "hlx-400w-green",
@@ -12098,7 +12586,9 @@
           "amount": 682.57,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 682.57,
+      "dlp": 632.01
     },
     {
       "id": "hlx-lumin-street-light-28w-6k-pc",
@@ -12124,7 +12614,9 @@
           "amount": 682.19,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 682.19,
+      "dlp": 631.65
     },
     {
       "id": "hlx-lumin-street-light-30w-6k-pc",
@@ -12150,7 +12642,9 @@
           "amount": 682.19,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 682.19,
+      "dlp": 631.65
     },
     {
       "id": "hlx-opal-recess-clamp-flat-led-panel-36w-2x2",
@@ -12176,7 +12670,9 @@
           "amount": 1276.57,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1276.57,
+      "dlp": 1182.01
     },
     {
       "id": "hlx-opal-surface-flat-led-panel-36w-2x2",
@@ -12202,7 +12698,9 @@
           "amount": 1872.3,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1872.3,
+      "dlp": 1733.61
     },
     {
       "id": "hlx-ultra-slim-flat-led-panel-36w-2x2",
@@ -12228,7 +12726,9 @@
           "amount": 1862.09,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1862.09,
+      "dlp": 1724.16
     },
     {
       "id": "hlx-vent-o-air-neo-white-ef-150-mm-hs",
@@ -12255,7 +12755,9 @@
           "amount": 1111.09,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1111.09,
+      "dlp": 1058.18
     },
     {
       "id": "hlx-vent-o-air-neo-white-ef-200-mm-hs",
@@ -12282,7 +12784,9 @@
           "amount": 1204.33,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1204.33,
+      "dlp": 1146.98
     },
     {
       "id": "hlx-vento-air-neo-black-ef-150mm-hs",
@@ -12309,7 +12813,9 @@
           "amount": 1040.76,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1040.76,
+      "dlp": 991.2
     },
     {
       "id": "hlx-vento-air-neo-black-ef-200mm-hs",
@@ -12336,7 +12842,9 @@
           "amount": 1127.49,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1127.49,
+      "dlp": 1073.8
     },
     {
       "id": "hlx-vent-o-air-neo-white-black-ef-150-mm",
@@ -12363,7 +12871,9 @@
           "amount": 961.36,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 961.36,
+      "dlp": 915.59
     },
     {
       "id": "hlx-vent-o-air-neo-white-black-ef-200-mm",
@@ -12390,7 +12900,9 @@
           "amount": 1032.29,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1032.29,
+      "dlp": 983.13
     },
     {
       "id": "hlx-vent-o-air-neo-white-black-ef-250-mm",
@@ -12417,7 +12929,9 @@
           "amount": 1146.55,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1146.55,
+      "dlp": 1091.95
     },
     {
       "id": "hlx-halonix-vent-o-air-dx-white-ef-150-mm",
@@ -12444,7 +12958,9 @@
           "amount": 961.36,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 961.36,
+      "dlp": 915.59
     },
     {
       "id": "hlx-halonix-vent-o-air-dx-white-ef-200-mm",
@@ -12471,7 +12987,9 @@
           "amount": 1032.29,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1032.29,
+      "dlp": 983.13
     },
     {
       "id": "hlx-halonix-vent-o-air-dx-white-ef-250-mm",
@@ -12498,7 +13016,9 @@
           "amount": 1146.55,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1146.55,
+      "dlp": 1091.95
     },
     {
       "id": "hlx-halonix-vent-o-air-plus-white-ef-150-mm",
@@ -12525,7 +13045,9 @@
           "amount": 989.96,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 989.96,
+      "dlp": 942.82
     },
     {
       "id": "hlx-halonix-vent-o-air-plus-white-ef-200-mm",
@@ -12552,7 +13074,9 @@
           "amount": 1095.28,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1095.28,
+      "dlp": 1043.12
     },
     {
       "id": "hlx-axo-air-white-ef-100-mm",
@@ -12579,7 +13103,9 @@
           "amount": 707.47,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 707.47,
+      "dlp": 673.78
     },
     {
       "id": "hlx-axo-air-white-ef-150-mm",
@@ -12606,7 +13132,9 @@
           "amount": 797.92,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 797.92,
+      "dlp": 759.92
     },
     {
       "id": "hlx-axo-air-rg-white-ef-100-mm",
@@ -12633,7 +13161,9 @@
           "amount": 731.01,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 731.01,
+      "dlp": 696.2
     },
     {
       "id": "hlx-axo-air-rg-white-ef-150-mm",
@@ -12660,7 +13190,9 @@
           "amount": 820.22,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 820.22,
+      "dlp": 781.16
     },
     {
       "id": "hlx-axo-air-deco-pro-d-wood-ef-150mm",
@@ -12687,7 +13219,9 @@
           "amount": 1158.47,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1158.47,
+      "dlp": 1103.3
     },
     {
       "id": "hlx-axo-air-deco-pro-s-s-ef-150mm",
@@ -12714,7 +13248,9 @@
           "amount": 1158.47,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1158.47,
+      "dlp": 1103.3
     },
     {
       "id": "hlx-axo-air-deco-pro-gold-ef-150mm",
@@ -12741,7 +13277,9 @@
           "amount": 1158.47,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1158.47,
+      "dlp": 1103.3
     },
     {
       "id": "hlx-axo-air-deco-pro-copper-ef-150mm",
@@ -12768,7 +13306,9 @@
           "amount": 1158.47,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1158.47,
+      "dlp": 1103.3
     },
     {
       "id": "hlx-fresh-o-air-grey-metal-ef-230mm",
@@ -12795,7 +13335,9 @@
           "amount": 1172.09,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1172.09,
+      "dlp": 1116.28
     },
     {
       "id": "hlx-fresh-o-air-grey-metal-ef-300mm",
@@ -12822,7 +13364,9 @@
           "amount": 1392.64,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1392.64,
+      "dlp": 1326.32
     },
     {
       "id": "hlx-fresh-o-air-grey-metal-ef-230mm-hs",
@@ -12849,7 +13393,9 @@
           "amount": 1351.75,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1351.75,
+      "dlp": 1287.38
     },
     {
       "id": "hlx-halonix-versatil-inv-300mm-12-tf",
@@ -12875,7 +13421,9 @@
           "amount": 3035.55,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 3035.55,
+      "dlp": 2891.0
     },
     {
       "id": "hlx-halo-breeze-portable-fan-10w-white",
@@ -12901,7 +13449,9 @@
           "amount": 893.07,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 893.07,
+      "dlp": 850.54
     },
     {
       "id": "hlx-halonix-fan-o-light-bldc-20w-tunable",
@@ -12927,7 +13477,9 @@
           "amount": 941.64,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 941.64,
+      "dlp": 896.8
     },
     {
       "id": "hlx-halo-grip-fr-pvc-insulation-tape",
@@ -12953,7 +13505,9 @@
           "amount": 8.67,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 8.67,
+      "dlp": 8.26
     },
     {
       "id": "hlx-halo-grip-fr-pvc-insulation-tape-15mtr",
@@ -12979,7 +13533,9 @@
           "amount": 18.59,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 18.59,
+      "dlp": 17.7
     },
     {
       "id": "hlx-halonix-intelion-1100va-ups-inverter",
@@ -13005,7 +13561,9 @@
           "amount": 28620.9,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 28620.9,
+      "dlp": 27258.0
     },
     {
       "id": "hlx-sonic-ding-dong-bell",
@@ -13031,7 +13589,9 @@
           "amount": 135.09,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 135.09,
+      "dlp": 125.08
     },
     {
       "id": "hlx-sonic-marvel-gayatri-mantra-church-bell",
@@ -13057,7 +13617,9 @@
           "amount": 151.97,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 151.97,
+      "dlp": 140.72
     },
     {
       "id": "hlx-sonic-hexa-melody",
@@ -13083,7 +13645,9 @@
           "amount": 218.84,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 218.84,
+      "dlp": 202.63
     },
     {
       "id": "hlx-halonix-add-on-xtend-mini-multi-plug",
@@ -13109,7 +13673,9 @@
           "amount": 73.92,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 73.92,
+      "dlp": 68.44
     },
     {
       "id": "hlx-multi-plug-2-3-pin-universal-socket-6a",
@@ -13135,7 +13701,9 @@
           "amount": 172.87,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 172.87,
+      "dlp": 160.06
     },
     {
       "id": "hlx-halonix-add-on-xtend-spike-guard-1-6m",
@@ -13161,7 +13729,9 @@
           "amount": 331.34,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 331.34,
+      "dlp": 306.8
     },
     {
       "id": "hlx-halonix-add-on-triny-pro-extn-cord-4m",
@@ -13187,7 +13757,9 @@
           "amount": 296.94,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 296.94,
+      "dlp": 274.94
     },
     {
       "id": "hlx-halonix-add-on-triny-pro-extn-cord-8m",
@@ -13213,7 +13785,9 @@
           "amount": 391.24,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 391.24,
+      "dlp": 362.26
     },
     {
       "id": "hlx-halonix-add-on-xtend-power-cord-5m",
@@ -13239,7 +13813,9 @@
           "amount": 398.89,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 398.89,
+      "dlp": 369.34
     },
     {
       "id": "hlx-halonix-add-on-xtend-circlet-2mt-2-usb",
@@ -13265,7 +13841,9 @@
           "amount": 438.39,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 438.39,
+      "dlp": 405.92
     },
     {
       "id": "hlx-halonix-add-on-xtend-circlet-4mt-2-usb",
@@ -13291,7 +13869,9 @@
           "amount": 485.55,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 485.55,
+      "dlp": 449.58
     },
     {
       "id": "hlx-halonix-add-on-flair-plug-top-6a",
@@ -13317,7 +13897,9 @@
           "amount": 47.15,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 47.15,
+      "dlp": 43.66
     },
     {
       "id": "hlx-halonix-add-on-flair-plug-top-16a",
@@ -13343,7 +13925,9 @@
           "amount": 72.64,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 72.64,
+      "dlp": 67.26
     },
     {
       "id": "hlx-halonix-add-on-flair-pro-plug-top-6a",
@@ -13369,7 +13953,9 @@
           "amount": 53.52,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 53.52,
+      "dlp": 49.56
     },
     {
       "id": "hlx-halonix-add-on-flair-pro-plug-top-16a",
@@ -13395,7 +13981,9 @@
           "amount": 84.11,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 84.11,
+      "dlp": 77.88
     },
     {
       "id": "hlx-halonix-add-on-flair-fusion-box-16a",
@@ -13421,7 +14009,9 @@
           "amount": 155.48,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 155.48,
+      "dlp": 143.96
     },
     {
       "id": "hlx-halonix-add-on-flair-fusion-box-duos-16a",
@@ -13447,7 +14037,9 @@
           "amount": 296.94,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 296.94,
+      "dlp": 274.94
     },
     {
       "id": "hlx-halonix-strike-bug-zapper-blue-orange",
@@ -13473,7 +14065,9 @@
           "amount": 261.25,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 261.25,
+      "dlp": 241.9
     },
     {
       "id": "hlx-halonix-strike-pro-bug-zapper-blue-orange",
@@ -13499,7 +14093,9 @@
           "amount": 274,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 274,
+      "dlp": 253.7
     },
     {
       "id": "hlx-halonix-strike-bug-zapper",
@@ -13525,7 +14121,9 @@
           "amount": 425.65,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 425.65,
+      "dlp": 394.12
     },
     {
       "id": "hlx-jasper-oval-quartz-heater-800w",
@@ -13551,7 +14149,9 @@
           "amount": 904.82,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 904.82,
+      "dlp": 837.8
     },
     {
       "id": "hlx-jasper-quartz-heater-800w",
@@ -13577,7 +14177,9 @@
           "amount": 932.1,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 932.1,
+      "dlp": 863.05
     },
     {
       "id": "hlx-jasper-royal-ptc-heater-1500w",
@@ -13603,7 +14205,9 @@
           "amount": 4205.52,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 4205.52,
+      "dlp": 3894.0
     },
     {
       "id": "hlx-jasper-glow-halogen-heater-1200w",
@@ -13629,7 +14233,9 @@
           "amount": 1809.65,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1809.65,
+      "dlp": 1675.6
     },
     {
       "id": "hlx-magma-neo-fan-room-heater-2000w",
@@ -13655,7 +14261,9 @@
           "amount": 1299.89,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1299.89,
+      "dlp": 1203.6
     },
     {
       "id": "hlx-magma-wave-fan-room-heater-2000w",
@@ -13681,7 +14289,9 @@
           "amount": 1338.12,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1338.12,
+      "dlp": 1239.0
     },
     {
       "id": "hlx-magma-pro-fan-room-heater-2000w",
@@ -13707,7 +14317,9 @@
           "amount": 1931.74,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1931.74,
+      "dlp": 1788.64
     },
     {
       "id": "hlx-halonix-flatron-neo-750w-electric-iron-n",
@@ -13733,7 +14345,9 @@
           "amount": 497.02,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 497.02,
+      "dlp": 460.2
     },
     {
       "id": "hlx-halonix-flatron-1000w-electric-iron-n",
@@ -13759,7 +14373,9 @@
           "amount": 598.97,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 598.97,
+      "dlp": 554.6
     },
     {
       "id": "hlx-halonix-classic-1000w-electric-iron-n",
@@ -13785,7 +14401,9 @@
           "amount": 955.8,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 955.8,
+      "dlp": 885.0
     },
     {
       "id": "hlx-halonix-classic-pro-1000w-electric-iron-n",
@@ -13811,7 +14429,9 @@
           "amount": 987.66,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 987.66,
+      "dlp": 914.5
     },
     {
       "id": "hlx-halonix-nova-caldo-pro-1000w-i-wh",
@@ -13837,7 +14457,9 @@
           "amount": 497.02,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 497.02,
+      "dlp": 460.2
     },
     {
       "id": "hlx-halonix-nova-caldo-pro-1500w-i-wh",
@@ -13863,7 +14485,9 @@
           "amount": 522.5,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 522.5,
+      "dlp": 483.8
     },
     {
       "id": "hlx-halonix-nova-premio-pro-1000w-i-wh",
@@ -13889,7 +14513,9 @@
           "amount": 458.78,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 458.78,
+      "dlp": 424.8
     },
     {
       "id": "hlx-halonix-nova-premio-pro-1500w-i-wh",
@@ -13915,7 +14541,9 @@
           "amount": 484.27,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 484.27,
+      "dlp": 448.4
     },
     {
       "id": "hlx-halonix-sure-mcb-6a-sp",
@@ -13941,7 +14569,9 @@
           "amount": 112.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 112.69,
+      "dlp": 107.32
     },
     {
       "id": "hlx-halonix-sure-mcb-10a-sp",
@@ -13967,7 +14597,9 @@
           "amount": 112.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 112.69,
+      "dlp": 107.32
     },
     {
       "id": "hlx-halonix-sure-mcb-16a-sp",
@@ -13993,7 +14625,9 @@
           "amount": 112.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 112.69,
+      "dlp": 107.32
     },
     {
       "id": "hlx-halonix-sure-mcb-20a-sp",
@@ -14019,7 +14653,9 @@
           "amount": 112.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 112.69,
+      "dlp": 107.32
     },
     {
       "id": "hlx-halonix-sure-mcb-25a-sp",
@@ -14045,7 +14681,9 @@
           "amount": 112.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 112.69,
+      "dlp": 107.32
     },
     {
       "id": "hlx-halonix-sure-mcb-32a-sp",
@@ -14071,7 +14709,9 @@
           "amount": 112.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 112.69,
+      "dlp": 107.32
     },
     {
       "id": "hlx-halonix-sure-mcb-40a-sp",
@@ -14097,7 +14737,9 @@
           "amount": 129.92,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 129.92,
+      "dlp": 123.73
     },
     {
       "id": "hlx-halonix-sure-mcb-63a-sp",
@@ -14123,7 +14765,9 @@
           "amount": 153.78,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 153.78,
+      "dlp": 146.46
     },
     {
       "id": "hlx-halonix-sure-mcb-16a-dp",
@@ -14149,7 +14793,9 @@
           "amount": 334.08,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 334.08,
+      "dlp": 318.18
     },
     {
       "id": "hlx-halonix-sure-mcb-20a-dp",
@@ -14175,7 +14821,9 @@
           "amount": 334.08,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 334.08,
+      "dlp": 318.18
     },
     {
       "id": "hlx-halonix-sure-mcb-25a-dp",
@@ -14201,7 +14849,9 @@
           "amount": 334.08,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 334.08,
+      "dlp": 318.18
     },
     {
       "id": "hlx-halonix-sure-mcb-32a-dp",
@@ -14227,7 +14877,9 @@
           "amount": 334.08,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 334.08,
+      "dlp": 318.18
     },
     {
       "id": "hlx-halonix-sure-mcb-40a-dp",
@@ -14253,7 +14905,9 @@
           "amount": 368.55,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 368.55,
+      "dlp": 351.0
     },
     {
       "id": "hlx-halonix-sure-mcb-63a-dp",
@@ -14279,7 +14933,9 @@
           "amount": 434.84,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 434.84,
+      "dlp": 414.13
     },
     {
       "id": "hlx-halonix-sure-mcb-32a-tp",
@@ -14305,7 +14961,9 @@
           "amount": 551.5,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 551.5,
+      "dlp": 525.24
     },
     {
       "id": "hlx-halonix-sure-mcb-40a-tp",
@@ -14331,7 +14989,9 @@
           "amount": 601.88,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 601.88,
+      "dlp": 573.22
     },
     {
       "id": "hlx-halonix-sure-mcb-63a-tp",
@@ -14357,7 +15017,9 @@
           "amount": 652.26,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 652.26,
+      "dlp": 621.2
     },
     {
       "id": "hlx-halonix-sure-mcb-32a-fp",
@@ -14383,7 +15045,9 @@
           "amount": 751.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 751.69,
+      "dlp": 715.89
     },
     {
       "id": "hlx-halonix-sure-mcb-40a-fp",
@@ -14409,7 +15073,9 @@
           "amount": 802.07,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 802.07,
+      "dlp": 763.87
     },
     {
       "id": "hlx-halonix-sure-mcb-63a-fp",
@@ -14435,7 +15101,9 @@
           "amount": 885.59,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 885.59,
+      "dlp": 843.42
     },
     {
       "id": "hlx-halonix-sure-mcb-32a-spn",
@@ -14461,7 +15129,9 @@
           "amount": 300.94,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 300.94,
+      "dlp": 286.61
     },
     {
       "id": "hlx-halonix-sure-mcb-40a-spn",
@@ -14487,7 +15157,9 @@
           "amount": 334.08,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 334.08,
+      "dlp": 318.18
     },
     {
       "id": "hlx-halonix-sure-mcb-63a-spn",
@@ -14513,7 +15185,9 @@
           "amount": 384.46,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 384.46,
+      "dlp": 366.15
     },
     {
       "id": "hlx-halonix-sure-mcb-32a-tpn",
@@ -14539,7 +15213,9 @@
           "amount": 668.17,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 668.17,
+      "dlp": 636.35
     },
     {
       "id": "hlx-halonix-sure-mcb-40a-tpn",
@@ -14565,7 +15241,9 @@
           "amount": 718.55,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 718.55,
+      "dlp": 684.33
     },
     {
       "id": "hlx-halonix-mcb-sure-63a-tpn",
@@ -14591,7 +15269,9 @@
           "amount": 836.54,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 836.54,
+      "dlp": 796.7
     },
     {
       "id": "hlx-halonix-sure-isolator-40a-dp",
@@ -14617,7 +15297,9 @@
           "amount": 250.56,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 250.56,
+      "dlp": 238.63
     },
     {
       "id": "hlx-halonix-sure-isolator-63a-dp",
@@ -14643,7 +15325,9 @@
           "amount": 267.8,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 267.8,
+      "dlp": 255.05
     },
     {
       "id": "hlx-halonix-sure-isolator-40a-fp",
@@ -14669,7 +15353,9 @@
           "amount": 535.59,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 535.59,
+      "dlp": 510.09
     },
     {
       "id": "hlx-halonix-sure-isolator-63a-fp",
@@ -14695,7 +15381,9 @@
           "amount": 568.74,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 568.74,
+      "dlp": 541.66
     },
     {
       "id": "hlx-halonix-sure-changeover-40a-dp",
@@ -14721,7 +15409,9 @@
           "amount": 501.13,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 501.13,
+      "dlp": 477.26
     },
     {
       "id": "hlx-halonix-sure-changeover-63a-dp",
@@ -14747,7 +15437,9 @@
           "amount": 551.5,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 551.5,
+      "dlp": 525.24
     },
     {
       "id": "hlx-halonix-sure-changeover-40a-fp",
@@ -14773,7 +15465,9 @@
           "amount": 1003.58,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1003.58,
+      "dlp": 955.79
     },
     {
       "id": "hlx-halonix-sure-changeover-63a-fp",
@@ -14799,7 +15493,9 @@
           "amount": 1120.24,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1120.24,
+      "dlp": 1066.9
     },
     {
       "id": "hlx-halonix-sure-rccb-40a-dp-30ma",
@@ -14825,7 +15521,9 @@
           "amount": 1079.14,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1079.14,
+      "dlp": 1027.76
     },
     {
       "id": "hlx-halonix-sure-rccb-40a-dp-100ma",
@@ -14851,7 +15549,9 @@
           "amount": 1079.14,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1079.14,
+      "dlp": 1027.76
     },
     {
       "id": "hlx-halonix-sure-rccb-63a-dp-30ma",
@@ -14877,7 +15577,9 @@
           "amount": 1215.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1215.69,
+      "dlp": 1157.8
     },
     {
       "id": "hlx-halonix-sure-rccb-63a-dp-100ma",
@@ -14903,7 +15605,9 @@
           "amount": 1215.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1215.69,
+      "dlp": 1157.8
     },
     {
       "id": "hlx-halonix-sure-rccb-40a-fp-30ma",
@@ -14929,7 +15633,9 @@
           "amount": 1504.7,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1504.7,
+      "dlp": 1433.05
     },
     {
       "id": "hlx-halonix-sure-rccb-40a-fp-100ma",
@@ -14955,7 +15661,9 @@
           "amount": 1504.7,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1504.7,
+      "dlp": 1433.05
     },
     {
       "id": "hlx-halonix-sure-rccb-63a-fp-30ma",
@@ -14981,7 +15689,9 @@
           "amount": 1671.75,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1671.75,
+      "dlp": 1592.14
     },
     {
       "id": "hlx-halonix-sure-rccb-63a-fp-100ma",
@@ -15007,7 +15717,9 @@
           "amount": 1671.75,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1671.75,
+      "dlp": 1592.14
     },
     {
       "id": "hlx-halonix-sure-db-spn-4-way",
@@ -15033,7 +15745,9 @@
           "amount": 617.79,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 617.79,
+      "dlp": 588.37
     },
     {
       "id": "hlx-halonix-sure-db-spn-6-way",
@@ -15059,7 +15773,9 @@
           "amount": 696.01,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 696.01,
+      "dlp": 662.87
     },
     {
       "id": "hlx-halonix-sure-db-spn-8-way",
@@ -15085,7 +15801,9 @@
           "amount": 772.9,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 772.9,
+      "dlp": 736.1
     },
     {
       "id": "hlx-halonix-sure-db-spn-10-way",
@@ -15111,7 +15829,9 @@
           "amount": 849.79,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 849.79,
+      "dlp": 809.33
     },
     {
       "id": "hlx-halonix-sure-db-spn-12-way",
@@ -15137,7 +15857,9 @@
           "amount": 928.01,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 928.01,
+      "dlp": 883.82
     },
     {
       "id": "hlx-halonix-sure-db-spn-16-way",
@@ -15163,7 +15885,9 @@
           "amount": 1081.8,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1081.8,
+      "dlp": 1030.28
     },
     {
       "id": "hlx-halonix-sure-db-tpn-4-way",
@@ -15189,7 +15913,9 @@
           "amount": 1777.8,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1777.8,
+      "dlp": 1693.15
     },
     {
       "id": "hlx-halonix-sure-db-tpn-6-way",
@@ -15215,7 +15941,9 @@
           "amount": 2086.7,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 2086.7,
+      "dlp": 1987.33
     },
     {
       "id": "hlx-halonix-sure-db-tpn-8-way",
@@ -15241,7 +15969,9 @@
           "amount": 2395.59,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 2395.59,
+      "dlp": 2281.52
     },
     {
       "id": "hlx-halonix-sure-db-tpn-12-way",
@@ -15267,7 +15997,9 @@
           "amount": 2859.6,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 2859.6,
+      "dlp": 2723.43
     },
     {
       "id": "hlx-halonix-mcb-sure-dp-plus-32a",
@@ -15293,7 +16025,9 @@
           "amount": 232.93,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 232.93,
+      "dlp": 221.84
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-6a-sp",
@@ -15319,7 +16053,9 @@
           "amount": 112.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 112.69,
+      "dlp": 107.32
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-10a-sp",
@@ -15345,7 +16081,9 @@
           "amount": 112.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 112.69,
+      "dlp": 107.32
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-16a-sp",
@@ -15371,7 +16109,9 @@
           "amount": 112.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 112.69,
+      "dlp": 107.32
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-20a-sp",
@@ -15397,7 +16137,9 @@
           "amount": 112.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 112.69,
+      "dlp": 107.32
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-25a-sp",
@@ -15423,7 +16165,9 @@
           "amount": 112.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 112.69,
+      "dlp": 107.32
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-32a-sp",
@@ -15449,7 +16193,9 @@
           "amount": 112.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 112.69,
+      "dlp": 107.32
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-40a-sp",
@@ -15475,7 +16221,9 @@
           "amount": 146.2,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 146.2,
+      "dlp": 139.24
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-63a-sp",
@@ -15501,7 +16249,9 @@
           "amount": 251.89,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 251.89,
+      "dlp": 239.89
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-16a-dp",
@@ -15527,7 +16277,9 @@
           "amount": 334.08,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 334.08,
+      "dlp": 318.18
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-20a-dp",
@@ -15553,7 +16305,9 @@
           "amount": 334.08,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 334.08,
+      "dlp": 318.18
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-25a-dp",
@@ -15579,7 +16333,9 @@
           "amount": 334.08,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 334.08,
+      "dlp": 318.18
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-32a-dp",
@@ -15605,7 +16361,9 @@
           "amount": 334.08,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 334.08,
+      "dlp": 318.18
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-40a-dp",
@@ -15631,7 +16389,9 @@
           "amount": 556.31,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 556.31,
+      "dlp": 529.82
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-63a-dp",
@@ -15657,7 +16417,9 @@
           "amount": 583.32,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 583.32,
+      "dlp": 555.54
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-32a-tp",
@@ -15683,7 +16445,9 @@
           "amount": 521.01,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 521.01,
+      "dlp": 496.2
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-63a-tp",
@@ -15709,7 +16473,9 @@
           "amount": 901.5,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 901.5,
+      "dlp": 858.57
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-32a-fp",
@@ -15735,7 +16501,9 @@
           "amount": 751.69,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 751.69,
+      "dlp": 715.89
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-40a-fp",
@@ -15761,7 +16529,9 @@
           "amount": 1140.13,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1140.13,
+      "dlp": 1085.84
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-63a-fp",
@@ -15787,7 +16557,9 @@
           "amount": 1179.9,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1179.9,
+      "dlp": 1123.71
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-32a-spn",
@@ -15813,7 +16585,9 @@
           "amount": 300.94,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 300.94,
+      "dlp": 286.61
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-63a-spn",
@@ -15839,7 +16613,9 @@
           "amount": 417.6,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 417.6,
+      "dlp": 397.72
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-32a-tpn",
@@ -15865,7 +16641,9 @@
           "amount": 668.17,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 668.17,
+      "dlp": 636.35
     },
     {
       "id": "hlx-halonix-mcb-sure-plus-10ka-63a-tpn",
@@ -15891,7 +16669,9 @@
           "amount": 1060.58,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 1060.58,
+      "dlp": 1010.08
     },
     {
       "id": "hlx-halonix-isolator-sure-plus-40a-dp",
@@ -15917,7 +16697,9 @@
           "amount": 371.7,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 371.7,
+      "dlp": 354.0
     },
     {
       "id": "hlx-halonix-isolator-sure-plus-40a-fp",
@@ -15943,7 +16725,9 @@
           "amount": 743.4,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 743.4,
+      "dlp": 708.0
     },
     {
       "id": "hlx-halonix-isolator-sure-plus-63a-dp",
@@ -15969,7 +16753,9 @@
           "amount": 390.29,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 390.29,
+      "dlp": 371.7
     },
     {
       "id": "hlx-halonix-isolator-sure-plus-63a-fp",
@@ -15995,7 +16781,9 @@
           "amount": 786.77,
           "effectiveFrom": "2026-11-01"
         }
-      ]
+      ],
+      "rdp": 786.77,
+      "dlp": 749.3
     },
     {
       "id": "nsh-ni-012126",

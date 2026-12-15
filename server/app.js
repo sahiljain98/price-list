@@ -12,6 +12,7 @@
  *
  * Needs "Authorization: Bearer <token>" from /api/login:
  *   GET    /api/admin/products        all products, hidden ones too
+ *   GET    /api/admin/costs           { costs: { productId: dlp } } cost prices, never in the public catalog
  *   PATCH  /api/admin/products/:id    { customerPrice, effectiveFrom, mrp, active }
  *   PUT    /api/admin/tier-discounts  { subBrandId?, discounts: { retailer, distributor, premium } }
  *                                     no subBrandId: the defaults; with it: that line (null = default)
@@ -110,6 +111,10 @@ function createApp({ repos, config }) {
     if (p.startsWith('/api/admin/') || p.startsWith('/api/quotes')) {
       if (!auth.enabled) return json(503, { error: `Editing is turned off. ${auth.disabledReason}` });
       if (!auth.verify(req)) return json(401, { error: 'Please unlock with your PIN' });
+    }
+
+    if (m === 'GET' && p === '/api/admin/costs') {
+      return json(200, { costs: await catalog.listCosts() }, { 'Cache-Control': 'no-store' });
     }
 
     if (m === 'GET' && p === '/api/admin/products') {

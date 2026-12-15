@@ -10,6 +10,7 @@ No build step. Running it yourself needs only Node 18 or later (no `npm install`
 
 ```bash
 ADMIN_PIN=482913 npm start   # http://127.0.0.1:3000 (choose your own PIN, 4+ characters)
+npm run dev                  # local only: same, with PIN 1234 (never use 1234 on Netlify)
 npm start                    # read-only: no price editing (quotes still save on the device)
 PORT=8080 npm start          # different port
 npm run export               # catalog -> prices-YYYY-MM-DD.csv, to edit in Excel
