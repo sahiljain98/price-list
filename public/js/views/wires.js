@@ -1,6 +1,6 @@
 import { state } from '../store.js';
 import { esc, money } from '../format.js';
-import { settingsButton, correctionTag, brandMark } from '../ui.js';
+import { settingsButton, correctionTag, brandMark, quoteControls } from '../ui.js';
 import { wireRows } from '../wires.js';
 import { bindAdd, bindRateSheet, rateButton } from './common.js';
 
@@ -9,21 +9,19 @@ const sizesOf = rows => unique(rows.map(r => r.size)).sort((a, b) => a - b);
 const brand = r => state.brandById.get(r.brandId).name;
 const series = r => [r.series, r.variant].filter(Boolean).join(' · ');
 const price = r => r.p.price[state.prefs.tier];
-const href = r => '#/p/' + encodeURIComponent(r.p.id);
 const mark = r => brandMark(state.brandById.get(r.brandId));
 
 function priceRow(r) {
   const { p, metres } = r;
-  const qty = state.quote.items[p.id];
   const value = price(r);
   const unit = metres && value != null ? money(value / metres, { forceDecimals: true }) + '/m' : p.unit;
   return `<li class="row">
-    <a class="row-link" href="${href(r)}">
+    <div class="row-link">
       ${mark(r)}<div class="row-main"><div class="row-name">${esc(brand(r))}</div>
         <div class="row-sub">${esc(series(r))}</div>${correctionTag(p)}</div>
       <div class="row-price"><div class="c">${money(value)}</div><div class="pt">${esc(unit || '')}</div></div>
-    </a>
-    <button class="add${qty ? ' in' : ''}" data-add="${esc(p.id)}" aria-label="Add ${esc(brand(r))} ${esc(series(r))} ${r.size} mm² to quote">${qty ? '×' + qty : '+'}</button>
+    </div>
+    ${quoteControls(p)}
   </li>`;
 }
 
@@ -42,7 +40,7 @@ function matrix(rows, sizes, pack) {
       const r = group[0];
       return `<tr><th scope="row">${mark(r)}${esc(brand(r))}<small>${esc(series(r))}</small></th>${sizes.map(size => {
         const matches = group.filter(x => x.size === size);
-        return `<td>${matches.map(x => `<a href="${href(x)}" aria-label="${esc(x.p.name)} ${money(price(x))}">${money(price(x))}</a>`).join('') || '—'}</td>`;
+        return `<td>${matches.map(x => `<button type="button" data-size="${size}" aria-label="Compare ${esc(x.p.name)} ${money(price(x))}">${money(price(x))}</button>`).join('') || '—'}</td>`;
       }).join('')}</tr>`;
     }).join('')}</tbody></table></div>`;
 }
@@ -102,7 +100,7 @@ export function render(el, params) {
     const qs = new URLSearchParams({ family, size });
     if (selected.size) qs.set('brands', [...selected].join(','));
     const hash = '#/wires?' + qs;
-    history.replaceState(location.hash === hash ? history.state : null, '', hash);
+    history.replaceState(null, '', hash);
     get('#brands').textContent = selected.size ? `Brands (${selected.size})` : 'All brands';
     el.querySelectorAll('.wire-page section [data-size]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.size === String(size))));
     const matches = rows.filter(r => (size === 'all' || size === r.size)
@@ -120,9 +118,6 @@ export function render(el, params) {
       </section>`;
     }).join('') || '<div class="empty">No matching products.<br><button class="btn" data-reset>Show all sizes and brands</button></div>';
     if (size === 'all') {
-      const anchor = history.state?.product;
-      const link = anchor && [...output.querySelectorAll('a')].find(a => a.hash === anchor);
-      if (link) scrollLeft = Math.max(0, link.offsetLeft - 130);
       output.querySelectorAll('.wire-scroll').forEach(table => { table.scrollLeft = scrollLeft; });
     }
   }

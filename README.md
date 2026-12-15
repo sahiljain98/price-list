@@ -44,9 +44,8 @@ you can see prices.
 
 | Screen | URL | What it does |
 |---|---|---|
-| Home | `#/` | Search, brands, quick find and recently viewed products |
+| Home | `#/` | Search, brands, quick find and recent products added to quotes |
 | Brand | `#/brand/nishad` | Product-line chips, search inside the brand, list grouped by category, "+" adds to the quote |
-| Product | `#/p/<id>` | The price at the chosen rate, all four rates, change since the last sheet, price history, details, share on WhatsApp |
 | Quotes | `#/quotes`, `#/quotes/saved` | Build a quote at any rate; save it, reopen it later, and see which prices changed since |
 | Updates | `#/updates` | One view per price sheet: what went up, down or is new, with changes of 40%+ flagged to check |
 | Manage | `#/manage`, `#/edit/<id>` | PIN unlock; edit price, MRP, visibility; rate discounts (defaults and per product line); download/upload the spreadsheet |
@@ -130,8 +129,7 @@ The request flow is **routes → service → repository → data**. Only the rep
 
 **Halonix:** customer price = RDP (distributor recommended price, tax paid), as one flat price; MRP and pack qty
 are filled in. Landing prices (DLP) and margins are **not stored** anywhere in the catalog. To refresh next month,
-take the RDP column from the new PDFs. Leave the DLP columns out of the sheet you upload: any extra column is stored
-and shown on the product page.
+take the RDP column from the new PDFs. Leave the DLP columns out of the sheet you upload: extra columns are stored in the catalog.
 
 The 15 Dec 2026 Nishad import uses the import date because the CSV has no effective date. The 181 Nishad rows replace the previous Nishad list and its historical prices. The CSV Category supplies the product name and Product supplies the group. The app displays Code and retains unique internal SKUs for imports. Seven Indrason FRLSH wires from the same file are updated under Indrason. Other products are unchanged. The Code attribute stores the supplier code, which can be shared by variants. Use SKU as the unique key.
 
@@ -141,7 +139,7 @@ Fixed rates take precedence over discounts. A new customer price without fixed r
 
 ## Rates: Customer, Retailer, Distributor, Premium Distributor
 
-Every price on screen follows the **Rate** dropdown (on the brand list, search results, product page; quotes have
+Every price on screen follows the **Rate** dropdown (on the brand list, search results, wire comparison; quotes have
 their own). The choice is remembered on the phone.
 
 | rate | price |

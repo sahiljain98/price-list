@@ -6,17 +6,15 @@ import { esc, shortDate } from '../format.js';
 import { settingsButton, icon, renderList, brandMark } from '../ui.js';
 import { bindAdd, rateButton, bindRateSheet } from './common.js';
 
-const QUICK = [['Compare wires', 'wire'], ['MCB', 'mcb'], ['Switches', 'switch'], ['Modular sheets', 'sheet'], ['LED lamps', 'led lamp'], ['Boxes', 'box'], ['Fans', 'fan'], ['Cable', 'cable']];
+const QUICK = [['MCB', 'mcb'], ['Switches', 'switch'], ['Modular sheets', 'sheet'], ['LED lamps', 'led lamp'], ['Boxes', 'box'], ['Fans', 'fan']];
 
 const drawings = [
-  'M3 17V7a4 4 0 0 1 8 0v10a4 4 0 0 0 8 0V7M1 17h4M17 7h4M3 20v1M19 4V3',
   'M6 2h12v20H6zM6 7h12M6 17h12M9 10h6v4H9zM11 4.5h2M11 19.5h2',
   'M4 3h16v18H4zM8 6h8v12H8zM8 13h8M11 9h2',
   'M2 5h20v14H2zM5 8h6v8H5zM14 8h5v8h-5z',
   'M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM9 20h6M11 23h2',
   'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7 5l9 5',
   'M10 10C4 0 20-1 14 10M14 11C26 10 20 24 13 14M10 14C3 24-3 10 9 11M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
-  'M8 3v5M16 3v5M5 8h14v2a7 7 0 0 1-14 0zM12 17v5',
 ];
 export function render(el, params, signal) {
   const cat = state.catalog;
@@ -24,7 +22,7 @@ export function render(el, params, signal) {
     <header class="hdr catalog-head">
       <div class="hdr-row">
         ${settingsButton}
-        <div class="catalog-title"><h1 class="app-name">RSE Price List</h1><span class="sub">${cat.products.length} products</span></div>
+        <div class="catalog-title"><h1 class="app-name"><strong>RSE</strong> Price List</h1><span class="sub">${cat.products.length} products · ${cat.brands.length} brands</span></div>
         ${rateButton()}
       </div>
       <label class="search">${icon.search}
@@ -84,17 +82,24 @@ export function render(el, params, signal) {
       return true;
     }).slice(0, 4);
     body.innerHTML = `<div class="page dashboard">${brandTiles()}
+      <section class="compare-card">
+        <h2 class="h2">Compare prices</h2>
+        <div class="compare-links">
+          <button type="button" data-q="wire">Wires ${icon.chevron}</button>
+          <button type="button" data-q="cable">Cables ${icon.chevron}</button>
+        </div>
+      </section>
       <section class="section"><h2 class="h2">Quick find</h2>
         <div class="pills">${QUICK.map(([label, q], i) => `<button type="button" class="pill" data-q="${esc(q)}"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="${drawings[i]}"/></svg>${esc(label)}</button>`).join('')}</div>
       </section>
       ${picks.length ? `<section class="section"><div class="section-top">
-        <h2 class="h2">${recent.length ? 'Recently viewed' : 'Nishad products'}</h2>
+        <h2 class="h2">${recent.length ? 'Recent products' : 'Nishad products'}</h2>
         ${recent.length ? '' : `<a href="#/brand/nishad">View Nishad ${icon.chevron}</a>`}
       </div><ul class="list" id="picks"></ul></section>` : ''}
       ${state.offline ? '<p class="muted">Offline: showing the last prices this phone saw.</p>' : ''}
       <p class="muted">Catalog updated ${esc(shortDate(cat.meta.updatedAt))}</p>
     </div>`;
-    if (picks.length) renderList(body.querySelector('#picks'), picks, { images: true });
+    if (picks.length) renderList(body.querySelector('#picks'), picks, { thumbnail: recent.length ? 'brand' : 'product' });
   }
   draw(params.q || '');
 }

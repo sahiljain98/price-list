@@ -42,9 +42,9 @@ export function render(el, params) {
     const right = c.from == null
       ? `<div class="chg-old"><span class="tag-new">New</span></div><div class="c">${money(c.to)}</div>`
       : `<div class="chg-old">${money(c.from)} →</div><div class="c">${money(c.to)} <span class="chg ${c.to > c.from ? 'up' : 'down'}">${esc(pctLabel(c.pct))}</span></div>`;
-    return `<li class="row"><a class="row-link" href="#/p/${encodeURIComponent(c.p.id)}">
+    return `<li class="row"><div class="row-link">
       <div class="row-main"><div class="row-name">${esc(c.p.name)}</div>${correctionTag(c.p, current.date)}<div class="row-sub">${esc(where)}</div></div>
-      <div class="row-price">${right}</div></a></li>`;
+      <div class="row-price">${right}</div></div></li>`;
   }
 
   function draw() {
@@ -68,9 +68,9 @@ export function render(el, params) {
       </div>
       ${filter === 'all' && s.check.length ? `<div class="card check-card">
         <div class="title">Check these: changes of 40% or more</div>
-        ${s.check.slice(0, 8).map(c => `<a href="#/p/${encodeURIComponent(c.p.id)}"><span>${esc(c.p.name)}</span>
+        ${s.check.slice(0, 8).map(c => `<div class="check-item"><span>${esc(c.p.name)}</span>
           <span style="white-space:nowrap"><span class="muted">${money(c.from)} → </span><strong>${money(c.to)}</strong>
-          <span class="chg ${c.to > c.from ? 'up' : 'down'}">${esc(pctLabel(c.pct))}</span></span></a>`).join('')}
+          <span class="chg ${c.to > c.from ? 'up' : 'down'}">${esc(pctLabel(c.pct))}</span></span></div>`).join('')}
         ${s.check.length > 8 ? `<p class="muted">and ${s.check.length - 8} more below</p>` : ''}
       </div>` : ''}
       <h2 class="group-title">${filter === 'new' ? 'New products' : filter === 'up' ? 'Went up' : filter === 'down' ? 'Went down' : 'All changes'} · ${esc(shortDate(s.date))} · ${esc(s.brandName)}</h2>

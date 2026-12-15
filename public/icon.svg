@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="RSE">
-  <rect width="40" height="40" rx="11" fill="#ca1633"/>
-  <path fill="none" stroke="white" stroke-width="2.6" d="M6 27V14h4a3 3 0 0 1 0 6H6m4 0 4 7M24 14h-4a3 3 0 0 0 0 6h1a3 3 0 0 1 0 6h-5M35 14h-7v12h7m-7-6h6"/>
+  <rect width="40" height="40" rx="11" fill="#840e29"/>
+  <path fill="none" stroke="#fff4eb" stroke-width="2.6" d="M6 27V14h4a3 3 0 0 1 0 6H6m4 0 4 7M24 14h-4a3 3 0 0 0 0 6h1a3 3 0 0 1 0 6h-5M35 14h-7v12h7m-7-6h6"/>
 </svg>

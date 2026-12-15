@@ -1,7 +1,7 @@
 // Shared UI pieces: icons, product rows, thumbnails, toast, PIN prompt, sharing.
 
 import { state, brandOf, login } from './store.js';
-import { esc, money, pct, pctLabel, initials } from './format.js';
+import { esc, money, pct, pctLabel } from './format.js';
 import { newProductIds } from './updates.js';
 
 export const settingsButton = `<button class="icon-btn menu-trigger" type="button" data-settings
@@ -14,31 +14,26 @@ export const icon = {
   search: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
   edit: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
   trend: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
-  chevron: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;color:#71717A"><path d="M9 6l6 6-6 6"/></svg>',
+  chevron: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M9 6l6 6-6 6"/></svg>',
   lock: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
 };
 
-// Brand accent colours (falls back to a stable colour from the name).
-const BRAND_COLORS = { nishad: '#C8102E', halonix: '#CA8A04', indrason: '#EAB308', 'hi-tech': '#1D4ED8', miraaz: '#3F3F46' };
-export function brandColor(id = '') {
-  if (BRAND_COLORS[id]) return BRAND_COLORS[id];
-  let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) % 360;
-  return `hsl(${h} 50% 38%)`;
-}
+// The deployed catalog may predate the artwork or have empty logo fields after an import.
+const bundledLogos = new Map([
+  ['nishad', '/images/nishad-logo.jpg'],
+  ['hi-tech', '/images/hi-tech-logo.png'],
+  ['indrason', '/images/indrason-logo.png'],
+  ['miraaz', '/images/miraaz-logo.png'],
+  ['halonix', '/images/halonix-logo.png'],
+]);
 
-export function brandMark(brand) {
+export function brandMark(brand, { labelled = false } = {}) {
   const initials = brand.name.slice(0, 1);
-  const content = brand.logoUrl
-    ? `<img class="brand-logo" src="${esc(brand.logoUrl)}" alt="">`
+  const logo = bundledLogos.get(brand.id) || brand.logoUrl;
+  const content = logo
+    ? `<img class="brand-logo" src="${esc(logo)}" alt="">`
     : `<b>${esc(initials)}</b>`;
-  return `<span class="brand-mark" data-logo="${esc(brand.id)}" aria-hidden="true">${content}</span>`;
-}
-
-export function thumb(p) {
-  const { sub, brand } = brandOf(p);
-  const color = brandColor(brand && brand.id);
-  const img = p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="" loading="lazy" decoding="async">` : esc(initials(sub ? sub.name : p.name));
-  return `<div class="thumb" style="--tile:${color}">${img}</div>`;
+  return `<span class="brand-mark" data-logo="${esc(brand.id)}" ${labelled ? `role="img" aria-label="${esc(brand.name)}"` : 'aria-hidden="true"'}>${content}</span>`;
 }
 
 export function correctionTag(p, date = p.priceUpdatedOn) {
@@ -58,17 +53,35 @@ export function subLine(p) {
   return [p.attributes?.Code ? `Code ${p.attributes.Code}` : '', p.spec, p.unit && p.unit !== '1 pc' ? p.unit : ''].filter(Boolean).join(' · ');
 }
 
-/** One product row. `context` adds brand/line names when the list mixes them. */
-export function productRow(p, { context = false, images = false, href = `#/p/${encodeURIComponent(p.id)}`, showAdd = true } = {}) {
-  const tier = state.prefs.tier;
+export function quoteControls(p) {
+  const id = esc(p.id);
+  const name = esc(p.name);
   const qty = state.quote.items[p.id];
+  if (!qty) return `<button type="button" class="add" data-add="${id}" aria-label="Add ${name} to quote">+</button>`;
+  const decrease = qty === 1
+    ? `<button type="button" data-remove="${id}" aria-label="Remove ${name} from quote">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>
+      </button>`
+    : `<button type="button" data-minus="${id}" aria-label="Decrease quantity">−</button>`;
+  return `<div class="quote-controls" role="group" aria-label="Quote quantity for ${name}">
+    <button type="button" data-add="${id}" aria-label="Increase quantity">+</button>
+    <output>${qty}</output>
+    ${decrease}
+  </div>`;
+}
+
+/** One product row. `context` adds brand/line names when the list mixes them. */
+export function productRow(p, { context = false, thumbnail = null, href = null, showAdd = true } = {}) {
+  const tier = state.prefs.tier;
   const { sub, brand } = brandOf(p);
+  const image = thumbnail === 'brand' && brand ? brandMark(brand, { labelled: true })
+    : thumbnail === 'product' && p.imageUrl ? `<div class="thumb"><img src="${esc(p.imageUrl)}" alt="" loading="lazy" decoding="async"></div>` : '';
   const isNew = newProductIds().has(p.id);
   const subText = [p.attributes?.Code ? 'Code ' + p.attributes.Code : subLine(p), context ? [brand && brand.name, sub && sub.name].filter(Boolean).join(' · ') : '']
     .filter(Boolean).join(' · ');
   return `<li class="row">
-    <a class="row-link" href="${href}">
-      ${images ? thumb(p) : ''}
+    ${href ? `<a class="row-link" href="${esc(href)}">` : '<div class="row-link">'}
+      ${image}
       <div class="row-main">
         <div class="row-name">${esc(p.name)}</div>
         <div class="row-sub">${esc(subText)}${isNew ? ' · <span class="tag-new">New</span>' : ''}${p.active === false ? ' · <span class="tag-hidden">Hidden</span>' : ''}</div>
@@ -77,16 +90,14 @@ export function productRow(p, { context = false, images = false, href = `#/p/${e
         <div class="c">${money(p.price[tier])}${changeBadge(p, tier)}</div>
         ${correctionTag(p) || (p.fixedRates?.[tier] == null && tier !== 'customer' ? `<div class="pt">${esc(pctOff(p.discounts && p.discounts[tier]))} off ${money(p.price.customer)}</div>` : '')}
       </div>
-    </a>
-    ${showAdd ? `<button class="add${qty ? ' in' : ''}" data-add="${esc(p.id)}" aria-label="Add ${esc(p.name)} to quote">${qty ? `×${qty}` : '+'}</button>` : ''}
+    ${href ? '</a>' : '</div>'}
+    ${showAdd ? quoteControls(p) : ''}
   </li>`;
 }
 
 /** Render a long list in chunks with a "Show more" button. */
 export function renderList(el, products, opts = {}) {
   const PAGE = 120;
-  const anchor = history.state?.product;
-  const restoreIndex = anchor ? products.findIndex(p => '#/p/' + encodeURIComponent(p.id) === anchor) : -1;
   let shown = 0;
   const { grouped = false } = opts;
   const draw = () => {
@@ -116,7 +127,7 @@ export function renderList(el, products, opts = {}) {
   el.innerHTML = '';
   el.dataset.lastGroup = '';
   if (!products.length) { el.innerHTML = `<li class="empty">${esc(opts.emptyText || 'No products found.')}</li>`; return; }
-  do { draw(); } while (shown <= restoreIndex);
+  draw();
 }
 
 // ---------- toast ----------
@@ -124,8 +135,9 @@ let toastTimer;
 export function toast(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg;
-  el.hidden = false;
+  el.hidden = !msg;
   clearTimeout(toastTimer);
+  if (!msg) return;
   toastTimer = setTimeout(() => { el.hidden = true; }, 2200);
 }
 

@@ -1,8 +1,8 @@
 // Bits several screens share: the rate dropdown and "+" buttons.
 
-import { state, setTier, tiers, tierName, addQty } from '../store.js';
+import { state, setTier, tiers, tierName, setQty, rememberProduct } from '../store.js';
 import { esc } from '../format.js';
-import { toast } from '../ui.js';
+import { quoteControls, toast } from '../ui.js';
 
 /** The rate dropdown. Every price on the screen follows it; the choice is remembered. */
 export function tierSelect({ id = 'tierPick', value = state.prefs.tier, label = 'Rate', attr = 'data-tier-select' } = {}) {
@@ -11,18 +11,28 @@ export function tierSelect({ id = 'tierPick', value = state.prefs.tier, label = 
   </label>`;
 }
 
-/** "+" buttons on product rows add one to the quote. */
+/** Keep the selected row editable without rebuilding the surrounding list. */
 export function bindAdd(root) {
   root.addEventListener('click', e => {
-    const btn = e.target.closest('[data-add]');
-    if (!btn) return;
-    e.preventDefault();
-    const id = btn.dataset.add;
-    addQty(id, 1);
-    const qty = state.quote.items[id];
-    btn.classList.add('in');
-    btn.textContent = `×${qty}`;
-    toast(qty === 1 ? 'Added to quote' : `${qty} in quote`);
+    const button = e.target.closest('[data-add], [data-minus], [data-remove]');
+    if (!button) return;
+    const { add, minus, remove } = button.dataset;
+    const id = add ?? minus ?? remove;
+    const qty = state.quote.items[id] || 0;
+    setQty(id, remove ? 0 : qty + (add ? 1 : -1));
+    const row = button.closest('.row');
+    const controls = button.closest('.quote-controls') || button;
+    controls.outerHTML = quoteControls(state.productById.get(id));
+    const selected = state.quote.items[id];
+    row.querySelector(minus && selected ? '[data-minus], [data-remove]' : '[data-add]').focus({ preventScroll: true });
+    toast(selected ? '' : 'Removed from quote');
+    if (selected && !qty) {
+      rememberProduct(id);
+      // Make room for the newly visible quote bar on small screens.
+      const bottom = row.getBoundingClientRect().bottom;
+      const edge = document.querySelector('#quoteBar').getBoundingClientRect().top - 8;
+      if (bottom > edge) window.scrollBy(0, bottom - edge);
+    }
   });
 }
 

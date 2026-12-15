@@ -140,7 +140,7 @@ export function sectionNavigator(el, params, signal) {
     track();
     if (initial) requestAnimationFrame(() => {
       if (!list.isConnected || !root) return;
-      if (params.sub && !history.state?.product) jump(keys.map(k => params[k]), false);
+      if (params.sub) jump(keys.map(k => params[k]), false);
       track();
     });
     initial = false;

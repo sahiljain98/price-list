@@ -22,11 +22,9 @@ export async function render(el, params) {
 
   const sub = state.subById.get(p.subBrandId);
   const brand = sub && state.brandById.get(sub.brandId);
-  const backHref = p.active === false ? '#/manage' : `#/p/${encodeURIComponent(p.id)}`;
-
   el.innerHTML = `
     <header class="hdr"><div class="hdr-row">
-      <a class="icon-btn back" href="${backHref}" aria-label="Back">${icon.back}</a>
+      <a class="icon-btn back" href="#/manage" aria-label="Back">${icon.back}</a>
       <h1>Edit price</h1><span class="sub" style="display:flex;gap:4px;align-items:center">${icon.lock} Unlocked</span>
     </div></header>
     <form class="page" id="form" novalidate>
@@ -49,7 +47,7 @@ export async function render(el, params) {
       </section>
 
       <div class="footer-bar" style="flex-direction:row">
-        <a class="btn" href="${backHref}" style="flex:1">Cancel</a>
+        <a class="btn" href="#/manage" style="flex:1">Cancel</a>
         <button type="submit" class="btn primary" id="saveBtn" style="flex:2">Save changes</button>
       </div>
     </form>`;
@@ -81,11 +79,11 @@ export async function render(el, params) {
 
     $('saveBtn').disabled = true;
     try {
-      const saved = await api.updateProduct(p.id, patch);
+      await api.updateProduct(p.id, patch);
       forgetAdminCache();
       await loadCatalog({ force: true });
       toast('Saved');
-      location.hash = saved.active === false ? '#/manage' : `#/p/${encodeURIComponent(p.id)}`;
+      location.hash = '#/manage';
     } catch (ex) {
       err.textContent = ex.message; err.hidden = false; $('saveBtn').disabled = false;
     }

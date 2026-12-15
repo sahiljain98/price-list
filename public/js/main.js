@@ -6,7 +6,6 @@ import { money } from './format.js';
 import * as home from './views/home.js';
 import * as wires from './views/wires.js';
 import * as brand from './views/brand.js';
-import * as product from './views/product.js';
 import * as quotes from './views/quotes.js';
 import * as updates from './views/updates.js';
 import * as manage from './views/manage.js';
@@ -16,7 +15,6 @@ const ROUTES = [
   [/^\/wires$/, wires, () => ({}), 'compare'],
   [/^\/$/, home, () => ({}), 'home'],
   [/^\/brand\/([^/]+)$/, brand, m => ({ id: decodeURIComponent(m[1]) }), 'home'],
-  [/^\/p\/([^/]+)$/, product, m => ({ id: decodeURIComponent(m[1]) }), 'home'],
   [/^\/quotes(?:\/(saved))?$/, quotes, m => ({ tab: m[1] }), 'quotes'],
   [/^\/updates$/, updates, () => ({}), 'updates'],
   [/^\/manage$/, manage, () => ({}), 'manage'],
@@ -36,16 +34,16 @@ settings.addEventListener('click', e => {
   if (e.target.closest('button, a') || e.clientX < bounds.left || e.clientX > bounds.right) settings.close();
 });
 history.scrollRestoration = 'manual';
-viewEl.addEventListener('click', e => {
-  const link = e.target.closest('a[href^="#/p/"]');
-  if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
-  history.replaceState({ product: link.hash, offset: link.getBoundingClientRect().top }, '');
-});
-window.__plNavDepth = -1;
-
 function parse() {
   const raw = location.hash.replace(/^#/, '') || '/';
   const [path, qs] = raw.split('?');
+  // Old product bookmarks now open the matching catalog list.
+  if (path.startsWith('/p/')) {
+    const item = state.productById.get(decodeURIComponent(path.slice(3)));
+    const q = item?.sku || item?.name || '';
+    history.replaceState(null, '', q ? '#/?q=' + encodeURIComponent(q) : '#/');
+    return { view: home, params: { q }, tab: 'home' };
+  }
   const query = Object.fromEntries(new URLSearchParams(qs || ''));
   for (const [re, view, fn, tab] of ROUTES) {
     const m = path.match(re);
@@ -69,12 +67,7 @@ async function route({ scroll = true } = {}) {
   viewEvents = new AbortController();
   await r.view.render(viewEl, r.params, viewEvents.signal);
   updateQuoteBar();
-  if (scroll) {
-    const saved = history.state;
-    const previous = saved?.product && viewEl.querySelector('a[href="' + CSS.escape(saved.product) + '"]');
-    if (previous) window.scrollBy(0, previous.getBoundingClientRect().top - saved.offset);
-    else window.scrollTo(0, 0);
-  }
+  if (scroll) window.scrollTo(0, 0);
 }
 
 function updateQuoteBar() {
@@ -93,7 +86,7 @@ onChange(what => {
   if (what === 'session' && current && current.tab === 'manage' && current.view === manage) route({ scroll: false });
 });
 
-window.addEventListener('hashchange', () => { window.__plNavDepth++; route(); });
+window.addEventListener('hashchange', () => route());
 
 (async function boot() {
   viewEl.innerHTML = '<div class="page"><p class="muted">Loading prices…</p></div>';
@@ -104,6 +97,5 @@ window.addEventListener('hashchange', () => { window.__plNavDepth++; route(); })
     viewEl.innerHTML = '<div class="page"><div class="card"><p class="error">Could not load the price list.</p><p class="muted">Check your connection and refresh.</p></div></div>';
     return;
   }
-  window.__plNavDepth = 0;
   if (!current) route();
 })();

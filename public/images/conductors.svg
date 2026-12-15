@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none">
+  <defs>
+    <linearGradient id="copper" x2="0" y2="1">
+      <stop stop-color="#8a401d"/><stop offset=".24" stop-color="#ffbd7f"/><stop offset=".36" stop-color="#ffe3ba"/><stop offset=".64" stop-color="#ec914c"/><stop offset="1" stop-color="#773010"/>
+    </linearGradient>
+    <linearGradient id="jacket" x2="0" y2="1">
+      <stop stop-color="#030c18" stop-opacity=".4"/><stop offset=".12" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset=".26" stop-color="#fff" stop-opacity=".5"/><stop offset=".48" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".88" stop-color="#00101a" stop-opacity=".56"/><stop offset="1" stop-color="#fff" stop-opacity=".17"/>
+    </linearGradient>
+    <g id="wire">
+      <rect x="32" y="-13" width="180" height="26" fill="currentColor"/>
+      <rect x="32" y="-13" width="180" height="26" fill="url(#jacket)"/>
+      <ellipse cx="32" rx="5" ry="13" fill="currentColor" stroke="#fff" stroke-opacity=".35"/>
+      <ellipse cx="32" rx="3.5" ry="9" fill="#512B1A"/>
+      <rect y="-8" width="33" height="16" fill="url(#copper)"/>
+      <path d="M0-6H33M0-4H34M0-2H34M0 0H34M0 2H34M0 4H34M0 6H33" stroke="#74341d" stroke-width=".65"/>
+      <ellipse rx="3" ry="8" fill="#a9552b" stroke="#ffc68f" stroke-width=".7"/>
+      <path d="M0-6V7M-1.6-4V5M1.6-4V5" stroke="#ffc999" stroke-width="1.2" stroke-dasharray="1 1"/>
+    </g>
+  </defs>
+  <use href="#wire" transform="translate(99 11) rotate(32)" color="#33cfbc"/>
+  <use href="#wire" transform="translate(48 19) rotate(37)" color="#558dff"/>
+  <use href="#wire" transform="translate(19 45) rotate(41)" color="#f6b34b"/>
+</svg>
