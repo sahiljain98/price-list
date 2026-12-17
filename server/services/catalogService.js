@@ -107,7 +107,7 @@ function createCatalogService(repo) {
       return all.map(resolve);
     },
 
-    /** Cost prices (DLP) by product id, for the PIN-protected admin API only. */
+    /** Cost prices (DLP) by product id, for the DLP PIN endpoint only. */
     async listCosts() {
       const all = await repo.listAllProducts();
       return Object.fromEntries(all.filter(p => typeof p.dlp === 'number').map(p => [p.id, p.dlp]));

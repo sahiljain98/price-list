@@ -8,11 +8,11 @@
  *   GET  /api/catalog                 everything the UI needs, in one call (ETag-cached)
  *   GET  /api/products?brandId=&subBrandId=&q=&limit=&offset=
  *   GET  /api/products/:id
+ *   POST /api/dlp                     { pin } -> { costs } (independent read-only PIN)
  *   POST /api/login                   { pin } -> { token, expiresAt }
  *
  * Needs "Authorization: Bearer <token>" from /api/login:
  *   GET    /api/admin/products        all products, hidden ones too
- *   GET    /api/admin/costs           { costs: { productId: dlp } } cost prices, never in the public catalog
  *   PATCH  /api/admin/products/:id    { customerPrice, effectiveFrom, mrp, active }
  *   PUT    /api/admin/tier-discounts  { subBrandId?, discounts: { retailer, distributor, premium } }
  *                                     no subBrandId: the defaults; with it: that line (null = default)
@@ -31,6 +31,7 @@ import { createCatalogService } from './services/catalogService.js';
 import { createAdminService, ValidationError } from './services/adminService.js';
 import { createQuoteService } from './services/quoteService.js';
 import { createSheetService } from './services/sheetService.js';
+import { createDlpCheck } from './dlp.js';
 import { createAuth } from './auth.js';
 
 const SECURITY_HEADERS = {
@@ -49,6 +50,7 @@ function createApp({ repos, config }) {
   const admin = createAdminService(repos.products, catalog);
   const sheets = createSheetService(repos.products);
   const quotes = createQuoteService(repos.quotes, catalog);
+  const checkDlp = createDlpCheck();
   const auth = createAuth({ pin: config.adminPin, secret: config.sessionSecret, ttlDays: config.sessionDays, requireSecret: !!config.requireSessionSecret });
 
   const json = (status, body, headers = {}) => ({
@@ -107,14 +109,21 @@ function createApp({ repos, config }) {
       return product ? json(200, product) : json(404, { error: 'Not found' });
     }
 
+    if (m === 'POST' && p === '/api/dlp') {
+      const status = await checkDlp(readJson(req, 512)?.pin, req.ip || '');
+      const headers = { 'Cache-Control': 'no-store' };
+      if (status !== 200) {
+        const error = status === 429 ? 'Too many attempts. Try again in 15 minutes.'
+          : status === 503 ? 'Please try again shortly.' : 'Wrong DLP PIN';
+        return json(status, { error }, headers);
+      }
+      return json(200, { costs: await catalog.listCosts() }, headers);
+    }
+
     // ---------- everything below needs a login ----------
     if (p.startsWith('/api/admin/') || p.startsWith('/api/quotes')) {
       if (!auth.enabled) return json(503, { error: `Editing is turned off. ${auth.disabledReason}` });
       if (!auth.verify(req)) return json(401, { error: 'Please unlock with your PIN' });
-    }
-
-    if (m === 'GET' && p === '/api/admin/costs') {
-      return json(200, { costs: await catalog.listCosts() }, { 'Cache-Control': 'no-store' });
     }
 
     if (m === 'GET' && p === '/api/admin/products') {

@@ -10,7 +10,7 @@ function compute() {
   if (memo.catalog === state.catalog) return memo;
   const products = state.catalog ? state.catalog.products : [];
 
-  // A brand's first sheet date: products first priced then are "the original list", not new.
+  // Explicitly tagged additions also count on a brand's first sheet.
   const brandFirst = new Map();
   for (const p of products) {
     const first = p.history[p.history.length - 1];
@@ -35,7 +35,7 @@ function compute() {
       if (h[i].amount === h[i - 1].amount) continue;
       sheet(brand, h[i].effectiveFrom).changes.push({ p, from: h[i - 1].amount, to: h[i].amount, pct: pct(h[i - 1].amount, h[i].amount) });
     }
-    if (h[0] && h[0].effectiveFrom > brandFirst.get(brand.id)) {
+    if (h[0] && (h[0].effectiveFrom > brandFirst.get(brand.id) || p.tags?.includes('UPDATED'))) {
       sheet(brand, h[0].effectiveFrom).added.push({ p, to: h[0].amount });
     }
   }

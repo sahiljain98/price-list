@@ -10,9 +10,15 @@ assert.equal(byId('nsh-msw-0015').metres, 90);
 assert.equal(byId('ark-wire-0150').metres, 90);
 assert.equal(byId('ind-frlsh-0015').metres, 90);
 assert.equal(byId('nsh-al2c-0060').metres, 91.44);
-assert.deepEqual(rows.filter(r => r.brandId === 'indrason' && r.family === 'cable' && r.size === 6)
+assert.deepEqual(rows.filter(r => r.brandId === 'indrason' && r.family === 'cable' && r.size === 6 && r.pack === '100 yd')
   .map(r => r.variant).sort(), ['variant A', 'variant B']);
 assert(!rows.some(r => r.p.subBrandId.includes('nail-clips')));
+
+const bundle = rows.find(r => r.brandId === 'indrason' && r.size === 6 && r.pack === 'Bundle');
+assert.equal(bundle.family, 'cable');
+assert.equal(bundle.metres, null);
+assert.equal(bundle.series, bundle.p.name);
+assert(rows.some(r => r.brandId === 'indrason' && r.family === 'wire' && r.size === 0.75 && r.pack === 'Bundle'));
 
 // Exercise additional brands in memory only.
 const ids = Array.from({ length: 9 }, (_, i) => 'sample-' + i);

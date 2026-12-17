@@ -2,6 +2,7 @@
 // display preferences and the login session.
 
 import { api, token, request } from './api.js';
+import { categoryOf } from './categories.js';
 import { subgroups } from './catalogGroups.js';
 import { setCurrency, norm } from './format.js';
 
@@ -60,7 +61,7 @@ function apply(data) {
     const labels = subgroups(p, sb).map(group => group?.name || group);
     const hay = norm([...labels, p.name, p.sku, p.category, p.spec, p.unit, ...(p.tags || []), ...Object.values(p.attributes || {}),
       b && b.name, sb && sb.name].filter(Boolean).join(' '));
-    return { product: p, brandId: sb && sb.brandId, hay, compact: hay.replace(/\s+/g, '') };
+    return { product: p, category: categoryOf(p, sb), brandId: sb && sb.brandId, hay, compact: hay.replace(/\s+/g, '') };
   });
   for (const id of Object.keys(state.quote.items)) if (!state.productById.has(id)) delete state.quote.items[id];
 }
@@ -92,10 +93,11 @@ export function brandOf(p) {
 
 // ---------- search ----------
 
-export function search(q, { brandId, subBrandId } = {}) {
+export function search(q, { brandId, subBrandId, category } = {}) {
   const terms = norm(q).split(/\s+/).filter(Boolean);
   const results = state.index
     .filter(r => (!brandId || r.brandId === brandId) && (!subBrandId || r.product.subBrandId === subBrandId)
+      && (!category || r.category === category)
       && terms.every(t => r.hay.includes(t) || r.compact.includes(t)))
     .map(r => r.product);
   if (terms.length) {
@@ -163,15 +165,24 @@ export async function refreshSession() {
   try { state.session = await api.session(); }
   catch { state.session = { editingEnabled: false, authenticated: false, unknown: true }; }
   if (!state.session.authenticated) token.clear();
-  loadCosts();
   return state.session;
 }
 
-/** Cost prices (DLP) for the profit labels. Only for an unlocked session. */
-async function loadCosts() {
-  if (!state.session.authenticated) { state.costs = {}; return; }
-  try { state.costs = (await api.costs()).costs || {}; emit('costs'); }
-  catch { state.costs = {}; }
+// Cost prices stay in this tab only, independently of the editing session.
+let lockTimer;
+export async function unlockCosts(pin) {
+  const { costs } = await api.costs(pin);
+  if (!costs || !Object.keys(costs).length) throw new Error('No DLP prices available.');
+  state.costs = costs;
+  clearTimeout(lockTimer);
+  lockTimer = setTimeout(lockCosts, 15 * 60 * 1000);
+  emit('costs');
+}
+
+export function lockCosts() {
+  clearTimeout(lockTimer);
+  state.costs = {};
+  emit('costs');
 }
 
 export async function login(pin) {
@@ -179,13 +190,11 @@ export async function login(pin) {
   token.set(t);
   state.session = { ...state.session, authenticated: true };
   emit('session');
-  loadCosts();
 }
 
 export function logout() {
   token.clear();
   state.session = { ...state.session, authenticated: false };
-  state.costs = {};
   emit('session');
-  emit('costs');
+  lockCosts();
 }

@@ -1,6 +1,6 @@
 // Shared UI pieces: icons, product rows, thumbnails, toast, PIN prompt, sharing.
 
-import { state, brandOf, login } from './store.js';
+import { state, brandOf, login, unlockCosts } from './store.js';
 import { esc, money, pct, pctLabel } from './format.js';
 import { newProductIds } from './updates.js';
 
@@ -30,6 +30,7 @@ const bundledLogos = new Map([
   ['relaxo', '/images/relaxo-logo.png'],
   ['tony', '/images/tony-logo.png'],
   ['imdo', '/images/imdo-logo.png'],
+  ['glow-right', '/images/glow-right-logo.png'],
   ['almond', '/images/almond-logo.png'],
   ['usha', '/images/usha-logo.jpg'],
   ['orient', '/images/orient-logo.jpg'],
@@ -45,6 +46,9 @@ export function brandMark(brand, { labelled = false } = {}) {
 }
 
 export function correctionTag(p, date = p.priceUpdatedOn) {
+  if (p.tags?.includes('UPDATED') && date === p.history?.at(-1)?.effectiveFrom) {
+    return '<span class="tag-corrected">UPDATED</span>';
+  }
   return p.priceCorrectedOn && p.priceCorrectedOn === date
     ? '<span class="tag-corrected">Price corrected</span>' : '';
 }
@@ -93,19 +97,12 @@ export function quoteControls(p) {
   </div>`;
 }
 
-/** One product row. `context` adds brand/line names when the list mixes them. */
-/**
- * TEMPORARY, while RDP prices are being checked: an ⓘ beside the name that shows the DLP (your cost)
- * on tap or hover. Only when unlocked with the PIN. To remove: delete this, its call in productRow,
- * the .dlp-tip CSS, and the "dlp" fields in catalog.json.
- */
-function dlpTip(p, tier) {
+function dlpPrice(p, tier) {
   const dlp = state.costs[p.id];
   if (!(dlp > 0)) return '';
   const price = p.price[tier];
-  const profit = price > 0 ? ` · profit ${pctOff(Math.round((price / dlp - 1) * 1000) / 10)}` : '';
-  const text = `DLP ${money(dlp)}${profit}`;
-  return `<span class="dlp-tip" role="button" tabindex="0" data-tip="${esc(text)}" aria-label="${esc(text)}">i</span>`;
+  const markup = price > 0 ? ` · markup ${pctOff(Math.round((price / dlp - 1) * 1000) / 10)}` : '';
+  return `<div class="dlp-price">DLP ${money(dlp)}${markup}</div>`;
 }
 
 export function productRow(p, { context = false, thumbnail = null, href = null, showAdd = true } = {}) {
@@ -113,15 +110,16 @@ export function productRow(p, { context = false, thumbnail = null, href = null, 
   const { sub, brand } = brandOf(p);
   const image = thumbnail === 'brand' && brand ? brandMark(brand, { labelled: true })
     : thumbnail === 'product' && p.imageUrl ? `<div class="thumb"><img src="${esc(p.imageUrl)}" alt="" loading="lazy" decoding="async"></div>` : '';
-  const isNew = newProductIds().has(p.id);
+  const isNew = !p.tags?.includes('UPDATED') && newProductIds().has(p.id);
   const subText = [p.attributes?.Code ? 'Code ' + p.attributes.Code : subLine(p), context ? [brand && brand.name, sub && sub.name].filter(Boolean).join(' · ') : '']
     .filter(Boolean).join(' · ');
   return `<li class="row">
     ${href ? `<a class="row-link" href="${esc(href)}">` : '<div class="row-link">'}
       ${image}
       <div class="row-main">
-        <div class="row-name">${esc(p.name)}${dlpTip(p, tier)}</div>
+        <div class="row-name">${esc(p.name)}</div>
         <div class="row-sub">${esc(subText)}${isNew ? ' · <span class="tag-new">New</span>' : ''}${p.active === false ? ' · <span class="tag-hidden">Hidden</span>' : ''}</div>
+        ${dlpPrice(p, tier)}
       </div>
       <div class="row-price">
         <div class="c">${money(p.price[tier])}${changeBadge(p, tier)}</div>
@@ -186,17 +184,33 @@ export function requirePin(why) {
     toast(state.session.editingNote || 'Editing is off. Set ADMIN_PIN on the server to turn it on.');
     return Promise.resolve(false);
   }
+  return promptPin(why || 'Needed to edit prices.', login);
+}
+
+export function requireDlpPin() {
+  return promptPin('Enter the 10-digit PIN to see landing prices for 15 minutes.', unlockCosts);
+}
+
+function promptPin(why, check) {
   const modal = document.getElementById('modal');
   const form = document.getElementById('pinForm');
   const input = document.getElementById('pinInput');
   const err = document.getElementById('pinError');
-  document.getElementById('pinWhy').textContent = why || 'Needed to edit prices.';
+  const dlp = check === unlockCosts;
+  form.querySelector('h2').textContent = dlp ? 'Unlock DLP prices' : 'Unlock with PIN';
+  document.getElementById('pinWhy').textContent = why;
+  input.minLength = dlp ? 10 : 4;
+  input.maxLength = dlp ? 10 : 32;
+  input.autocomplete = dlp ? 'off' : 'current-password';
+  const submit = form.querySelector('[type=submit]');
+  const cancel = document.getElementById('pinCancel');
   err.hidden = true;
   input.value = '';
   modal.hidden = false;
   setTimeout(() => input.focus(), 30);
   return new Promise(resolve => {
     const done = ok => {
+      input.value = '';
       modal.hidden = true;
       form.removeEventListener('submit', onSubmit);
       document.getElementById('pinCancel').removeEventListener('click', onCancel);
@@ -205,8 +219,11 @@ export function requirePin(why) {
     const onCancel = () => done(false);
     const onSubmit = async e => {
       e.preventDefault();
-      try { await login(input.value); toast('Unlocked'); done(true); }
+      if (submit.disabled) return;
+      submit.disabled = cancel.disabled = true;
+      try { await check(input.value); toast(dlp ? 'DLP prices unlocked' : 'Unlocked'); done(true); }
       catch (ex) { err.textContent = ex.message; err.hidden = false; input.select(); }
+      finally { submit.disabled = cancel.disabled = false; }
     };
     form.addEventListener('submit', onSubmit);
     document.getElementById('pinCancel').addEventListener('click', onCancel);

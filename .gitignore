@@ -7,3 +7,6 @@ data/quotes.json
 # macOS and Netlify CLI local state
 .DS_Store
 .netlify/
+
+# Locally generated DLP access code
+.dlp-pin.txt

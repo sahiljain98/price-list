@@ -19,7 +19,7 @@ export const token = {
 
 export async function request(path, { method = 'GET', body, headers = {}, raw = false } = {}) {
   const h = { ...headers };
-  const t = token.get();
+  const t = path === '/api/dlp' ? null : token.get();
   if (t) h.Authorization = `Bearer ${t}`;
   if (body !== undefined) h['Content-Type'] = 'application/json';
   const res = await fetch(path, { method, headers: h, body: body === undefined ? undefined : JSON.stringify(body) });
@@ -38,7 +38,7 @@ export const api = {
   session: () => request('/api/session'),
   login: pin => request('/api/login', { method: 'POST', body: { pin } }),
   adminProducts: () => request('/api/admin/products'),
-  costs: () => request('/api/admin/costs'),
+  costs: pin => request('/api/dlp', { method: 'POST', body: { pin } }),
   updateProduct: (id, patch) => request(`/api/admin/products/${encodeURIComponent(id)}`, { method: 'PATCH', body: patch }),
   tierDiscounts: body => request('/api/admin/tier-discounts', { method: 'PUT', body }),
   pricesCsv: () => request('/api/admin/prices.csv', { raw: true }),

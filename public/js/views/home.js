@@ -1,11 +1,12 @@
 import { sectionNavigator } from './sections.js';
-// Home: search everything, latest price sheet, brand tiles, quick-find shortcuts.
+import { categories } from '../categories.js';
 
 import { state, search, recentProducts } from '../store.js';
 import { esc, shortDate } from '../format.js';
 import { settingsButton, icon, renderList, brandMark } from '../ui.js';
 import { bindAdd, rateButton, bindRateSheet } from './common.js';
 
+const BRAND_LIMIT = 12;
 const QUICK = [['MCB', 'mcb'], ['Switches', 'switch'], ['Modular sheets', 'sheet'], ['LED lamps', 'led lamp'], ['Boxes', 'box'], ['Fans', 'fan'], ['Iron press', 'iron'], ['Immersion rod', 'immersion rod']];
 
 const drawings = [
@@ -42,6 +43,7 @@ export function render(el, params, signal) {
   bindAdd(body);
   bindRateSheet(el, () => draw(input.value));
 
+  let expanded = false;
   let timer;
   input.addEventListener('input', () => {
     clear.hidden = !input.value;
@@ -55,6 +57,17 @@ export function render(el, params, signal) {
   });
   clear.addEventListener('click', () => { input.value = ''; clear.hidden = true; history.replaceState(null, '', '#/'); draw(''); input.focus(); });
   body.addEventListener('click', e => {
+    const toggle = e.target.closest('[data-brands-toggle]');
+    if (toggle) {
+      expanded = !expanded;
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.querySelector('span').textContent = brandButtonLabel(expanded);
+      body.querySelectorAll('#brand-tiles .tile').forEach((tile, i) => {
+        tile.hidden = !expanded && i >= BRAND_LIMIT;
+      });
+      if (!expanded) window.scrollTo(0, 0);
+      return;
+    }
     const quick = e.target.closest('[data-q]');
     if (!quick) return;
     if (quick.dataset.q === 'wire' || quick.dataset.q === 'cable') {
@@ -83,7 +96,8 @@ export function render(el, params, signal) {
       seen.add(p.subBrandId);
       return true;
     }).slice(0, 4);
-    body.innerHTML = `<div class="page dashboard">${brandTiles()}
+    body.innerHTML = `<div class="page dashboard">${brandTiles(expanded)}
+      ${categoryTiles()}
       <section class="compare-card">
         <h2 class="h2">Compare prices</h2>
         <div class="compare-links">
@@ -106,11 +120,27 @@ export function render(el, params, signal) {
   draw(params.q || '');
 }
 
-function brandTiles() {
-  const tiles = state.catalog.brands.map(b => {
-    return `<a class="tile" href="#/brand/${encodeURIComponent(b.id)}" data-brand="${esc(b.id)}">
+function categoryTiles() {
+  const counts = new Map();
+  for (const { category } of state.index) counts.set(category, (counts.get(category) || 0) + 1);
+  const links = [...categories].filter(([id]) => counts.has(id)).map(([id, label]) =>
+    `<a href="#/brand/all?category=${id}"><span>${esc(label)}<small>${counts.get(id)} items</small></span>${icon.chevron}</a>`);
+  return `<section class="section"><h2 class="h2">Find by category</h2>
+    <div class="category-links">${links.join('')}</div></section>`;
+}
+
+function brandButtonLabel(expanded) {
+  return expanded ? 'Show fewer brands' : `View all ${state.catalog.brands.length} brands`;
+}
+
+function brandTiles(expanded) {
+  const tiles = state.catalog.brands.map((b, i) => {
+    return `<a class="tile" ${!expanded && i >= BRAND_LIMIT ? 'hidden' : ''} href="#/brand/${encodeURIComponent(b.id)}" data-brand="${esc(b.id)}">
       ${brandMark(b)}<span>${esc(b.name)}</span></a>`;
   });
   return `<section class="section"><div class="section-top"><h2 class="h2">Brands</h2>
-    <a href="#/brand/all">All products ${icon.chevron}</a></div><div class="tiles">${tiles.join('')}</div></section>`;
+    <a href="#/brand/all">All products ${icon.chevron}</a></div><div class="tiles" id="brand-tiles">${tiles.join('')}</div>
+    ${tiles.length > BRAND_LIMIT ? `<button type="button" class="brand-toggle" data-brands-toggle aria-expanded="${expanded}" aria-controls="brand-tiles">
+      <span>${brandButtonLabel(expanded)}</span>${icon.chevron}</button>` : ''}
+    </section>`;
 }

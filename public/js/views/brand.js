@@ -1,6 +1,7 @@
 // Brand page: product-line chips, search inside the brand, list grouped by category.
 // "#/brand/all" shows every product.
 
+import { categories } from '../categories.js';
 import { sectionNavigator } from './sections.js';
 import { state, search } from '../store.js';
 import { esc } from '../format.js';
@@ -9,7 +10,8 @@ import { rateButton, bindRateSheet, bindAdd } from './common.js';
 
 export function render(el, params, signal) {
   const all = params.id === 'all';
-  const brand = all ? { id: 'all', name: 'All products' } : state.brandById.get(params.id);
+  const category = all && categories.has(params.category) ? params.category : undefined;
+  const brand = all ? { id: 'all', name: categories.get(category) || 'All products' } : state.brandById.get(params.id);
   if (!brand) { el.innerHTML = '<div class="empty">Brand not found. <a href="#/">Go home</a></div>'; return; }
 
   let q = params.q || '';
@@ -40,14 +42,17 @@ export function render(el, params, signal) {
       if (!list.isConnected) return;
       q = input.value;
       const route = '#/brand/' + encodeURIComponent(brand.id);
-      history.replaceState(null, '', q ? route + '?q=' + encodeURIComponent(q) : route);
+      const query = new URLSearchParams();
+      if (category) query.set('category', category);
+      if (q) query.set('q', q);
+      history.replaceState(null, '', query.size ? route + '?' + query : route);
       draw();
       window.scrollTo(0, 0);
     }, 90);
   });
 
   function draw() {
-    const products = search(q, { brandId: all ? undefined : brand.id });
+    const products = search(q, { category, brandId: all ? undefined : brand.id });
     el.querySelector('#count').textContent = `${products.length} product${products.length === 1 ? '' : 's'}`;
     show(list, products, all, q);
   }

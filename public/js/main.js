@@ -1,7 +1,7 @@
 // Router and app shell: picks the screen from the URL hash, keeps the bottom
 // nav and the quote bar in sync, refreshes when the catalog changes.
 
-import { state, onChange, loadCatalog, refreshSession, quoteLines, quoteTotal } from './store.js';
+import { lockCosts, state, onChange, loadCatalog, refreshSession, quoteLines, quoteTotal } from './store.js';
 import { money } from './format.js';
 import * as home from './views/home.js';
 import * as wires from './views/wires.js';
@@ -26,18 +26,12 @@ let current = null;
 let viewEvents;
 const sheet = document.getElementById('rateSheet');
 const settings = document.getElementById('settings');
+window.addEventListener('pagehide', () => {
+  if (Object.keys(state.costs).length) lockCosts();
+});
 viewEl.addEventListener('click', e => {
   if (e.target.closest('[data-settings]')) settings.showModal();
 });
-// DLP tooltip (temporary): tap to open, tap elsewhere to close. Don't follow the row's link.
-document.addEventListener('click', e => {
-  const tip = e.target.closest('.dlp-tip');
-  document.querySelectorAll('.dlp-tip.open').forEach(t => { if (t !== tip) t.classList.remove('open'); });
-  if (!tip) return;
-  e.preventDefault();
-  e.stopPropagation();
-  tip.classList.toggle('open');
-}, true);
 settings.addEventListener('click', e => {
   const bounds = settings.getBoundingClientRect();
   if (e.target.closest('button, a') || e.clientX < bounds.left || e.clientX > bounds.right) settings.close();
@@ -92,7 +86,12 @@ function updateQuoteBar() {
 onChange(what => {
   if (what === 'quote') updateQuoteBar();
   if (what === 'catalog' && (!current || !current.view.keepOnData)) route({ scroll: !current });
-  if (what === 'costs' && current && !current.view.keepOnData) route({ scroll: false });
+  if (what === 'costs') {
+    if (current?.view === manage) manage.refreshDlp(viewEl);
+    if (!Object.keys(state.costs).length) {
+      viewEl.querySelectorAll('.dlp-price').forEach(row => row.remove());
+    } else if (current && !current.view.keepOnData) route({ scroll: false });
+  }
   if (what === 'session' && current && current.tab === 'manage' && current.view === manage) route({ scroll: false });
 });
 

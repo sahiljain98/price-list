@@ -1,10 +1,10 @@
 // Manage: unlock with PIN, find any product (hidden ones too) to edit,
 // rate discounts (defaults and per product line), download / upload the master sheet.
 
-import { state, logout, loadCatalog, tiers } from '../store.js';
+import { state, logout, loadCatalog, tiers, lockCosts, search } from '../store.js';
 import { api } from '../api.js';
 import { esc, norm, money, shortDate, todayIso } from '../format.js';
-import { settingsButton, icon, toast, requirePin, productRow, pctOff } from '../ui.js';
+import { settingsButton, icon, toast, requirePin, requireDlpPin, renderList, productRow, pctOff } from '../ui.js';
 
 export const keepOnData = true; // keep the import result on screen when the catalog refreshes
 
@@ -38,15 +38,48 @@ function discountsTable() {
   </section>`;
 }
 
+// Refresh only this panel so locking costs never discards pending edits or imports.
+export function refreshDlp(el) {
+  const panel = el.querySelector('#dlpPanel');
+  if (!panel) return;
+  const available = p => state.costs[p.id] > 0;
+  const unlocked = Object.keys(state.costs).length > 0;
+  const total = unlocked ? state.catalog.products.filter(available).length : 0;
+  panel.innerHTML = `<h2 class="h2">Landing prices (DLP)</h2>
+    <p class="muted">${unlocked
+      ? `${total} products with recorded costs. Prices lock automatically after 15 minutes.`
+      : 'Use your 10-digit DLP PIN to view costs and markup for 15 minutes. Editing stays separate.'}</p>
+    <button type="button" class="btn ${unlocked ? '' : 'primary'}" id="dlpAccess">${unlocked ? 'Hide' : 'Show'} DLP prices</button>
+    ${unlocked ? `<label class="search">${icon.search}
+      <input id="dlpSearch" type="search" placeholder="Search items with DLP" aria-label="Search items with DLP" autocomplete="off">
+    </label><ul class="list" id="dlpList"></ul>` : ''}`;
+  panel.querySelector('#dlpAccess').addEventListener('click', () => {
+    if (unlocked) lockCosts();
+    else requireDlpPin();
+  });
+  if (!unlocked) return;
+  const input = panel.querySelector('#dlpSearch');
+  const draw = () => renderList(panel.querySelector('#dlpList'), search(input.value).filter(available), {
+    context: true, showAdd: false, emptyText: 'No matching items with a recorded landing price.',
+  });
+  input.addEventListener('input', draw);
+  draw();
+  el.querySelector('#find')?.dispatchEvent(new Event('input'));
+}
+
 export function render(el, params = {}) {
   el.innerHTML = `<header class="hdr"><div class="hdr-row">${settingsButton}<h1>Manage</h1>
     ${state.session.authenticated ? `<span class="sub" style="display:flex;gap:4px;align-items:center">${icon.lock} Unlocked</span>` : ''}</div></header>
-    <div class="page" id="body"></div>`;
+    <div class="page">
+      <section id="dlpPanel" class="card section"></section>
+      <div class="section" id="body"></div>
+    </div>`;
+  refreshDlp(el);
   const body = el.querySelector('#body');
 
   if (!state.session.editingEnabled) {
     body.innerHTML = `<div class="card" style="display:flex;flex-direction:column;gap:8px">
-      <strong class="lock-title">${icon.lock} Read-only access</strong>
+      <strong class="lock-title">${icon.lock} Price editing is off</strong>
       <p class="muted">${esc(state.session.editingNote || 'Set ADMIN_PIN on the server to edit prices from here.')}</p>
       <details class="setup"><summary>How to enable editing</summary><p class="muted">On Netlify: Project configuration → Environment variables, then redeploy. Running it yourself: <code>ADMIN_PIN=482913 npm start</code>.</p>
       <p class="muted">Without a PIN you can still change the discounts in <code>data/catalog.json</code> (see the README).</p></details></div>
@@ -55,8 +88,8 @@ export function render(el, params = {}) {
   }
   if (!state.session.authenticated) {
     body.innerHTML = `<div class="card" style="display:flex;flex-direction:column;gap:10px">
-      <strong>Locked</strong><p class="muted">Unlock with your PIN to edit prices and discounts.</p>
-      <button type="button" class="btn primary" id="unlock">Unlock</button></div>`;
+      <strong>Price editing is locked</strong><p class="muted">Use your admin PIN to edit prices and discounts.</p>
+      <button type="button" class="btn primary" id="unlock">Unlock editing</button></div>`;
     body.insertAdjacentHTML('beforeend', discountsTable());
     body.querySelector('#unlock').addEventListener('click', async () => { if (await requirePin()) render(el, params); });
     return;

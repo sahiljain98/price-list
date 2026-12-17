@@ -18,6 +18,18 @@ npm run import -- sheet.csv   # merge an edited or supplier sheet back in (add -
 npm test                     # checks the catalog loads and prices resolve
 ```
 
+## Show landing prices
+
+Open **Settings → Manage → Show DLP prices** and enter the 10-digit code in the local
+`.dlp-pin.txt` file. The app checks it online through `POST /api/dlp` independently of
+`ADMIN_PIN`. Manage shows a searchable list of items with recorded costs. DLP and markup also appear on their catalog rows. Use
+**Settings → Manage → Hide DLP prices** to lock immediately. Reloading or waiting 15 minutes also locks the view.
+
+To rotate the code, run `node scripts/set-dlp-pin.js` and restart the local server.
+Deploy the generated `server/dlp-verifier.js` for the hosted app. Keep the PIN file private.
+The server limits incorrect guesses per IP within each running instance. An instance restart
+resets that limit. Catalog backups and the server data file contain costs and must stay private.
+
 ## Deploy on Netlify
 
 The repo is ready for Netlify: `netlify.toml` serves `public/` and runs the API as a Function
@@ -131,7 +143,7 @@ The request flow is **routes → service → repository → data**. Only the rep
 | Halonix | Switchgear (Sûre / Sûre Plus MCB, isolator, RCCB, changeover, DB) | 80 | Nov 2026 |
 
 **Halonix:** customer price = RDP (distributor recommended price, tax paid), as one flat price; MRP and pack qty
-are filled in. Landing prices (DLP) and margins are **not stored** anywhere in the catalog. To refresh next month,
+are filled in. Landing prices are stored in the private catalog and omitted from public product responses. To refresh next month,
 take the RDP column from the new PDFs. Leave the DLP columns out of the sheet you upload: extra columns are stored in the catalog.
 
 The 15 Dec 2026 Nishad import uses the import date because the CSV has no effective date. The 181 Nishad rows replace the previous Nishad list and its historical prices. The CSV Category supplies the product name and Product supplies the group. The app displays Code and retains unique internal SKUs for imports. Seven Indrason FRLSH wires from the same file are updated under Indrason. Other products are unchanged. The Code attribute stores the supplier code, which can be shared by variants. Use SKU as the unique key.
