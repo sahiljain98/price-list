@@ -124,7 +124,11 @@ function categoryTiles() {
   const counts = new Map();
   for (const { category } of state.index) counts.set(category, (counts.get(category) || 0) + 1);
   const links = [...categories].filter(([id]) => counts.has(id)).map(([id, label]) =>
-    `<a href="#/brand/all?category=${id}"><span>${esc(label)}<small>${counts.get(id)} items</small></span>${icon.chevron}</a>`);
+    `<a href="#/brand/all?category=${id}" data-category="${id}">
+      <span>${esc(label)}</span>
+      <small>${counts.get(id)} ${counts.get(id) === 1 ? 'item' : 'items'} ${icon.chevron}</small>
+      <svg class="category-art" aria-hidden="true" viewBox="0 0 64 64"><use href="/images/categories.svg#${id}"/></svg>
+    </a>`);
   return `<section class="section"><h2 class="h2">Find by category</h2>
     <div class="category-links">${links.join('')}</div></section>`;
 }

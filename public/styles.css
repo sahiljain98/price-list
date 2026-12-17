@@ -561,15 +561,41 @@ body:has(#settings[open]) { overflow:hidden; }
 }
 .brand-toggle .ico { width:17px; height:17px; transform:rotate(90deg); }
 .brand-toggle[aria-expanded=true] .ico { transform:rotate(-90deg); }
-.category-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+/* Category cards */
+.category-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.category-links [data-category=lighting] { --tint:#fff4d9; }
+.category-links [data-category=decorative] { --tint:#faeafa; }
+.category-links [data-category=switches] { --tint:#eaf3ff; }
+.category-links [data-category=switchgear] { --tint:#efeffb; }
+.category-links [data-category=wires] { --tint:#def6f1; }
+.category-links [data-category=fixings] { --tint:#ffeddf; }
+.category-links [data-category=appliances] { --tint:#e6f5fc; }
+.category-links [data-category=tape] { --tint:#ffebef; }
 .category-links a {
-  display:flex; align-items:center; justify-content:space-between; gap:4px;
-  border:1px solid var(--line); padding:12px; border-radius:13px;
-  color:var(--ink); text-decoration:none; font-size:14px; font-weight:600; line-height:1.25;
+  position:relative; display:flex; flex-direction:column; justify-content:space-between;
+  background:var(--tint,#f2effb); border-radius:16px; padding:13px; gap:32px;
+  min-height:114px; color:var(--ink); text-decoration:none; font-size:15px;
+  font-weight:650; line-height:1.22; letter-spacing:-.02em; text-wrap:balance;
 }
-.category-links small { display:block; color:var(--muted); font-size:12px; font-weight:400; margin-top:4px; }
-.category-links .ico { color:var(--accent); width:16px; height:16px; flex:none; }
-.category-links a:active,.brand-toggle:active { background:var(--blush); }
+.category-links small {
+  display:flex; align-items:center; gap:2px; color:#4d4753; letter-spacing:0;
+  font-size:12px; font-weight:500;
+}
+.category-links .ico { width:14px; height:14px; }
+.category-art {
+  position:absolute; bottom:8px; right:9px; width:min(34%,54px); height:auto;
+  filter:drop-shadow(0 3px 2px #29244612);
+}
+.category-links a:active { box-shadow:inset 0 0 0 2px var(--accent); }
+.brand-toggle:active { background:var(--blush); }
+@media (prefers-reduced-motion:no-preference) {
+  .category-art { transition:transform .18s ease; }
+  .category-links a:is(:hover,:focus-visible) .category-art { transform:translateY(-3px) rotate(-4deg); }
+}
+@media (max-width:365px), (min-width:600px) {
+  .category-links a { padding:11px; font-size:14px; }
+  .category-links small { font-size:11px; }
+}
 @media (min-width:600px) {
   .dashboard .tiles { grid-template-columns:repeat(6,minmax(0,1fr)); }
   .category-links { grid-template-columns:repeat(4,minmax(0,1fr)); }
