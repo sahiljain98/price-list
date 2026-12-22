@@ -20,26 +20,58 @@ export function disconnectPrinter() {
   connection = null;
 }
 
-export async function connectPrinter() {
-  if (busy) throw new Error('A print job is in progress.');
-  const device = await navigator.bluetooth.requestDevice({
-    acceptAllDevices: true,
-    optionalServices: [...new Set(ports.map(([service]) => service))],
-  });
-  const server = await device.gatt.connect();
+// Use one UUID format across the native browser bridge and GATT discovery.
+const uuid = id => typeof id === 'number'
+  ? '0000' + id.toString(16).padStart(4, '0') + '-0000-1000-8000-00805f9b34fb'
+  : id;
+
+async function withTimeout(promise, ms, message) {
+  let timer;
+  try {
+    return await Promise.race([promise, new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error(message)), ms);
+    })]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function findPort(server) {
   for (const [service, id] of ports) {
     try {
-      const profile = await server.getPrimaryService(service);
-      const port = await profile.getCharacteristic(id);
-      if (!port.properties.write && !port.properties.writeWithoutResponse) continue;
-      connection = { device, port };
-      return device;
+      const profile = await server.getPrimaryService(uuid(service));
+      const port = await profile.getCharacteristic(uuid(id));
+      if (port.properties.write || port.properties.writeWithoutResponse) return port;
     } catch (err) {
-      if (!server.connected) throw err;
+      if (!server.connected || err?.name === 'SecurityError') throw err;
     }
   }
-  server.disconnect();
-  throw new Error('No supported BLE printing port found. Check that you selected the EC-58.');
+  throw new Error('No supported BLE printing port found. Check that you selected the EC58B.');
+}
+
+export async function connectPrinter(progress = () => {}) {
+  if (busy) throw new Error('A print job is in progress.');
+  // Keep requestDevice synchronous with the tap. A late picker result must
+  // never start a connection after the user has already been offered a retry.
+  const device = await withTimeout(navigator.bluetooth.requestDevice({
+    acceptAllDevices: true,
+    optionalServices: [...new Set(ports.map(([service]) => uuid(service)))],
+  }), 30000, 'No printer selected in 30 seconds. Check Bluetooth access for your browser in iPhone Settings → Privacy & Security → Bluetooth, then retry.');
+  if (!device?.gatt) throw new Error('No Bluetooth printer selected. Try again.');
+  const name = device.name || 'printer';
+  progress('Connecting to ' + name + '…');
+  try {
+    const server = await withTimeout(device.gatt.connect(), 15000,
+      'Connection timed out. Disconnect the printer from Thermer and try again.');
+    progress('Checking printing support on ' + name + '…');
+    const port = await withTimeout(findPort(server), 12000,
+      'Printer did not respond during setup. Restart the printer and retry.');
+    connection = { device, port };
+    return device;
+  } catch (err) {
+    device.gatt.disconnect();
+    throw err;
+  }
 }
 
 // ESC/POS GS v 0, with the leftmost pixel in the high bit of each byte.

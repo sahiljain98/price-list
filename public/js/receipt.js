@@ -78,16 +78,18 @@ function receiptImages(name, lines, width) {
   return images;
 }
 
+const canPrint = () => !!navigator.bluetooth?.requestDevice && window.isSecureContext;
+export const receiptLabel = () => canPrint() ? 'Print receipt' : 'Preview receipt';
+
 export function showReceipt(body, name, lines) {
   const dialog = document.createElement('dialog');
   dialog.className = 'receipt';
   dialog.setAttribute('aria-labelledby', 'receipt-title');
   dialog.innerHTML = `
-    <div class="sheet-top"><h2 id="receipt-title">Print receipt</h2><button aria-label="Close">×</button></div>
+    <div class="sheet-top"><h2 id="receipt-title">${receiptLabel()}</h2><button aria-label="Close">×</button></div>
     <label class="field">Paper width<select><option value="384">58 mm</option><option value="576">80 mm</option></select></label>
     <div class="receipt-preview"></div>
     <p class="muted" role="status"></p>
-    <a class="btn primary" data-bluefy href="https://apps.apple.com/in/app/bluefy-web-ble-browser/id1492822055" target="_blank" rel="noopener">Get Bluefy for iPhone</a>
     <button class="btn primary" data-print>Connect printer</button>
     <button class="link-btn" data-change>Change printer</button>`;
   body.append(dialog);
@@ -99,9 +101,8 @@ export function showReceipt(body, name, lines) {
   const change = dialog.querySelector('[data-change]');
   const close = dialog.querySelector('button');
   close.onclick = () => dialog.close();
-  dialog.onclose = () => dialog.remove();
-  const supported = !!navigator.bluetooth?.requestDevice && window.isSecureContext;
-  dialog.querySelector('[data-bluefy]').hidden = supported;
+  dialog.onclose = () => { if (!working && !dialog.open) dialog.remove(); };
+  const supported = canPrint();
   print.hidden = !supported;
   let working = false;
   dialog.oncancel = event => { if (working) event.preventDefault(); };
@@ -112,7 +113,7 @@ export function showReceipt(body, name, lines) {
     print.textContent = printer ? 'Print via Bluetooth' : 'Connect printer';
     status.textContent = message || (printer ? 'Connected to ' + printer :
       !window.isSecureContext ? 'Open the HTTPS site to connect a Bluetooth printer.' :
-      !supported ? 'Direct printing needs Web Bluetooth. On iPhone, open this site in Bluefy and allow Bluetooth access.' :
+      !supported ? 'This browser can’t print over Bluetooth. Chrome on iPhone uses AirPrint, which the Everycom EC58B doesn’t support.' :
       'Turn on your Everycom EC-58 and select it in the Bluetooth list. Requires Bluetooth Low Energy.');
   }
   change.onclick = () => { disconnectPrinter(); update(); };
@@ -120,7 +121,8 @@ export function showReceipt(body, name, lines) {
     const printing = !!printerName();
     if (!printing && !change.hidden) return update('Printer disconnected. Connect again to print.');
     working = print.disabled = width.disabled = change.disabled = close.disabled = true;
-    status.textContent = printing ? 'Sending receipt…' : 'Connecting…';
+    status.textContent = printing ? 'Sending receipt…' : 'Waiting for Bluetooth selection…';
+    const notice = document.createElement('p');
     try {
       if (printing) {
         await printReceipt([...preview.querySelectorAll('img')], percent => {
@@ -128,15 +130,38 @@ export function showReceipt(body, name, lines) {
         });
         update('Receipt sent to ' + printerName() + '. Check the paper before printing again.');
       } else {
-        await connectPrinter();
+        // A modal dialog makes in-page device pickers outside it inert.
+        // Leave the top layer before requesting a device, within this tap.
+        dialog.close();
+        notice.className = 'muted';
+        notice.setAttribute('role', 'status');
+        notice.textContent = 'Select your printer in the Bluetooth list. If no list appears, check Bluetooth access for your browser.';
+        const trigger = body.querySelector('#receipt');
+        trigger.disabled = true;
+        trigger.textContent = 'Waiting for Bluetooth…';
+        trigger.after(notice);
+        await connectPrinter(message => { notice.textContent = message; });
         update();
       }
     } catch (err) {
       if (printing) {
         disconnectPrinter();
         update('Printing interrupted. Check the paper and restart the printer before retrying.');
-      } else update(err.name === 'NotFoundError' ? 'No printer selected. Check BLE support and Bluetooth permissions.' : err.message);
+      } else if (err?.name === 'NotAllowedError' || err?.name === 'SecurityError') {
+        update('Bluetooth blocked. Allow your browser in Settings → Privacy & Security → Bluetooth, then reload.');
+      } else if (err?.name === 'NotFoundError' || err?.name === 'AbortError') {
+        update('No printer selected. Disconnect the EC58B from Thermer and try again.');
+      } else update(err?.message || String(err || 'Bluetooth request failed. Check permissions and retry.'));
     } finally {
+      if (!printing) {
+        notice.remove();
+        const trigger = body.querySelector('#receipt');
+        if (trigger) {
+          trigger.disabled = false;
+          trigger.textContent = receiptLabel();
+        }
+        if (dialog.isConnected && !dialog.open) dialog.showModal();
+      }
       working = print.disabled = width.disabled = change.disabled = close.disabled = false;
     }
   };

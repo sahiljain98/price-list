@@ -610,6 +610,5 @@ body:has(#settings[open]) { overflow:hidden; }
 .receipt p { margin:0; font-size:14px; }
 .receipt [hidden] { display:none; }
 body:has(.receipt[open]) { overflow:hidden; }
-.receipt [data-bluefy] { color:white; }
 .receipt [data-print]:disabled { opacity:.6; }
 .receipt [role=status] { overflow-wrap:anywhere; }
