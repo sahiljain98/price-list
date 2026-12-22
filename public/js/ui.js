@@ -231,16 +231,6 @@ function promptPin(why, check) {
 }
 
 // ---------- sharing ----------
-export function shareWhatsApp(text) {
-  const msg = encodeURIComponent(text);
-  // Phones: open the WhatsApp app straight away. A new tab for wa.me would show a blank page first.
-  if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent))) {
-    location.href = `whatsapp://send?text=${msg}`;
-    return;
-  }
-  window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener');
-}
-
 export async function copyText(text) {
   try { await navigator.clipboard.writeText(text); toast('Copied'); }
   catch { toast('Copy is not available here'); }

@@ -612,3 +612,15 @@ body:has(#settings[open]) { overflow:hidden; }
 body:has(.receipt[open]) { overflow:hidden; }
 .receipt [data-print]:disabled { opacity:.6; }
 .receipt [role=status] { overflow-wrap:anywhere; }
+.receipt .sheet-top h2 { margin-right:auto; }
+.receipt [data-options] { display:grid; place-items:center; min-width:44px; width:auto; color:var(--muted); font-size:14px; }
+.receipt [data-options][aria-expanded=false] span, .receipt [data-options][aria-expanded=true] svg { display:none; }
+.receipt-printer .link-btn { min-height:36px; }
+.receipt-printer { display:flex; justify-content:space-evenly; align-items:center; gap:12px; }
+.receipt-printer label { position:relative; display:flex; align-items:center; gap:4px; }
+.receipt-printer select { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:16px; }
+.receipt-printer label:focus-within { outline:2px solid var(--accent); }
+.receipt .btn-row .btn { padding:6px; }
+.receipt-options { display:grid; gap:12px; overflow:auto; font-size:14px; padding:4px; }
+.receipt-options textarea { border:1px solid var(--line-strong); border-radius:10px; padding:10px; font:inherit; font-size:16px; }
+.receipt.editing > :not(.sheet-top,.receipt-options) { display:none; }
