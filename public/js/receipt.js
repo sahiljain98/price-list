@@ -1,10 +1,31 @@
-import { connectPrinter, disconnectPrinter, printerName, printReceipt } from './thermal.js';
+import { connectPrinter, disconnectPrinter, printerName, printReceipt, receiptText } from './thermal.js';
 import { date, money } from './format.js';
 import { quoteTotal } from './store.js';
 import { subLine } from './ui.js';
 
+function receiptRows(name, lines) {
+  const rows = [];
+  const add = (text, size = 22, align = 'left') => rows.push({ text, size, align });
+  add('RSE', 30, 'center');
+  add('Quotation', 24, 'center');
+  add(date(new Date().toISOString()), 20, 'center');
+  if (name) add('For ' + name);
+  for (const { p, qty, unit, amount } of lines) {
+    add(null);
+    add(p.name);
+    const detail = subLine(p);
+    if (detail) add(detail, 19);
+    add(unit == null ? `${qty} × price on request` : `${qty} × ${money(unit)} = ${money(amount)}`, 22, 'right');
+  }
+  add(null);
+  add('Total ' + money(quoteTotal(lines)), 27, 'right');
+  if (lines.some(l => l.unit == null)) add('Items without prices are excluded.', 19);
+
+  return rows;
+}
+
 // Render at common thermal head widths. Rasterizing preserves ₹ and local scripts.
-function receiptImages(name, lines, width) {
+function receiptImages(content, width) {
   const canvas = document.createElement('canvas');
   canvas.width = width;
   const ctx = canvas.getContext('2d');
@@ -33,19 +54,10 @@ function receiptImages(name, lines, width) {
     if (line) rows.push({ line, size, align });
   }
 
-  add('RSE', 30, 'center');
-  add('Quotation', 24, 'center');
-  add(date(new Date().toISOString()), 20, 'center');
-  if (name) add('For ' + name);
-  for (const { p, qty, unit, amount } of lines) {
-    rows.push(null);
-    add(p.name);
-    if (subLine(p)) add(subLine(p), 19);
-    add(unit == null ? `${qty} × price on request` : `${qty} × ${money(unit)} = ${money(amount)}`, 22, 'right');
+  for (const row of content) {
+    if (row.text == null) rows.push(null);
+    else add(row.text, row.size, row.align);
   }
-  rows.push(null);
-  add('Total ' + money(quoteTotal(lines)), 27, 'right');
-  if (lines.some(l => l.unit == null)) add('Items without prices are excluded.', 19);
 
   // Keep each image small enough for mobile canvas and printer apps.
   const height = row => row ? row.size + 8 : 16;
@@ -82,6 +94,8 @@ const canPrint = () => !!navigator.bluetooth?.requestDevice && window.isSecureCo
 export const receiptLabel = () => canPrint() ? 'Print receipt' : 'Preview receipt';
 
 export function showReceipt(body, name, lines) {
+  const content = receiptRows(name, lines);
+  let text;
   const dialog = document.createElement('dialog');
   dialog.className = 'receipt';
   dialog.setAttribute('aria-labelledby', 'receipt-title');
@@ -125,7 +139,7 @@ export function showReceipt(body, name, lines) {
     const notice = document.createElement('p');
     try {
       if (printing) {
-        await printReceipt([...preview.querySelectorAll('img')], percent => {
+        await printReceipt({ text, images: [...preview.querySelectorAll('img')] }, percent => {
           status.textContent = 'Sending receipt… ' + percent + '%';
         });
         update('Receipt sent to ' + printerName() + '. Check the paper before printing again.');
@@ -170,7 +184,16 @@ export function showReceipt(body, name, lines) {
 
   function draw() {
     preview.replaceChildren();
-    receiptImages(name, lines, Number(width.value)).forEach((url, i) => {
+    const dots = Number(width.value);
+    text = supported ? receiptText(content, dots) : null;
+    if (text) {
+      const paper = document.createElement('pre');
+      if (dots === 576) paper.className = 'wide';
+      paper.textContent = text;
+      preview.append(paper);
+      return;
+    }
+    receiptImages(content, dots).forEach((url, i) => {
       const img = new Image();
       img.alt = 'Quotation page ' + (i + 1);
       img.src = url;

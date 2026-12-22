@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { raster } from '../public/js/thermal.js';
+import { raster, receiptText } from '../public/js/thermal.js';
 
 // Two rows, one black pixel at each edge and a white row.
 const data = new Uint8Array(8 * 2 * 4).fill(255);
@@ -54,4 +54,22 @@ test('a stalled picker cannot connect late or block the next attempt', async t =
   await connectPrinter();
   assert.equal(attempts, 1);
   assert.equal(printerName(), 'EC58B');
+});
+
+test('native receipt keeps prices, wraps long codes and rejects unsupported text', () => {
+  for (const width of [384, 576]) {
+    const cols = width / 12 - 1;
+    const code = 'A'.repeat(cols + 4);
+    const text = receiptText([
+      { text: code },
+      { text: null },
+      { text: '3 × ₹377.18 = ₹1,131.54', align: 'right' },
+    ], width);
+    const lines = text.trimEnd().split('\n');
+    assert.equal(lines[0] + lines[1], code);
+    assert.equal(lines[2], '-'.repeat(cols));
+    assert.equal(lines[3], '3 x Rs.377.18 = Rs.1,131.54'.padStart(cols));
+    assert.equal(receiptText([{ text: 'ग्राहक' }], width), null);
+    assert.equal(receiptText([{ text: 'name\x1b@' }], width), null);
+  }
 });

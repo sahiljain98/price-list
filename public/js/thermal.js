@@ -85,13 +85,42 @@ export function raster({ width, height, data }) {
   return bytes;
 }
 
-export async function printReceipt(images, progress) {
+// Font A is 12 dots wide. Leave one column spare to avoid auto-feed
+// on printers that wrap immediately after the last character.
+export function receiptText(rows, dots) {
+  const columns = dots / 12 - 1;
+  const output = [];
+  for (const { text, align } of rows) {
+    if (text == null) {
+      output.push('-'.repeat(columns));
+      continue;
+    }
+    let line = text.replace(/₹/g, 'Rs.').replace(/×/g, 'x').replace(/·/g, '|')
+      .replace(/[–—]/g, '-').replace(/°/g, ' deg ').replace(/\s+/g, ' ').trim();
+    // Never pass through control bytes or guess a printer's character set.
+    if (/[^ -~]/.test(line)) return null;
+    while (line) {
+      let end = columns;
+      if (line.length > columns) {
+        const space = line.lastIndexOf(' ', columns);
+        if (space > 0) end = space;
+      }
+      const part = line.slice(0, end);
+      const gap = columns - part.length;
+      const pad = align === 'right' ? gap : align === 'center' ? Math.floor(gap / 2) : 0;
+      output.push(' '.repeat(pad) + part);
+      line = line.slice(end).trimStart();
+    }
+  }
+  return output.join('\n') + '\n';
+}
+
+export async function printReceipt({ text, images }, progress) {
   if (busy || !printerName()) throw new Error('Check the printer connection.');
   busy = true;
   const { port } = connection;
-  const canvas = document.createElement('canvas');
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  const send = async bytes => {
+  let canvas;
+  const send = async (bytes, report) => {
     for (let i = 0; i < bytes.length; i += 20) {
       const chunk = bytes.slice(i, i + 20);
       if (port.properties.write && port.writeValueWithResponse) {
@@ -102,9 +131,17 @@ export async function printReceipt(images, progress) {
         } else await port.writeValue(chunk);
         await new Promise(resolve => setTimeout(resolve, 15));
       }
+      report?.(Math.floor(100 * (i + chunk.length) / bytes.length));
     }
   };
   try {
+    if (text) {
+      // Initialize, print native text and feed the paper in one stream.
+      await send(new TextEncoder().encode('\x1b@' + text + '\n\n\n'), progress);
+      return;
+    }
+    canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
     await Promise.all(images.map(img => img.decode()));
     const total = images.reduce((sum, img) => sum + img.naturalHeight, 0);
     let sent = 0;
@@ -122,7 +159,7 @@ export async function printReceipt(images, progress) {
     }
     await send(Uint8Array.of(10, 10, 10));
   } finally {
-    canvas.height = 0;
+    if (canvas) canvas.height = 0;
     busy = false;
   }
 }
