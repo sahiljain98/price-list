@@ -138,6 +138,7 @@ a { color: var(--accent); }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 .btn-row { display: flex; gap: 10px; }
 .btn-row > * { flex: 1; }
+#save { overflow-wrap:anywhere; padding-block:10px; }
 .field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
 .field input, .field select { border: 1px solid var(--line-strong); border-radius: 10px; height: 46px; padding: 0 12px; font-size: 16px; font-weight: 500; color: var(--ink); background: #fff; min-width: 0; width: 100%; }
 .field input.strong { font-weight: 700; }

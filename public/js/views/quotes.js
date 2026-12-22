@@ -36,6 +36,12 @@ function quoteText(lines) {
   return out.join('\n');
 }
 
+function saveLabel(quote) {
+  const action = quote.savedId ? 'Save changes' : 'Save quote';
+  const customer = quote.name.trim();
+  return customer ? action + ' for ' + customer : action;
+}
+
 function renderCurrent(body) {
   const draw = () => {
     const q = state.quote;
@@ -71,7 +77,7 @@ function renderCurrent(body) {
       <div class="q-total"><span style="font-weight:600">Total · ${pcs} ${pcs === 1 ? 'pc' : 'pcs'}</span><b>${money(quoteTotal(lines))}</b></div>
       <button type="button" class="btn primary" id="receipt">${receiptLabel}</button>
       <div class="btn-row">
-        <button type="button" class="btn" id="save">${q.savedId ? 'Save changes' : 'Save quote'}</button>
+        <button type="button" class="btn" id="save">${esc(saveLabel(q))}</button>
       </div>
       <div class="btn-row">
         <button type="button" class="btn" id="copy">Copy text</button>
@@ -82,7 +88,11 @@ function renderCurrent(body) {
   };
   draw();
 
-  body.addEventListener('input', e => { if (e.target.id === 'qName') setQuoteField('name', e.target.value); });
+  body.addEventListener('input', e => {
+    if (e.target.id !== 'qName') return;
+    setQuoteField('name', e.target.value);
+    body.querySelector('#save').textContent = saveLabel(state.quote);
+  });
   body.addEventListener('change', e => {
     if (e.target.matches('[data-quote-tier]')) { setQuoteField('tier', e.target.value); draw(); return; }
     const line = e.target.closest('.q-line');
