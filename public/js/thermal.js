@@ -90,36 +90,32 @@ export function raster({ width, height, data }) {
 export function receiptText(rows, dots) {
   const columns = dots / 12 - 1;
   const output = [];
-  for (const { text, align } of rows) {
-    if (text == null) {
-      output.push('-'.repeat(columns));
-      continue;
-    }
-    let line = text.replace(/₹/g, 'Rs.').replace(/×/g, 'x').replace(/·/g, '|')
-      .replace(/[–—]/g, '-').replace(/°/g, ' deg ').replace(/\s+/g, ' ').trim();
-    // Never pass through control bytes or guess a printer's character set.
-    if (/[^ -~]/.test(line)) return null;
+  for (const { name, qty, price } of rows) {
+    let line = name.replace(/×/g, 'x').replace(/·/g, '|').replace(/[–—]/g, '-')
+      .replace(/°/g, ' deg ').replace(/\s+/g, ' ').trim();
+    const left = 'Qty ' + qty;
+    const right = price.replace(/₹/g, 'Rs.').replace(/\s+/g, ' ');
+    // Control bytes must only come from the formatting commands below.
+    if (/[^ -~]/.test(line + left + right) || right.length > columns) return null;
+    if (output.length) output.push('-'.repeat(columns));
     while (line) {
-      let end = columns;
-      if (line.length > columns) {
-        const space = line.lastIndexOf(' ', columns);
-        if (space > 0) end = space;
-      }
-      const part = line.slice(0, end);
-      const gap = columns - part.length;
-      const pad = align === 'right' ? gap : align === 'center' ? Math.floor(gap / 2) : 0;
-      output.push(' '.repeat(pad) + part);
+      const space = line.length > columns ? line.lastIndexOf(' ', columns) : -1;
+      const end = space > 0 ? space : columns;
+      output.push(line.slice(0, end));
       line = line.slice(end).trimStart();
     }
+    const gap = columns - left.length - right.length;
+    const values = gap >= 2 ? left + ' '.repeat(gap) + right : left + '\n' + right.padStart(columns);
+    // ESC E enables emphasis, GS ! doubles height without changing width.
+    output.push('\x1bE\x01\x1d!\x01' + values + '\x1d!\x00\x1bE\x00');
   }
   return output.join('\n') + '\n';
 }
 
-export async function printReceipt({ text, images }, progress) {
+export async function printReceipt({ text, pages }, progress) {
   if (busy || !printerName()) throw new Error('Check the printer connection.');
   busy = true;
   const { port } = connection;
-  let canvas;
   const send = async (bytes, report) => {
     for (let i = 0; i < bytes.length; i += 20) {
       const chunk = bytes.slice(i, i + 20);
@@ -140,16 +136,11 @@ export async function printReceipt({ text, images }, progress) {
       await send(new TextEncoder().encode('\x1b@' + text + '\n\n\n'), progress);
       return;
     }
-    canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    await Promise.all(images.map(img => img.decode()));
-    const total = images.reduce((sum, img) => sum + img.naturalHeight, 0);
+    const total = pages.reduce((sum, page) => sum + page.height, 0);
     let sent = 0;
     await send(Uint8Array.of(27, 64));
-    for (const img of images) {
-      canvas.width = img.naturalWidth;
-      canvas.height = img.naturalHeight;
-      ctx.drawImage(img, 0, 0);
+    for (const canvas of pages) {
+      const ctx = canvas.getContext('2d');
       for (let y = 0; y < canvas.height; y += 32) {
         const height = Math.min(32, canvas.height - y);
         await send(raster(ctx.getImageData(0, y, canvas.width, height)));
@@ -159,7 +150,6 @@ export async function printReceipt({ text, images }, progress) {
     }
     await send(Uint8Array.of(10, 10, 10));
   } finally {
-    if (canvas) canvas.height = 0;
     busy = false;
   }
 }

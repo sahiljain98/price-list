@@ -1,100 +1,83 @@
 import { connectPrinter, disconnectPrinter, printerName, printReceipt, receiptText } from './thermal.js';
-import { date, money } from './format.js';
-import { quoteTotal } from './store.js';
-import { subLine } from './ui.js';
+import { money } from './format.js';
+import { receiptPdf } from './receiptPdf.js';
 
-function receiptRows(name, lines) {
-  const rows = [];
-  const add = (text, size = 22, align = 'left') => rows.push({ text, size, align });
-  add('RSE', 30, 'center');
-  add('Quotation', 24, 'center');
-  add(date(new Date().toISOString()), 20, 'center');
-  if (name) add('For ' + name);
-  for (const { p, qty, unit, amount } of lines) {
-    add(null);
-    add(p.name);
-    const detail = subLine(p);
-    if (detail) add(detail, 19);
-    add(unit == null ? `${qty} × price on request` : `${qty} × ${money(unit)} = ${money(amount)}`, 22, 'right');
-  }
-  add(null);
-  add('Total ' + money(quoteTotal(lines)), 27, 'right');
-  if (lines.some(l => l.unit == null)) add('Items without prices are excluded.', 19);
-
-  return rows;
-}
-
-// Render at common thermal head widths. Rasterizing preserves ₹ and local scripts.
-function receiptImages(content, width) {
+// Keep an item together across page breaks and use the full width for names.
+function receiptPages(items, width) {
+  const pages = [];
   const canvas = document.createElement('canvas');
   canvas.width = width;
+  canvas.height = 4096;
   const ctx = canvas.getContext('2d');
-  const images = [];
   const space = width - 24;
-  const rows = [];
-  const font = size => `bold ${size}px sans-serif`;
-
-  function add(text, size = 22, align = 'left') {
-    ctx.font = font(size);
+  let y = 0;
+  function start() {
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, width, canvas.height);
+    ctx.fillStyle = '#000';
+    y = 16;
+  }
+  function finish() {
+    const page = document.createElement('canvas');
+    page.width = width;
+    page.height = y + 16;
+    page.getContext('2d').drawImage(canvas, 0, 0);
+    pages.push(page);
+  }
+  start();
+  for (const { name, qty, price } of items) {
+    ctx.font = '500 23px sans-serif';
+    const lines = [];
     let line = '';
-    for (const word of text.trim().split(/\s+/)) {
+    for (const word of name.trim().split(/\s+/)) {
       if (line && ctx.measureText(line + ' ' + word).width > space) {
-        rows.push({ line, size, align });
+        lines.push(line);
         line = '';
       }
       if (line) line += ' ';
       for (const char of word) {
         if (ctx.measureText(line + char).width > space) {
-          rows.push({ line, size, align });
+          lines.push(line);
           line = '';
         }
         line += char;
       }
     }
-    if (line) rows.push({ line, size, align });
-  }
-
-  for (const row of content) {
-    if (row.text == null) rows.push(null);
-    else add(row.text, row.size, row.align);
-  }
-
-  // Keep each image small enough for mobile canvas and printer apps.
-  const height = row => row ? row.size + 8 : 16;
-  for (let start = 0; start < rows.length;) {
-    let end = start, h = 40;
-    while (end < rows.length && h + height(rows[end]) <= 4096) h += height(rows[end++]);
-    if (end < rows.length) {
-      const boundary = rows.lastIndexOf(null, end);
-      if (boundary > start) end = boundary;
+    if (line) lines.push(line);
+    const left = 'Qty ' + qty;
+    ctx.font = 'bold 30px sans-serif';
+    const stack = ctx.measureText(left + '   ' + price).width > space;
+    const height = lines.length * 30 + (stack ? 84 : 46);
+    if (y + height + 40 > canvas.height) { finish(); start(); }
+    if (y > 16) {
+      ctx.fillRect(12, y + 9, space, 2);
+      y += 22;
     }
-    const page = rows.slice(start, end);
-    canvas.height = page.reduce((sum, row) => sum + height(row), 40);
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(0, 0, width, canvas.height);
-    ctx.fillStyle = '#000';
-    let y = 16;
-    for (const row of page) {
-      if (row) {
-        ctx.font = font(row.size);
-        ctx.textAlign = row.align;
-        const x = row.align === 'left' ? 12 : row.align === 'right' ? width - 12 : width / 2;
-        ctx.fillText(row.line, x, y + row.size);
-      } else ctx.fillRect(12, y + 7, space, 2);
-      y += height(row);
+    ctx.textAlign = 'left';
+    ctx.font = '500 23px sans-serif';
+    for (const part of lines) {
+      if (y + 130 > canvas.height) { finish(); start(); }
+      ctx.fillText(part, 12, y + 23);
+      y += 30;
     }
-    images.push(canvas.toDataURL('image/png'));
-    start = end;
+    ctx.font = 'bold 30px sans-serif';
+    ctx.fillText(left, 12, y + 34);
+    ctx.textAlign = 'right';
+    ctx.fillText(price, width - 12, y + (stack ? 72 : 34), space);
+    y += stack ? 84 : 46;
   }
+  finish();
   canvas.height = 0;
-  return images;
+  return pages;
 }
 
 const canPrint = () => !!navigator.bluetooth?.requestDevice && window.isSecureContext;
 export const receiptLabel = () => canPrint() ? 'Print receipt' : 'Preview receipt';
 
-export function showReceipt(body, name, lines) {
-  const content = receiptRows(name, lines);
+export function showReceipt(body, lines) {
+  const content = lines.map(({ p, qty, unit }) => ({
+    name: p.name, qty, price: unit == null ? 'On request' : money(unit),
+  }));
   let text;
   const dialog = document.createElement('dialog');
   dialog.className = 'receipt';
@@ -102,7 +85,8 @@ export function showReceipt(body, name, lines) {
   dialog.innerHTML = `
     <div class="sheet-top"><h2 id="receipt-title">${receiptLabel()}</h2><button aria-label="Close">×</button></div>
     <label class="field">Paper width<select><option value="384">58 mm</option><option value="576">80 mm</option></select></label>
-    <div class="receipt-preview"></div>
+    <div class="receipt-preview" aria-label="Product, quantity and unit price"></div>
+    <button type="button" class="link-btn" data-pdf>Download PDF</button>
     <p class="muted" role="status"></p>
     <button class="btn primary" data-print>Connect printer</button>
     <button class="link-btn" data-change>Change printer</button>`;
@@ -139,7 +123,7 @@ export function showReceipt(body, name, lines) {
     const notice = document.createElement('p');
     try {
       if (printing) {
-        await printReceipt({ text, images: [...preview.querySelectorAll('img')] }, percent => {
+        await printReceipt({ text, pages }, percent => {
           status.textContent = 'Sending receipt… ' + percent + '%';
         });
         update('Receipt sent to ' + printerName() + '. Check the paper before printing again.');
@@ -182,23 +166,21 @@ export function showReceipt(body, name, lines) {
   update();
   try { if (localStorage.getItem('receipt.width') === '576') width.value = '576'; } catch {}
 
+  let pages;
+  dialog.querySelector('[data-pdf]').onclick = () => {
+    const link = document.createElement('a');
+    link.download = width.value === '384' ? 'prices-58mm.pdf' : 'prices-80mm.pdf';
+    const url = URL.createObjectURL(receiptPdf(pages));
+    link.href = url;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  };
   function draw() {
-    preview.replaceChildren();
     const dots = Number(width.value);
     text = supported ? receiptText(content, dots) : null;
-    if (text) {
-      const paper = document.createElement('pre');
-      if (dots === 576) paper.className = 'wide';
-      paper.textContent = text;
-      preview.append(paper);
-      return;
-    }
-    receiptImages(content, dots).forEach((url, i) => {
-      const img = new Image();
-      img.alt = 'Quotation page ' + (i + 1);
-      img.src = url;
-      preview.append(img);
-    });
+    pages = receiptPages(content, dots);
+    preview.replaceChildren(...pages);
+    preview.scrollTop = 0;
   }
   width.onchange = () => {
     try { localStorage.setItem('receipt.width', width.value); } catch {}

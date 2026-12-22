@@ -94,7 +94,7 @@ function renderCurrent(body) {
     const line = t.closest('.q-line');
     if (line && t.closest('[data-remove]')) { setQty(line.dataset.id, 0); draw(); return; }
     if (line && t.closest('[data-d]')) { setQty(line.dataset.id, (state.quote.items[line.dataset.id] || 0) + Number(t.closest('[data-d]').dataset.d)); draw(); return; }
-    if (t.id === 'receipt') return showReceipt(body, state.quote.name, quoteLines());
+    if (t.id === 'receipt') return showReceipt(body, quoteLines());
     if (t.id === 'wa') return shareWhatsApp(quoteText(quoteLines()));
     if (t.id === 'copy') return copyText(quoteText(quoteLines()));
     if (t.id === 'clear') {

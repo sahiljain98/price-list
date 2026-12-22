@@ -605,12 +605,10 @@ body:has(#settings[open]) { overflow:hidden; }
 .receipt::backdrop { background:#10152573; }
 .receipt[open] { display:flex; flex-direction:column; gap:12px; }
 .receipt .sheet-top { padding:0; }
-.receipt-preview { container-type:inline-size; overflow:auto; background:var(--bg); padding:12px; text-align:center; }
-.receipt-preview img { display:block; width:100%; margin:0 auto 10px; }
+.receipt-preview { overflow:auto; background:var(--bg); padding:12px; text-align:center; }
+.receipt-preview canvas { display:block; width:100%; margin:0 auto 10px; }
 .receipt p { margin:0; font-size:14px; }
 .receipt [hidden] { display:none; }
 body:has(.receipt[open]) { overflow:hidden; }
 .receipt [data-print]:disabled { opacity:.6; }
 .receipt [role=status] { overflow-wrap:anywhere; }
-.receipt-preview pre { width:32ch; margin:0 auto; padding:1em 0; text-align:left; background:white; color:black; font:600 min(5cqw,16px)/1.35 monospace; }
-.receipt-preview pre.wide { width:48ch; font-size:min(3.3cqw,14px); }

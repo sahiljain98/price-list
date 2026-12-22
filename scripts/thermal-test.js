@@ -56,20 +56,19 @@ test('a stalled picker cannot connect late or block the next attempt', async t =
   assert.equal(printerName(), 'EC58B');
 });
 
-test('native receipt keeps prices, wraps long codes and rejects unsupported text', () => {
+test('receipt wraps names and emphasizes quantity and unit price within paper width', () => {
   for (const width of [384, 576]) {
     const cols = width / 12 - 1;
-    const code = 'A'.repeat(cols + 4);
-    const text = receiptText([
-      { text: code },
-      { text: null },
-      { text: '3 × ₹377.18 = ₹1,131.54', align: 'right' },
-    ], width);
-    const lines = text.trimEnd().split('\n');
-    assert.equal(lines[0] + lines[1], code);
-    assert.equal(lines[2], '-'.repeat(cols));
-    assert.equal(lines[3], '3 x Rs.377.18 = Rs.1,131.54'.padStart(cols));
-    assert.equal(receiptText([{ text: 'ग्राहक' }], width), null);
-    assert.equal(receiptText([{ text: 'name\x1b@' }], width), null);
+    const item = { name: 'A'.repeat(cols + 4), qty: 3, price: '₹377.18' };
+    const text = receiptText([item, { name: 'Panel', qty: 100000, price: 'On request' }], width);
+    const lines = text.replace(/\x1bE[01\x00\x01]|\x1d![\x00\x01]/g, '').trimEnd().split('\n');
+    assert.equal(lines[0] + lines[1], item.name);
+    assert.equal(lines[2], 'Qty 3' + 'Rs.377.18'.padStart(cols - 5));
+    assert.equal(lines[3], '-'.repeat(cols));
+    assert.ok(lines.every(line => line.length <= cols));
+    assert.ok(text.includes('\x1bE\x01\x1d!\x01Qty 3'));
+    assert.ok(text.includes('On request'));
+    assert.equal(receiptText([{ ...item, name: 'ग्राहक' }], width), null);
+    assert.equal(receiptText([{ ...item, name: 'name\x1b@' }], width), null);
   }
 });
