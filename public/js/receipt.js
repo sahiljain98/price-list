@@ -187,9 +187,9 @@ function receiptPages(items, width, summary) {
 }
 
 const canPrint = () => !!navigator.bluetooth?.requestDevice && window.isSecureContext;
-export const receiptLabel = () => canPrint() ? 'Print receipt' : 'Preview receipt';
+export const receiptLabel = 'Preview receipt';
 
-export function showReceipt(body, lines, customer = '', { share = false } = {}) {
+export function showReceipt(body, lines, customer = '') {
   const now = new Date();
   const summary = {
     issued: date(now.toISOString()),
@@ -208,7 +208,7 @@ export function showReceipt(body, lines, customer = '', { share = false } = {}) 
   dialog.setAttribute('aria-labelledby', 'receipt-title');
   dialog.innerHTML = `
     <div class="sheet-top">
-      <h2 id="receipt-title">${receiptLabel()}</h2>
+      <h2 id="receipt-title">${receiptLabel}</h2>
       <button type="button" data-options aria-label="Edit receipt details" aria-expanded="false">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
           <path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/>
@@ -308,7 +308,7 @@ export function showReceipt(body, lines, customer = '', { share = false } = {}) 
         const trigger = body.querySelector('#receipt');
         if (trigger) {
           trigger.disabled = false;
-          trigger.textContent = receiptLabel();
+          trigger.textContent = receiptLabel;
         }
         if (dialog.isConnected && !dialog.open) dialog.showModal();
       }
@@ -391,7 +391,6 @@ export function showReceipt(body, lines, customer = '', { share = false } = {}) 
   dialog.showModal();
   if (logo.complete && logo.naturalWidth) {
     draw();
-    if (share) shareButton.click();
   } else {
     options.disabled = width.disabled = print.disabled = shareButton.disabled = true;
     status.textContent = 'Loading logo…';
@@ -400,7 +399,7 @@ export function showReceipt(body, lines, customer = '', { share = false } = {}) 
       options.disabled = width.disabled = print.disabled = shareButton.disabled = false;
       draw();
       if (!logo.naturalWidth) update('Logo unavailable. The receipt will print without it.');
-      else update(share ? 'Tap WhatsApp PDF to share the file.' : '');
+      else update();
     });
   }
 }
