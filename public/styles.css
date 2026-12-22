@@ -600,3 +600,14 @@ body:has(#settings[open]) { overflow:hidden; }
   .dashboard .tiles { grid-template-columns:repeat(6,minmax(0,1fr)); }
   .category-links { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
+
+.receipt { width:min(94vw,440px); max-height:90dvh; padding:16px; border:0; border-radius:20px; color:var(--ink); }
+.receipt::backdrop { background:#10152573; }
+.receipt[open] { display:flex; flex-direction:column; gap:12px; }
+.receipt .sheet-top { padding:0; }
+.receipt-preview { overflow:auto; background:var(--bg); padding:12px; text-align:center; }
+.receipt-preview img { display:block; width:100%; margin:0 auto 10px; }
+.receipt-preview a { display:block; color:var(--accent); font-size:14px; margin:8px; }
+.receipt p { margin:0; font-size:14px; }
+.receipt [hidden] { display:none; }
+body:has(.receipt[open]) { overflow:hidden; }

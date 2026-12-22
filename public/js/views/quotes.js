@@ -2,6 +2,7 @@
 
 import { state, setQty, setQuoteField, clearQuote, loadQuote, quoteLines, quoteTotal, tierName } from '../store.js';
 import { tierSelect } from './common.js';
+import { showReceipt } from '../receipt.js';
 import { localQuotes } from '../localQuotes.js';
 import { esc, money, date, shortDate } from '../format.js';
 import { settingsButton, toast, shareWhatsApp, copyText, subLine } from '../ui.js';
@@ -68,6 +69,7 @@ function renderCurrent(body) {
         </div>`).join('')}</div>
       ${missing ? `<p class="warn">${missing} item${missing === 1 ? ' has' : 's have'} no ${esc(tierName(q.tier).toLowerCase())} price and ${missing === 1 ? 'is' : 'are'} left out of the total.</p>` : ''}
       <div class="q-total"><span style="font-weight:600">Total · ${pcs} ${pcs === 1 ? 'pc' : 'pcs'}</span><b>${money(quoteTotal(lines))}</b></div>
+      <button type="button" class="btn primary" id="receipt">Print receipt</button>
       <div class="btn-row">
         <button type="button" class="btn" id="save">${q.savedId ? 'Save changes' : 'Save quote'}</button>
         <button type="button" class="btn wa" id="wa">Send on WhatsApp</button>
@@ -92,6 +94,7 @@ function renderCurrent(body) {
     const line = t.closest('.q-line');
     if (line && t.closest('[data-remove]')) { setQty(line.dataset.id, 0); draw(); return; }
     if (line && t.closest('[data-d]')) { setQty(line.dataset.id, (state.quote.items[line.dataset.id] || 0) + Number(t.closest('[data-d]').dataset.d)); draw(); return; }
+    if (t.id === 'receipt') return showReceipt(body, state.quote.name, quoteLines());
     if (t.id === 'wa') return shareWhatsApp(quoteText(quoteLines()));
     if (t.id === 'copy') return copyText(quoteText(quoteLines()));
     if (t.id === 'clear') {
