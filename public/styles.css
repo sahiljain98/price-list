@@ -607,7 +607,9 @@ body:has(#settings[open]) { overflow:hidden; }
 .receipt .sheet-top { padding:0; }
 .receipt-preview { overflow:auto; background:var(--bg); padding:12px; text-align:center; }
 .receipt-preview img { display:block; width:100%; margin:0 auto 10px; }
-.receipt-preview a { display:block; color:var(--accent); font-size:14px; margin:8px; }
 .receipt p { margin:0; font-size:14px; }
 .receipt [hidden] { display:none; }
 body:has(.receipt[open]) { overflow:hidden; }
+.receipt [data-bluefy] { color:white; }
+.receipt [data-print]:disabled { opacity:.6; }
+.receipt [role=status] { overflow-wrap:anywhere; }

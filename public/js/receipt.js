@@ -1,3 +1,4 @@
+import { connectPrinter, disconnectPrinter, printerName, printReceipt } from './thermal.js';
 import { date, money } from './format.js';
 import { quoteTotal } from './store.js';
 import { subLine } from './ui.js';
@@ -86,40 +87,70 @@ export function showReceipt(body, name, lines) {
     <label class="field">Paper width<select><option value="384">58 mm</option><option value="576">80 mm</option></select></label>
     <div class="receipt-preview"></div>
     <p class="muted" role="status"></p>
-    <button class="btn primary" data-share>Share receipt</button>`;
+    <a class="btn primary" data-bluefy href="https://apps.apple.com/in/app/bluefy-web-ble-browser/id1492822055" target="_blank" rel="noopener">Get Bluefy for iPhone</a>
+    <button class="btn primary" data-print>Connect printer</button>
+    <button class="link-btn" data-change>Change printer</button>`;
   body.append(dialog);
-  dialog.querySelector('button').onclick = () => dialog.close();
-  dialog.onclose = () => dialog.remove();
+
   const width = dialog.querySelector('select');
   const preview = dialog.querySelector('.receipt-preview');
   const status = dialog.querySelector('p');
-  const share = dialog.querySelector('[data-share]');
+  const print = dialog.querySelector('[data-print]');
+  const change = dialog.querySelector('[data-change]');
+  const close = dialog.querySelector('button');
+  close.onclick = () => dialog.close();
+  dialog.onclose = () => dialog.remove();
+  const supported = !!navigator.bluetooth?.requestDevice && window.isSecureContext;
+  dialog.querySelector('[data-bluefy]').hidden = supported;
+  print.hidden = !supported;
+  let working = false;
+  dialog.oncancel = event => { if (working) event.preventDefault(); };
+
+  function update(message) {
+    const printer = printerName();
+    change.hidden = !printer;
+    print.textContent = printer ? 'Print via Bluetooth' : 'Connect printer';
+    status.textContent = message || (printer ? 'Connected to ' + printer :
+      !window.isSecureContext ? 'Open the HTTPS site to connect a Bluetooth printer.' :
+      !supported ? 'Direct printing needs Web Bluetooth. On iPhone, open this site in Bluefy and allow Bluetooth access.' :
+      'Turn on your Everycom EC-58 and select it in the Bluetooth list. Requires Bluetooth Low Energy.');
+  }
+  change.onclick = () => { disconnectPrinter(); update(); };
+  print.onclick = async () => {
+    const printing = !!printerName();
+    if (!printing && !change.hidden) return update('Printer disconnected. Connect again to print.');
+    working = print.disabled = width.disabled = change.disabled = close.disabled = true;
+    status.textContent = printing ? 'Sending receipt…' : 'Connecting…';
+    try {
+      if (printing) {
+        await printReceipt([...preview.querySelectorAll('img')], percent => {
+          status.textContent = 'Sending receipt… ' + percent + '%';
+        });
+        update('Receipt sent to ' + printerName() + '. Check the paper before printing again.');
+      } else {
+        await connectPrinter();
+        update();
+      }
+    } catch (err) {
+      if (printing) {
+        disconnectPrinter();
+        update('Printing interrupted. Check the paper and restart the printer before retrying.');
+      } else update(err.name === 'NotFoundError' ? 'No printer selected. Check BLE support and Bluetooth permissions.' : err.message);
+    } finally {
+      working = print.disabled = width.disabled = change.disabled = close.disabled = false;
+    }
+  };
+  update();
   try { if (localStorage.getItem('receipt.width') === '576') width.value = '576'; } catch {}
 
   function draw() {
     preview.replaceChildren();
-    const files = receiptImages(name, lines, Number(width.value)).map((url, i) => {
+    receiptImages(name, lines, Number(width.value)).forEach((url, i) => {
       const img = new Image();
       img.alt = 'Quotation page ' + (i + 1);
       img.src = url;
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `quotation-${i + 1}.png`;
-      link.textContent = 'Download ' + img.alt.toLowerCase();
-      preview.append(img, link);
-      const bytes = Uint8Array.from(atob(url.split(',')[1]), c => c.charCodeAt(0));
-      return new File([bytes], link.download, { type: 'image/png' });
+      preview.append(img);
     });
-    share.hidden = !navigator.canShare?.({ files });
-    status.textContent = share.hidden
-      ? 'Save each image, then open it in your Bluetooth printer app.'
-      : 'Choose your printer app in Share. If it’s missing, tap Save Image and import the photo in your printer app.';
-    share.onclick = async () => {
-      try { await navigator.share({ files }); }
-      catch (err) {
-        if (err.name !== 'AbortError') status.textContent = 'Sharing failed. Touch and hold the receipt to save it, then import it in your printer app.';
-      }
-    };
   }
   width.onchange = () => {
     try { localStorage.setItem('receipt.width', width.value); } catch {}
